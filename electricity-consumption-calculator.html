@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Estimate household and business electricity consumption, appliance-wise monthly units, electricity costs and total bill using your own tariff and billing days.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://calcconvert.calcconvert.workers.dev/electricity-consumption-calculator.html">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Electricity Consumption Calculator | CalcConvert">
+<meta property="og:description" content="Calculate appliance-wise electricity usage, monthly units and estimated electricity costs for home or business.">
+<meta property="og:url" content="https://calcconvert.calcconvert.workers.dev/electricity-consumption-calculator.html">
+<meta property="og:site_name" content="CalcConvert">
+<title>Electricity Consumption Calculator - Appliance-wise Units & Cost | CalcConvert</title>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"SoftwareApplication",
+  "name":"CalcConvert Electricity Consumption Calculator",
+  "applicationCategory":"UtilitiesApplication",
+  "operatingSystem":"Any",
+  "url":"https://calcconvert.calcconvert.workers.dev/electricity-consumption-calculator.html",
+  "description":"A free online calculator to estimate appliance-wise electricity consumption, monthly units, annual usage and electricity bill cost.",
+  "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context":"https://schema.org",
+ "@type":"FAQPage",
+ "mainEntity":[
+  {"@type":"Question","name":"How do I calculate electricity consumption of an appliance?","acceptedAnswer":{"@type":"Answer","text":"Multiply the number of appliances by the power rating in kilowatts, daily operating hours and billing days. The result is energy consumption in kilowatt-hours (kWh), commonly called units."}},
+  {"@type":"Question","name":"What is the difference between kW and kWh?","acceptedAnswer":{"@type":"Answer","text":"kW measures the rate at which an appliance uses power. kWh measures the amount of electrical energy consumed over time."}},
+  {"@type":"Question","name":"Can I use this calculator for a business?","acceptedAnswer":{"@type":"Answer","text":"Yes. Add the appliances and equipment used at home, an office, shop, workshop or other business."}},
+  {"@type":"Question","name":"Does the estimated bill include taxes and fixed charges?","acceptedAnswer":{"@type":"Answer","text":"You can enter fixed charges, taxes and other charges as optional amounts. The calculator adds them to the estimated energy cost."}},
+  {"@type":"Question","name":"Are the results the same as my actual electricity bill?","acceptedAnswer":{"@type":"Answer","text":"The results are estimates based on the appliance power ratings, usage hours, billing days and rate you enter. Actual consumption and bills may differ because of appliance cycling, standby use, tariff slabs, time-of-use rates, meter readings and other adjustments."}}
+ ]
+}
+</script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f7fb;color:#202b3c;line-height:1.6}
+header{background:#202b3c;padding:17px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.logo{color:white;font-size:25px;font-weight:bold;text-decoration:none}.logo span{color:#4d9aff}
+.home-link{color:white;text-decoration:none;font-size:14px}
+.page-layout{width:100%;max-width:1300px;margin:0 auto;padding:0 18px;display:grid;grid-template-columns:160px minmax(0,900px) 160px;gap:20px;align-items:start}
+.side-ad{margin-top:35px;min-height:600px;background:#e8edf5;border:1px dashed #b8c4d5;border-radius:10px;display:flex;align-items:center;justify-content:center;text-align:center;color:#64748b;font-size:13px;position:sticky;top:20px}
+.ad-label{padding:10px}.ad-label strong{display:block;font-size:15px;margin-bottom:5px;color:#475569}
+.container{width:100%;max-width:900px;margin:35px auto;padding:0;min-width:0}
+.intro{margin-bottom:25px}h1{font-size:30px;margin:0 0 10px;line-height:1.3}
+.calculator,.info{background:white;border-radius:12px;padding:25px;margin-bottom:20px;box-shadow:0 3px 15px rgba(0,0,0,.05)}
+.calculator h2,.info h2{font-size:19px;margin:0 0 18px;color:#1769e0}.info h2{font-size:21px}
+.info h3{font-size:17px;margin:18px 0 5px}
+.section-title{font-size:16px;font-weight:bold;margin:22px 0 12px;padding-bottom:7px;border-bottom:1px solid #e2e8f0}
+.inputs{display:flex;flex-direction:column;gap:10px}
+.field{display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,.8fr);align-items:center;gap:12px;width:100%}
+label{display:block;font-weight:bold;font-size:14px;margin:0}
+input,select{width:100%;min-width:0;padding:11px;border:1px solid #cbd5e1;border-radius:7px;font-size:15px;color:#202b3c;background:white}
+input:focus,select:focus{outline:none;border-color:#1769e0;box-shadow:0 0 0 2px rgba(23,105,224,.12)}
+.hint{display:block;color:#64748b;font-size:12px;margin-top:5px}
+.table-wrap{width:100%;overflow-x:auto;margin-top:12px}
+table{width:100%;border-collapse:collapse;min-width:760px;font-size:13px}
+th,td{padding:9px 8px;text-align:right;border-bottom:1px solid #e2e8f0;white-space:nowrap}
+th{background:#f1f5f9;color:#334155;font-size:12px}
+th:first-child,td:first-child{text-align:left}
+td input,td select{padding:8px;font-size:13px;min-width:75px}
+td .appliance-name{min-width:130px}td .category-select{min-width:115px}
+.row-actions{display:flex;gap:5px;justify-content:flex-end}
+.remove-row{background:#fee2e2;color:#991b1b;padding:7px 9px;font-size:12px}
+.buttons{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+button{border:none;padding:11px 18px;border-radius:7px;cursor:pointer;font-size:14px;font-weight:bold}
+.calculate{background:#1769e0;color:white}.calculate:hover{background:#1055bd}
+.reset,.secondary{background:#e8edf5;color:#202b3c}
+.add{background:#eaf2ff;color:#1554a5;border:1px solid #bfdbfe}
+.error{display:none;margin-top:12px;color:#b91c1c;font-size:14px;background:#fef2f2;padding:10px;border-radius:7px}
+.results{display:none;margin-top:22px}
+.summary-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.summary-item{background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:12px;min-width:0}
+.summary-item span{display:block;color:#64748b;font-size:12px}.summary-item strong{display:block;font-size:19px;overflow-wrap:anywhere}
+.result-banner{background:#eff6ff;border-left:4px solid #1769e0;border-radius:7px;padding:15px;margin-bottom:14px}
+.result-banner strong{display:block;color:#1769e0;font-size:25px;overflow-wrap:anywhere}
+.result-note{font-size:12px;color:#64748b;margin-top:13px}
+.bar-track{height:7px;background:#e2e8f0;border-radius:8px;min-width:75px;overflow:hidden}
+.bar-fill{height:100%;background:#4d9aff;border-radius:8px}
+.info p{color:#475569;font-size:14px;margin:6px 0 12px}
+.formula{background:#f8fafc;border-left:4px solid #1769e0;padding:12px 15px;margin:12px 0;font-size:14px;overflow-wrap:anywhere}
+.faq-item{padding:13px 0;border-bottom:1px solid #e2e8f0}.faq-item:last-child{border-bottom:0}
+.faq-item h3{margin:0 0 5px;font-size:15px}.faq-item p{margin:0}
+footer{background:#202b3c;color:white;text-align:center;padding:28px 15px;margin-top:45px}
+footer p{color:#d1d8e2;font-size:14px}footer a{color:#dce4f0;text-decoration:none;margin:0 8px;font-size:14px}
+@media(max-width:1319px){.page-layout{display:block;max-width:936px}.side-ad{display:none}.container{max-width:900px;margin:35px auto}}
+@media(max-width:600px){h1{font-size:26px}.calculator,.info{padding:18px}.field{grid-template-columns:minmax(0,1fr) minmax(115px,.9fr);gap:8px}label{font-size:13px}input,select{padding:9px;font-size:14px}.summary-grid{grid-template-columns:1fr}.buttons button{flex:1}}
+@media print{
+ @page{margin:12mm}
+ header,footer,.side-ad,.intro,.input-card,.info,.print-hide{display:none!important}
+ body{background:white}.page-layout{display:block;max-width:none;padding:0}
+ .container{max-width:none;margin:0}.calculator{box-shadow:none;border:0;padding:0}
+ #results{display:block!important}.table-wrap{overflow:visible}
+ table{min-width:0;width:100%;font-size:9px}th,td{font-size:9px;padding:5px 3px;white-space:normal}
+ .summary-item{break-inside:avoid}.bar-track{display:none}
+}
+</style>
+</head>
+<body>
+<header>
+ <a href="index.html" class="logo">Calc<span>Convert</span></a>
+ <a href="index.html" class="home-link">Back to Home</a>
+</header>
+<main class="page-layout">
+ <aside class="side-ad"><div class="ad-label"><strong>Advertisement</strong>Left Side Ad Space</div></aside>
+ <div class="container">
+  <section class="intro">
+   <h1>Home &amp; Business Electricity Consumption Calculator</h1>
+   <p>Estimate electricity usage and costs for individual appliances at home, in an office, shop or business. Enter appliance power, quantity and daily operating hours to calculate monthly units and your estimated electricity bill.</p>
+  </section>
+
+  <section class="calculator input-card">
+   <h2>1. Electricity Rate &amp; Billing Details</h2>
+   <div class="inputs">
+    <div class="field"><label for="unitRate">Electricity Rate per Unit (kWh)</label><input id="unitRate" type="number" min="0" step="any" value="60" placeholder="e.g. 60"></div>
+    <div class="field"><label for="billingDays">Billing Days</label><input id="billingDays" type="number" min="1" max="366" step="1" value="30"></div>
+   </div>
+   <span class="hint">Enter your local electricity rate. The calculator does not select a currency or apply a country-specific tariff.</span>
+
+   <div class="section-title">2. Appliance Details</div>
+   <p class="hint">Total Daily Usage (Hours) means the daily operating duration of one appliance. Quantity is multiplied separately and does not change the hours entered.</p>
+   <div class="table-wrap">
+    <table id="applianceTable">
+     <thead><tr><th>Appliance Category</th><th>Appliance</th><th>Quantity</th><th>Power (kW)</th><th>Total Daily Usage (Hours)</th><th>Monthly Units</th><th>Action</th></tr></thead>
+     <tbody id="applianceRows"></tbody>
+    </table>
+   </div>
+   <div class="buttons">
+    <button class="add" type="button" id="addRowBtn">+ Add Appliance</button>
+    <button class="secondary" type="button" id="presetBtn">+ Add Preset Appliance</button>
+   </div>
+
+   <div class="section-title">3. Additional Bill Charges (Optional)</div>
+   <div class="inputs">
+    <div class="field"><label for="fixedCharges">Fixed Charges</label><input id="fixedCharges" type="number" min="0" step="any" value="0" placeholder="0"></div>
+    <div class="field"><label for="taxes">Taxes</label><input id="taxes" type="number" min="0" step="any" value="0" placeholder="0"></div>
+    <div class="field"><label for="otherCharges">Other Charges</label><input id="otherCharges" type="number" min="0" step="any" value="0" placeholder="0"></div>
+   </div>
+   <span class="hint">Enter any applicable amounts. Leave a field at zero if it does not apply.</span>
+
+   <div class="buttons">
+    <button class="calculate" type="button" id="calculateBtn">Calculate Electricity Cost</button>
+    <button class="reset" type="button" id="resetBtn">Reset</button>
+   </div>
+   <div class="error" id="error" role="alert"></div>
+  </section>
+
+  <section class="calculator" id="results" aria-live="polite">
+   <h2>Electricity Consumption &amp; Cost Summary</h2>
+   <div class="result-banner"><span>Estimated Total Bill</span><strong id="totalBill">0.00</strong></div>
+   <div class="summary-grid" id="summaryGrid"></div>
+   <div class="section-title">Appliance-wise Consumption &amp; Cost</div>
+   <div class="table-wrap">
+    <table>
+     <thead><tr><th>Category</th><th>Appliance</th><th>Quantity</th><th>Daily Units</th><th>Monthly Units</th><th>Monthly Cost</th><th>Consumption Share</th></tr></thead>
+     <tbody id="resultRows"></tbody>
+    </table>
+   </div>
+   <div class="section-title">Bill Estimate Breakdown</div>
+   <div class="table-wrap">
+    <table><tbody id="billBreakdown"></tbody></table>
+   </div>
+   <p class="result-note" id="resultNote"></p>
+   <div class="buttons print-hide"><button class="calculate" type="button" onclick="window.print()">Print / Save as PDF</button></div>
+  </section>
+
+  <section class="info">
+   <h2>How to Use the Electricity Consumption Calculator</h2>
+   <p>Enter your electricity rate per unit and the number of days in your billing period. Add each appliance, select its category and enter quantity, power in kilowatts and total daily operating hours. The calculator estimates daily and monthly electricity consumption and cost for every appliance.</p>
+   <h3>Electricity Consumption Formula</h3>
+   <div class="formula">Monthly Units (kWh) = Quantity × Power (kW) × Total Daily Usage (Hours) × Billing Days</div>
+   <p>For example, two appliances rated at 1.5 kW and used for 8 hours daily over 30 days consume: 2 × 1.5 × 8 × 30 = 720 kWh.</p>
+   <h3>Estimated Electricity Bill</h3>
+   <div class="formula">Energy Cost = Total Monthly Units × Electricity Rate per Unit<br>Estimated Bill = Energy Cost + Fixed Charges + Taxes + Other Charges</div>
+   <h3>Understanding kW and kWh</h3>
+   <p>kW (kilowatt) measures an appliance's power rating. kWh (kilowatt-hour) measures the energy consumed over time. One kWh is commonly called one electricity unit.</p>
+   <h3>Appliance Power Ratings</h3>
+   <p>Use the appliance nameplate, manual or manufacturer's specification for its power rating. If the rating is shown in watts, divide watts by 1,000 to convert to kilowatts. Actual usage can vary, especially for appliances such as air conditioners and refrigerators that cycle on and off.</p>
+   <h2>Frequently Asked Questions</h2>
+   <div class="faq-item"><h3>Can I use this calculator for home and business electricity?</h3><p>Yes. You can add household appliances, office equipment, shop appliances, workshop machinery and other electrical equipment.</p></div>
+   <div class="faq-item"><h3>Does quantity affect daily usage hours?</h3><p>No. Enter the daily operating duration in hours. The calculator multiplies that duration by the quantity and power rating to estimate total consumption.</p></div>
+   <div class="faq-item"><h3>Can I change the billing period?</h3><p>Yes. Enter the actual number of days in your electricity billing period, such as 28, 30 or 31 days.</p></div>
+   <div class="faq-item"><h3>Are taxes and fixed charges included automatically?</h3><p>No. These charges vary by location and tariff. You can enter your own fixed charges, taxes and other charges in the optional fields.</p></div>
+   <div class="faq-item"><h3>Will the estimate exactly match my electricity bill?</h3><p>Not necessarily. Actual bills may include tariff slabs, peak and off-peak rates, demand charges, meter adjustments, power factor, appliance cycling and other items not automatically modelled here. Use your actual rate and charges for a closer estimate.</p></div>
+  </section>
+ </div>
+ <aside class="side-ad"><div class="ad-label"><strong>Advertisement</strong>Right Side Ad Space</div></aside>
+</main>
+<footer>
+ <div class="logo" style="color:white">CalcConvert</div>
+ <p>Free Online Calculators &amp; Converters for Everyone</p>
+ <div style="margin:20px 0;line-height:2.5">
+  <a href="about-us.html">About Us</a><a href="contact-us.html">Contact Us</a><a href="privacy-policy.html">Privacy Policy</a><a href="disclaimer.html">Disclaimer</a><a href="terms-and-conditions.html">Terms &amp; Conditions</a>
+ </div>
+ <p>&copy; 2026 CalcConvert. All rights reserved.</p>
+</footer>
+<script>
+const presets = [
+ {category:"Cooling",name:"Air Conditioner (AC)",power:1.5,hours:8},
+ {category:"Cooling",name:"Ceiling Fan",power:0.075,hours:12},
+ {category:"Cooling",name:"Pedestal Fan",power:0.05,hours:8},
+ {category:"Lighting",name:"LED Bulb",power:0.012,hours:8},
+ {category:"Lighting",name:"Tube Light",power:0.04,hours:8},
+ {category:"Kitchen",name:"Refrigerator",power:0.15,hours:8},
+ {category:"Kitchen",name:"Electric Kettle",power:1.5,hours:0.5},
+ {category:"Kitchen",name:"Microwave Oven",power:1.2,hours:0.5},
+ {category:"Kitchen",name:"Washing Machine",power:0.5,hours:1},
+ {category:"Kitchen",name:"Electric Iron",power:1,hours:1},
+ {category:"Entertainment",name:"LED TV",power:0.1,hours:5},
+ {category:"Office",name:"Desktop Computer",power:0.2,hours:8},
+ {category:"Office",name:"Laptop",power:0.06,hours:8},
+ {category:"Office",name:"Printer",power:0.05,hours:1},
+ {category:"Other",name:"Water Pump",power:0.75,hours:1}
+];
+const categories=["Cooling","Lighting","Kitchen","Entertainment","Office","Other"];
+let rowCounter=0;
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function addRow(data={category:"Other",name:"",qty:1,power:"",hours:""}){
+ rowCounter++;
+ const tr=document.createElement("tr");
+ tr.dataset.rowId=rowCounter;
+ const opts=categories.map(c=>`<option ${c===data.category?"selected":""}>${c}</option>`).join("");
+ tr.innerHTML=`
+ <td><select class="category-select" aria-label="Appliance category">${opts}</select></td>
+ <td><input class="appliance-name" type="text" maxlength="60" placeholder="e.g. Water Pump" value="${esc(data.name||"")}" aria-label="Appliance name"></td>
+ <td><input class="qty" type="number" min="0.01" step="any" value="${data.qty??1}" aria-label="Quantity"></td>
+ <td><input class="power" type="number" min="0" step="any" placeholder="e.g. 0.075" value="${data.power??""}" aria-label="Power in kilowatts"></td>
+ <td><input class="hours" type="number" min="0" max="24" step="any" placeholder="e.g. 8" value="${data.hours??""}" aria-label="Total daily usage hours"></td>
+ <td class="monthly-units">—</td>
+ <td><div class="row-actions"><button type="button" class="remove-row" aria-label="Remove appliance">Remove</button></div></td>`;
+ tr.querySelector(".remove-row").addEventListener("click",()=>{tr.remove();});
+ document.getElementById("applianceRows").appendChild(tr);
+}
+function addPreset(){
+ const choice=prompt("Enter preset number:\n"+presets.map((p,i)=>`${i+1}. ${p.name} (${p.power} kW)`).join("\n"));
+ if(choice===null)return;
+ const index=Number(choice)-1;
+ if(!Number.isInteger(index)||index<0||index>=presets.length){alert("Please enter a valid preset number.");return;}
+ const p=presets[index];addRow({category:p.category,name:p.name,qty:1,power:p.power,hours:p.hours});
+}
+function num(id){const v=document.getElementById(id).value.trim();return v===""?NaN:Number(v);}
+function fmt(v){return Number(v).toLocaleString("en",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function showError(message){const e=document.getElementById("error");e.textContent=message;e.style.display="block";document.getElementById("results").style.display="none";}
+function calculate(){
+ const rate=num("unitRate"),days=num("billingDays"),fixed=num("fixedCharges"),tax=num("taxes"),other=num("otherCharges");
+ if(!Number.isFinite(rate)||rate<0){showError("Please enter a valid electricity rate per unit (zero or a positive number).");return;}
+ if(!Number.isInteger(days)||days<1||days>366){showError("Billing days must be a whole number between 1 and 366.");return;}
+ if([fixed,tax,other].some(v=>!Number.isFinite(v)||v<0)){showError("Additional charges must be zero or positive numbers.");return;}
+ const trs=[...document.querySelectorAll("#applianceRows tr")];
+ if(!trs.length){showError("Please add at least one appliance.");return;}
+ const items=[];
+ for(let i=0;i<trs.length;i++){
+  const tr=trs[i],name=tr.querySelector(".appliance-name").value.trim(),category=tr.querySelector(".category-select").value;
+  const qty=Number(tr.querySelector(".qty").value),power=Number(tr.querySelector(".power").value),hours=Number(tr.querySelector(".hours").value);
+  if(!name){showError(`Please enter an appliance name in row ${i+1}.`);return;}
+  if(!Number.isFinite(qty)||qty<=0||!Number.isFinite(power)||power<0||!Number.isFinite(hours)||hours<0||hours>24){showError(`Please check quantity, power and daily usage hours in row ${i+1}. Hours must be between 0 and 24.`);return;}
+  const daily=qty*power*hours,monthly=daily*days,cost=monthly*rate;
+  items.push({category,name,qty,power,hours,daily,monthly,cost});
+  tr.querySelector(".monthly-units").textContent=fmt(monthly);
+ }
+ const totalDaily=items.reduce((s,x)=>s+x.daily,0),totalMonthly=items.reduce((s,x)=>s+x.monthly,0);
+ const energyCost=totalMonthly*rate,extra=fixed+tax+other,totalBill=energyCost+extra;
+ const totalAnnual=totalDaily*365,totalAnnualCost=totalAnnual*rate;
+ document.getElementById("totalBill").textContent=fmt(totalBill);
+ const summaries=[
+  ["Total Daily Consumption",fmt(totalDaily)+" kWh"],
+  ["Total Monthly Consumption",fmt(totalMonthly)+" kWh"],
+  ["Estimated Annual Consumption",fmt(totalAnnual)+" kWh"],
+  ["Energy Cost",fmt(energyCost)],
+  ["Additional Charges",fmt(extra)],
+  ["Estimated Annual Energy Cost",fmt(totalAnnualCost)]
+ ];
+ document.getElementById("summaryGrid").innerHTML=summaries.map(x=>`<div class="summary-item"><span>${x[0]}</span><strong>${x[1]}</strong></div>`).join("");
+ document.getElementById("resultRows").innerHTML=items.map(x=>{
+  const share=totalMonthly>0?(x.monthly/totalMonthly*100):0;
+  return `<tr><td>${esc(x.category)}</td><td>${esc(x.name)}</td><td>${fmt(x.qty)}</td><td>${fmt(x.daily)}</td><td>${fmt(x.monthly)}</td><td>${fmt(x.cost)}</td><td><div>${fmt(share)}%</div><div class="bar-track"><div class="bar-fill" style="width:${Math.max(0,Math.min(100,share))}%"></div></div></td></tr>`;
+ }).join("");
+ const annualFixed=(fixed+tax+other)*(365/days);
+ document.getElementById("billBreakdown").innerHTML=`
+ <tr><th>Bill Component</th><th>Amount</th></tr>
+ <tr><td>Total Electricity Units</td><td>${fmt(totalMonthly)} kWh</td></tr>
+ <tr><td>Electricity Rate per Unit</td><td>${fmt(rate)}</td></tr>
+ <tr><td>Energy Cost</td><td>${fmt(energyCost)}</td></tr>
+ <tr><td>Fixed Charges</td><td>${fmt(fixed)}</td></tr>
+ <tr><td>Taxes</td><td>${fmt(tax)}</td></tr>
+ <tr><td>Other Charges</td><td>${fmt(other)}</td></tr>
+ <tr><td><strong>Estimated Total Bill</strong></td><td><strong>${fmt(totalBill)}</strong></td></tr>`;
+ document.getElementById("resultNote").textContent=`Annual consumption and energy cost are estimated using 365 days. Annual energy cost excludes fixed charges, taxes and other charges because those may vary from bill to bill. All monetary results are shown as numbers only, using the rate and amounts you entered.`;
+ document.getElementById("error").style.display="none";
+ document.getElementById("results").style.display="block";
+ document.getElementById("results").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function resetAll(){
+ document.getElementById("unitRate").value="60";document.getElementById("billingDays").value="30";
+ document.getElementById("fixedCharges").value="0";document.getElementById("taxes").value="0";document.getElementById("otherCharges").value="0";
+ document.getElementById("applianceRows").innerHTML="";rowCounter=0;
+ addRow({category:"Cooling",name:"AC",qty:2,power:1.5,hours:8});
+ addRow({category:"Cooling",name:"Ceiling Fan",qty:4,power:0.075,hours:12});
+ addRow({category:"Lighting",name:"LED Bulb",qty:6,power:0.012,hours:8});
+ document.getElementById("error").style.display="none";document.getElementById("results").style.display="none";
+}
+document.getElementById("addRowBtn").addEventListener("click",()=>addRow());
+document.getElementById("presetBtn").addEventListener("click",addPreset);
+document.getElementById("calculateBtn").addEventListener("click",calculate);
+document.getElementById("resetBtn").addEventListener("click",resetAll);
+resetAll();
+</script>
+</body>
+</html>
