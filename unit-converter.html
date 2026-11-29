@@ -1,0 +1,1662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unit Converter – Length, Weight, Temperature, Volume &amp; More | CalcConvert</title>
+  <meta name="description" content="Free online Unit Converter by CalcConvert. Convert Length, Weight, Temperature, Volume, Area, Speed, Time, Data Storage (Decimal &amp; Binary), Energy, and Pressure accurately in your browser.">
+  <meta name="keywords" content="unit converter, metric to imperial, length converter, weight converter, temperature converter, data storage KB vs KiB, volume converter, area converter, speed converter, CalcConvert">
+  <link rel="canonical" href="https://calcconvert.calcconvert.workers.dev/unit-converter.html">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+  <!-- Open Graph / Social Meta -->
+  <meta property="og:title" content="Unit Converter – 10 Measurement Categories | CalcConvert">
+  <meta property="og:description" content="Fast, accurate, browser-based unit conversion across Length, Weight, Temperature, Volume, Area, Speed, Time, Data Storage, Energy, and Pressure.">
+  <meta property="og:url" content="https://calcconvert.calcconvert.workers.dev/unit-converter.html">
+  <meta property="og:type" content="website">
+
+  <!-- Structured Data (WebApplication & FAQPage) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "CalcConvert Online Unit Converter",
+        "url": "https://calcconvert.calcconvert.workers.dev/unit-converter.html",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "All",
+        "description": "Standalone browser-based unit converter covering Length, Weight/Mass, Temperature, Volume, Area, Speed, Time, Data Storage (decimal and binary), Energy, and Pressure."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is the difference between KB/MB/GB and KiB/MiB/GiB in Data Storage?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Decimal units (KB, MB, GB, TB) use powers of 1,000 (1 KB = 1,000 bytes), which is standard for hard drive and SSD manufacturers. Binary IEC units (KiB, MiB, GiB, TiB) use powers of 1,024 (1 KiB = 1,024 bytes), which is commonly used by operating systems for memory and file sizes."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How are Temperature conversions calculated?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Unlike linear units, temperature scales have different zero points. Celsius to Fahrenheit uses (°C × 9/5) + 32, Fahrenheit to Celsius uses (°F − 32) × 5/9, and Kelvin adds or subtracts 273.15 from Celsius."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How are Months and Years calculated in the Time converter?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Because calendar months vary from 28 to 31 days and leap years have 366 days, the converter uses standard Gregorian average durations: 1 average year = 365.2425 days (31,556,952 seconds) and 1 average month = 1/12 of an average year (30.436875 days or 2,629,746 seconds)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the difference between a US Gallon and an Imperial Gallon?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "One US liquid gallon equals exactly 3.785411784 litres, whereas one UK Imperial gallon equals exactly 4.54609 litres (about 20% larger than a US gallon)."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --header-bg: #202b3c;
+      --header-text: #ffffff;
+      --accent: #1769e0;
+      --accent-hover: #1256ba;
+      --accent-light: #eef4fd;
+      --bg-page: #f5f7fb;
+      --card-bg: #ffffff;
+      --text-primary: #1e293b;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border-color: #dce3ee;
+      --border-focus: #1769e0;
+      --error-bg: #fef2f2;
+      --error-border: #fecaca;
+      --error-text: #b91c1c;
+      --success-bg: #f0fdf4;
+      --success-border: #bbf7d0;
+      --success-text: #166534;
+      --shadow-sm: 0 2px 8px rgba(32, 43, 60, 0.06);
+      --shadow-md: 0 6px 20px rgba(32, 43, 60, 0.08);
+      --radius-md: 10px;
+      --radius-lg: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    .site-header {
+      background-color: var(--header-bg);
+      color: var(--header-text);
+      padding: 0 20px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      height: 66px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .logo-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 1.3rem;
+      letter-spacing: -0.02em;
+    }
+
+    .logo-icon {
+      width: 34px;
+      height: 34px;
+      background: var(--accent);
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1rem;
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(23, 105, 224, 0.4);
+    }
+
+    .logo-text span {
+      color: #60a5fa;
+    }
+
+    .back-home-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      padding: 8px 14px;
+      border-radius: 8px;
+      background-color: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .back-home-btn:hover {
+      background-color: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+    }
+
+    /* Page Shell with Desktop Side Ads */
+    .page-shell {
+      max-width: 1320px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 28px 16px 56px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 24px;
+      flex: 1;
+    }
+
+    .ad-sidebar {
+      width: 160px;
+      flex-shrink: 0;
+      position: sticky;
+      top: 90px;
+    }
+
+    .ad-slot {
+      width: 160px;
+      min-height: 600px;
+      background-color: #ffffff;
+      border: 1.5px dashed #cbd5e1;
+      border-radius: var(--radius-md);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 16px 10px;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .ad-slot-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #94a3b8;
+      margin-bottom: 6px;
+    }
+
+    /* Main Column */
+    .main-container {
+      max-width: 900px;
+      width: 100%;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .page-intro {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .page-intro h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--header-bg);
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .page-intro p {
+      font-size: 1.02rem;
+      color: var(--text-secondary);
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    /* Cards */
+    .card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      padding: 26px;
+      margin-bottom: 24px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 15px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .card-title {
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: var(--header-bg);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .category-badge {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent);
+      background-color: var(--accent-light);
+      padding: 4px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(23, 105, 224, 0.22);
+    }
+
+    /* Form Controls */
+    .top-controls-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .units-row {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 14px;
+      align-items: end;
+      margin-bottom: 20px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .form-group label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 7px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .label-hint {
+      font-size: 0.78rem;
+      font-weight: 400;
+      color: var(--text-muted);
+    }
+
+    .form-control {
+      width: 100%;
+      height: 46px;
+      padding: 0 14px;
+      font-size: 1rem;
+      color: var(--text-primary);
+      background-color: #ffffff;
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-md);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      font-family: inherit;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 3px rgba(23, 105, 224, 0.14);
+    }
+
+    select.form-control {
+      cursor: pointer;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      padding-right: 38px;
+    }
+
+    /* Swap Button */
+    .swap-btn {
+      height: 46px;
+      padding: 0 15px;
+      background-color: var(--accent-light);
+      color: var(--accent);
+      border: 1.5px solid rgba(23, 105, 224, 0.28);
+      border-radius: var(--radius-md);
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .swap-btn:hover {
+      background-color: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .swap-btn svg {
+      transition: transform 0.25s ease;
+    }
+
+    .swap-btn:hover svg {
+      transform: rotate(180deg);
+    }
+
+    /* Primary & Secondary Action Buttons */
+    .button-group {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      flex: 2;
+      min-width: 180px;
+      height: 48px;
+      background-color: var(--accent);
+      color: #ffffff;
+      border: none;
+      border-radius: var(--radius-md);
+      font-size: 1.02rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.1s ease;
+      box-shadow: 0 3px 10px rgba(23, 105, 224, 0.25);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .btn-primary:active {
+      transform: translateY(1px);
+    }
+
+    .btn-secondary {
+      flex: 1;
+      min-width: 120px;
+      height: 48px;
+      background-color: #f1f5f9;
+      color: var(--text-primary);
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-md);
+      font-size: 0.98rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      background-color: #e2e8f0;
+      border-color: #cbd5e1;
+    }
+
+    /* Validation Alert */
+    .alert-box {
+      display: none;
+      margin-top: 18px;
+      padding: 13px 16px;
+      border-radius: var(--radius-md);
+      font-size: 0.93rem;
+      font-weight: 500;
+      background-color: var(--error-bg);
+      border: 1px solid var(--error-border);
+      color: var(--error-text);
+    }
+
+    .alert-box.visible {
+      display: block;
+    }
+
+    /* Category Notice (e.g., Data Storage / Time note) */
+    .category-note {
+      display: none;
+      margin-top: 14px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background-color: #f8fafc;
+      border: 1px solid var(--border-color);
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .category-note.visible {
+      display: block;
+    }
+
+    /* Result Box */
+    .result-box {
+      display: none;
+      margin-top: 22px;
+      padding: 22px;
+      background-color: var(--accent-light);
+      border: 1.5px solid rgba(23, 105, 224, 0.26);
+      border-radius: var(--radius-lg);
+      animation: fadeIn 0.2s ease;
+    }
+
+    .result-box.visible {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .result-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .result-label {
+      font-size: 0.86rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .result-main {
+      font-size: 1.95rem;
+      font-weight: 800;
+      color: var(--header-bg);
+      line-height: 1.25;
+      word-break: break-word;
+    }
+
+    .result-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-utility {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--header-bg);
+      background-color: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .btn-utility:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background-color: #f8fafc;
+    }
+
+    .btn-utility.copied {
+      background-color: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success-text);
+    }
+
+    .result-details {
+      background-color: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      font-size: 0.92rem;
+    }
+
+    .detail-item {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .detail-title {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .detail-value {
+      color: var(--text-primary);
+      font-weight: 600;
+      margin-top: 2px;
+      word-break: break-word;
+    }
+
+    /* Popular Shortcuts Card */
+    .shortcuts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+      gap: 10px;
+    }
+
+    .shortcut-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      text-align: left;
+      padding: 11px 14px;
+      background-color: var(--bg-page);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      color: var(--text-primary);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .shortcut-btn:hover {
+      background-color: var(--accent-light);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .shortcut-tag {
+      font-size: 0.73rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background-color: #ffffff;
+      padding: 2px 7px;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+      flex-shrink: 0;
+    }
+
+    /* Educational & SEO Content */
+    .content-card h2 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--header-bg);
+      margin-bottom: 12px;
+    }
+
+    .content-card h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--header-bg);
+      margin-top: 18px;
+      margin-bottom: 6px;
+    }
+
+    .content-card p {
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+      font-size: 0.96rem;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .info-box {
+      background-color: var(--bg-page);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+
+    .info-box strong {
+      display: block;
+      color: var(--header-bg);
+      margin-bottom: 4px;
+      font-size: 0.95rem;
+    }
+
+    .info-box span {
+      font-size: 0.89rem;
+      color: var(--text-secondary);
+      display: block;
+    }
+
+    /* FAQ Section */
+    .faq-item {
+      border-bottom: 1px solid var(--border-color);
+      padding: 15px 0;
+    }
+
+    .faq-item:first-of-type {
+      padding-top: 4px;
+    }
+
+    .faq-item:last-of-type {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .faq-question {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--header-bg);
+      margin-bottom: 6px;
+    }
+
+    .faq-answer {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      margin-bottom: 0;
+    }
+
+    /* Footer */
+    .site-footer {
+      background-color: var(--header-bg);
+      color: #cbd5e1;
+      padding: 28px 20px;
+      margin-top: auto;
+      font-size: 0.9rem;
+    }
+
+    .footer-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      text-align: center;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px 22px;
+    }
+
+    .footer-links a {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .footer-links a:hover {
+      color: #60a5fa;
+      text-decoration: underline;
+    }
+
+    .footer-copy {
+      font-size: 0.84rem;
+      color: #94a3b8;
+    }
+
+    /* Hide Side Ads on Tablet & Mobile */
+    @media (max-width: 1180px) {
+      .ad-sidebar {
+        display: none;
+      }
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 720px) {
+      .page-intro h1 {
+        font-size: 1.6rem;
+      }
+
+      .card {
+        padding: 20px 16px;
+      }
+
+      .top-controls-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .units-row {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .swap-btn {
+        width: 100%;
+      }
+
+      .result-main {
+        font-size: 1.55rem;
+      }
+
+      .button-group {
+        flex-direction: column;
+      }
+
+      .btn-primary,
+      .btn-secondary {
+        width: 100%;
+      }
+    }
+
+    /* Print / Save as PDF Styles */
+    @media print {
+      body {
+        background-color: #ffffff;
+      }
+
+      .site-header,
+      .ad-sidebar,
+      .button-group,
+      .result-actions,
+      .shortcuts-card,
+      .site-footer {
+        display: none !important;
+      }
+
+      .page-shell {
+        padding: 0;
+      }
+
+      .card {
+        box-shadow: none;
+        border: 1px solid #cbd5e1;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="logo-link" aria-label="CalcConvert Home">
+        <span class="logo-icon">CC</span>
+        <span class="logo-text">Calc<span>Convert</span></span>
+      </a>
+      <a href="index.html" class="back-home-btn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="19" y1="12" x2="5" y2="12"></line>
+          <polyline points="12 19 5 12 12 5"></polyline>
+        </svg>
+        Back to Home
+      </a>
+    </div>
+  </header>
+
+  <!-- Main Page Shell -->
+  <div class="page-shell">
+
+    <!-- Left Desktop Advertisement Placeholder -->
+    <aside class="ad-sidebar" aria-label="Left Advertisement">
+      <div class="ad-slot">
+        <span class="ad-slot-label">Advertisement</span>
+        <span>160 × 600<br>Ad Space</span>
+      </div>
+    </aside>
+
+    <!-- Center Main Content (Max 900px) -->
+    <main class="main-container">
+      <section class="page-intro">
+        <h1>Unit Converter</h1>
+        <p>Convert values across 10 essential scientific, engineering, and everyday measurement categories with high-precision formulas.</p>
+      </section>
+
+      <!-- Main Calculator Card -->
+      <section class="card" aria-labelledby="converter-heading">
+        <div class="card-header">
+          <h2 class="card-title" id="converter-heading">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1769e0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="16 3 21 3 21 8"></polyline>
+              <line x1="4" y1="20" x2="21" y2="3"></line>
+              <polyline points="21 16 21 21 16 21"></polyline>
+              <line x1="15" y1="15" x2="21" y2="21"></line>
+              <line x1="4" y1="4" x2="9" y2="9"></line>
+            </svg>
+            Multi-Category Measurement Converter
+          </h2>
+          <span class="category-badge" id="activeCategoryBadge">Length</span>
+        </div>
+
+        <form id="unitConverterForm" novalidate>
+          <!-- Category & Value Row -->
+          <div class="top-controls-grid">
+            <div class="form-group">
+              <label for="categorySelect">Measurement Category</label>
+              <select id="categorySelect" class="form-control">
+                <option value="length">1. Length</option>
+                <option value="weight">2. Weight / Mass</option>
+                <option value="temperature">3. Temperature</option>
+                <option value="volume">4. Volume</option>
+                <option value="area">5. Area</option>
+                <option value="speed">6. Speed</option>
+                <option value="time">7. Time</option>
+                <option value="data">8. Data Storage</option>
+                <option value="energy">9. Energy</option>
+                <option value="pressure">10. Pressure</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="valueInput">
+                Value to Convert
+                <span class="label-hint" id="valueHint">Enter numeric value</span>
+              </label>
+              <input type="number" id="valueInput" class="form-control" placeholder="e.g. 5" step="any" inputmode="decimal" required>
+            </div>
+          </div>
+
+          <!-- From & To Units Row -->
+          <div class="units-row">
+            <div class="form-group">
+              <label for="fromUnitSelect">From Unit</label>
+              <select id="fromUnitSelect" class="form-control"></select>
+            </div>
+
+            <button type="button" id="swapBtn" class="swap-btn" title="Swap From and To units and recalculate" aria-label="Swap Units">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="17 1 21 5 17 9"></polyline>
+                <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+                <polyline points="7 23 3 19 7 15"></polyline>
+                <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+              </svg>
+              Swap Units
+            </button>
+
+            <div class="form-group">
+              <label for="toUnitSelect">To Unit</label>
+              <select id="toUnitSelect" class="form-control"></select>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="button-group">
+            <button type="submit" id="convertBtn" class="btn-primary">Convert</button>
+            <button type="button" id="resetBtn" class="btn-secondary">Reset</button>
+          </div>
+
+          <!-- Dynamic Category Note -->
+          <div id="categoryNote" class="category-note" role="note"></div>
+
+          <!-- Validation Alert -->
+          <div id="errorBox" class="alert-box" role="alert" aria-live="polite"></div>
+
+          <!-- Conversion Result Panel -->
+          <div id="resultBox" class="result-box" aria-live="polite">
+            <div class="result-top-bar">
+              <div>
+                <div class="result-label" id="resultSubtitle">Conversion Result</div>
+                <div class="result-main" id="resultMainValue">3.106856 Miles</div>
+              </div>
+              <div class="result-actions">
+                <button type="button" id="copyBtn" class="btn-utility" title="Copy result to clipboard">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                  <span id="copyBtnText">Copy Result</span>
+                </button>
+                <button type="button" id="printBtn" class="btn-utility" title="Print or save result as PDF">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                    <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                    <rect x="6" y="14" width="12" height="8"></rect>
+                  </svg>
+                  Print / Save as PDF
+                </button>
+              </div>
+            </div>
+
+            <div class="result-details">
+              <div class="detail-item">
+                <span class="detail-title">Original Input</span>
+                <span class="detail-value" id="detailOriginal">5 Kilometres (km)</span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-title">Converted Output</span>
+                <span class="detail-value" id="detailConverted">3.106856 Miles (mi)</span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-title">Unit Relationship / Formula</span>
+                <span class="detail-value" id="detailFormula">1 km = 0.621371 mi</span>
+              </div>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <!-- Popular Conversion Shortcuts Card -->
+      <section class="card shortcuts-card" aria-labelledby="shortcuts-heading">
+        <div class="card-header">
+          <h2 class="card-title" id="shortcuts-heading">Popular Conversion Shortcuts</h2>
+          <span class="label-hint">Click any preset to calculate instantly</span>
+        </div>
+        <div class="shortcuts-grid">
+          <button type="button" class="shortcut-btn" data-category="length" data-value="5" data-from="km" data-to="mi">
+            <span>5 km to miles</span>
+            <span class="shortcut-tag">Length</span>
+          </button>
+          <button type="button" class="shortcut-btn" data-category="weight" data-value="1" data-from="kg" data-to="lb">
+            <span>1 kg to pounds</span>
+            <span class="shortcut-tag">Weight</span>
+          </button>
+          <button type="button" class="shortcut-btn" data-category="temperature" data-value="25" data-from="C" data-to="F">
+            <span>25°C to °F</span>
+            <span class="shortcut-tag">Temp</span>
+          </button>
+          <button type="button" class="shortcut-btn" data-category="volume" data-value="1" data-from="L" data-to="us_gal">
+            <span>1 litre to US gallons</span>
+            <span class="shortcut-tag">Volume</span>
+          </button>
+          <button type="button" class="shortcut-btn" data-category="area" data-value="1000" data-from="sqft" data-to="sqm">
+            <span>1,000 sq ft to sq metres</span>
+            <span class="shortcut-tag">Area</span>
+          </button>
+          <button type="button" class="shortcut-btn" data-category="speed" data-value="100" data-from="kmh" data-to="mph">
+            <span>100 km/h to mph</span>
+            <span class="shortcut-tag">Speed</span>
+          </button>
+          <button type="button" class="shortcut-btn" data-category="data" data-value="1" data-from="GiB" data-to="GB">
+            <span>1 GiB to GB</span>
+            <span class="shortcut-tag">Data</span>
+          </button>
+          <button type="button" class="shortcut-btn" data-category="pressure" data-value="1" data-from="bar" data-to="psi">
+            <span>1 bar to PSI</span>
+            <span class="shortcut-tag">Pressure</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Explanatory Content Card -->
+      <section class="card content-card">
+        <h2>How Our Online Unit Converter Works</h2>
+        <p>
+          Whether you are working on engineering calculations, cooking recipes, international shipping, academic physics problems, or IT storage planning, accurate unit conversions prevent costly rounding errors. CalcConvert performs conversions locally in your browser using standard SI and imperial conversion factors with high precision.
+        </p>
+
+        <div class="info-grid">
+          <div class="info-box">
+            <strong>Base-Unit Linear Precision</strong>
+            <span>For Length, Weight, Volume, Area, Speed, Time, Data Storage, Energy, and Pressure, your input is converted to a standard base unit before being converted to the target unit. Calculations use standard conversion factors with high precision, while displayed results are rounded for readability.</span>
+          </div>
+          <div class="info-box">
+            <strong>Decimal vs. Binary Data Storage</strong>
+            <span>This tool separates SI decimal storage units (<strong>KB, MB, GB, TB</strong> based on powers of 1,000) from IEC binary units (<strong>KiB, MiB, GiB, TiB</strong> based on powers of 1,024) so storage capacities never get confused.</span>
+          </div>
+          <div class="info-box">
+            <strong>Exact Temperature Equations</strong>
+            <span>Temperature conversions use dedicated affine formulas rather than simple multipliers, supporting negative temperatures down to absolute zero (−273.15 °C / −459.67 °F / 0 K).</span>
+          </div>
+          <div class="info-box">
+            <strong>Average Calendar Time Durations</strong>
+            <span>In the Time category, <strong>Months</strong> and <strong>Years</strong> represent standard Gregorian average durations (1 average year = 365.2425 days; 1 average month = 30.436875 days) rather than variable calendar month lengths.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ Section Card -->
+      <section class="card content-card">
+        <h2>Frequently Asked Questions (FAQs)</h2>
+
+        <div class="faq-item">
+          <div class="faq-question">1. What is the difference between KB, MB, GB and KiB, MiB, GiB?</div>
+          <p class="faq-answer">
+            <strong>Decimal units (KB, MB, GB, TB)</strong> are based on powers of 1,000 (1 KB = 1,000 bytes; 1 GB = 1,000,000,000 bytes) and are used by storage drive manufacturers and network speeds. <strong>Binary IEC units (KiB, MiB, GiB, TiB)</strong> are based on powers of 1,024 (1 KiB = 1,024 bytes; 1 GiB = 1,073,741,824 bytes) and are used by operating systems for RAM and file system reporting.
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">2. Why do Months and Years use average durations in the Time converter?</div>
+          <p class="faq-answer">
+            Individual calendar months contain 28, 29, 30, or 31 days, and calendar years have either 365 or 366 days. For consistent mathematical conversion between seconds, days, months, and years, this converter uses the Gregorian average year of <strong>365.2425 days</strong> (31,556,952 seconds) and an average month of <strong>1/12 year</strong> (30.436875 days or 2,629,746 seconds).
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">3. How does Temperature conversion handle zero and negative values?</div>
+          <p class="faq-answer">
+            Zero and negative temperatures are completely valid in Celsius and Fahrenheit (for example, 0 °C = 32 °F, and −40 °C = −40 °F). In Kelvin, 0 K represents absolute zero (−273.15 °C), so negative Kelvin values are flagged as physically invalid.
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">4. What is the difference between a US Gallon and an Imperial Gallon?</div>
+          <p class="faq-answer">
+            A <strong>US liquid gallon</strong> is defined as 231 cubic inches, which equals exactly <strong>3.785411784 litres</strong>. A <strong>UK Imperial gallon</strong> is defined as exactly <strong>4.54609 litres</strong>, making it approximately 20.095% larger than a US gallon.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <!-- Right Desktop Advertisement Placeholder -->
+    <aside class="ad-sidebar" aria-label="Right Advertisement">
+      <div class="ad-slot">
+        <span class="ad-slot-label">Advertisement</span>
+        <span>160 × 600<br>Ad Space</span>
+      </div>
+    </aside>
+
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <nav class="footer-links" aria-label="Footer Navigation">
+        <a href="about-us.html">About Us</a>
+        <a href="contact-us.html">Contact Us</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="disclaimer.html">Disclaimer</a>
+        <a href="terms-and-conditions.html">Terms &amp; Conditions</a>
+      </nav>
+      <p class="footer-copy">&copy; <span id="currentYear">2026</span> CalcConvert. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      // Conversion Definitions (Base-unit factors for linear categories)
+      var CATEGORIES = {
+        length: {
+          label: "Length",
+          defaultFrom: "km",
+          defaultTo: "mi",
+          defaultExample: "5",
+          allowNegative: false,
+          note: "",
+          baseUnit: "m",
+          units: {
+            mm: { name: "Millimetre", symbol: "mm", toBase: 0.001 },
+            cm: { name: "Centimetre", symbol: "cm", toBase: 0.01 },
+            m: { name: "Metre", symbol: "m", toBase: 1 },
+            km: { name: "Kilometre", symbol: "km", toBase: 1000 },
+            in: { name: "Inch", symbol: "in", toBase: 0.0254 },
+            ft: { name: "Foot", symbol: "ft", toBase: 0.3048 },
+            yd: { name: "Yard", symbol: "yd", toBase: 0.9144 },
+            mi: { name: "Mile", symbol: "mi", toBase: 1609.344 },
+            nmi: { name: "Nautical Mile", symbol: "nmi", toBase: 1852 }
+          }
+        },
+        weight: {
+          label: "Weight / Mass",
+          defaultFrom: "kg",
+          defaultTo: "lb",
+          defaultExample: "1",
+          allowNegative: false,
+          note: "",
+          baseUnit: "kg",
+          units: {
+            mg: { name: "Milligram", symbol: "mg", toBase: 0.000001 },
+            g: { name: "Gram", symbol: "g", toBase: 0.001 },
+            kg: { name: "Kilogram", symbol: "kg", toBase: 1 },
+            t: { name: "Metric Tonne", symbol: "t", toBase: 1000 },
+            oz: { name: "Ounce", symbol: "oz", toBase: 0.028349523125 },
+            lb: { name: "Pound", symbol: "lb", toBase: 0.45359237 },
+            st: { name: "Stone", symbol: "st", toBase: 6.35029318 }
+          }
+        },
+        temperature: {
+          label: "Temperature",
+          defaultFrom: "C",
+          defaultTo: "F",
+          defaultExample: "25",
+          allowNegative: true,
+          note: "Supports positive, zero, and negative temperatures (minimum Kelvin is 0 K = −273.15 °C).",
+          isTemperature: true,
+          units: {
+            C: { name: "Celsius", symbol: "°C" },
+            F: { name: "Fahrenheit", symbol: "°F" },
+            K: { name: "Kelvin", symbol: "K" }
+          }
+        },
+        volume: {
+          label: "Volume",
+          defaultFrom: "L",
+          defaultTo: "us_gal",
+          defaultExample: "1",
+          allowNegative: false,
+          note: "US customary volume units (US Gallon = 3.785411784 L) are distinguished from UK Imperial Gallon (4.54609 L).",
+          baseUnit: "L",
+          units: {
+            mL: { name: "Millilitre", symbol: "mL", toBase: 0.001 },
+            L: { name: "Litre", symbol: "L", toBase: 1 },
+            m3: { name: "Cubic Metre", symbol: "m³", toBase: 1000 },
+            us_gal: { name: "US Gallon", symbol: "US gal", toBase: 3.785411784 },
+            us_qt: { name: "US Quart", symbol: "US qt", toBase: 0.946352946 },
+            us_cup: { name: "US Cup", symbol: "US cup", toBase: 0.2365882365 },
+            tbsp: { name: "Tablespoon (US)", symbol: "tbsp", toBase: 0.01478676478125 },
+            tsp: { name: "Teaspoon (US)", symbol: "tsp", toBase: 0.00492892159375 },
+            imp_gal: { name: "Imperial Gallon", symbol: "Imp gal", toBase: 4.54609 }
+          }
+        },
+        area: {
+          label: "Area",
+          defaultFrom: "sqft",
+          defaultTo: "sqm",
+          defaultExample: "1000",
+          allowNegative: false,
+          note: "",
+          baseUnit: "sqm",
+          units: {
+            sqmm: { name: "Square Millimetre", symbol: "mm²", toBase: 0.000001 },
+            sqcm: { name: "Square Centimetre", symbol: "cm²", toBase: 0.0001 },
+            sqm: { name: "Square Metre", symbol: "m²", toBase: 1 },
+            ha: { name: "Hectare", symbol: "ha", toBase: 10000 },
+            sqkm: { name: "Square Kilometre", symbol: "km²", toBase: 1000000 },
+            sqft: { name: "Square Foot", symbol: "ft²", toBase: 0.09290304 },
+            sqyd: { name: "Square Yard", symbol: "yd²", toBase: 0.83612736 },
+            acre: { name: "Acre", symbol: "ac", toBase: 4046.8564224 },
+            sqmi: { name: "Square Mile", symbol: "mi²", toBase: 2589988.110336 }
+          }
+        },
+        speed: {
+          label: "Speed",
+          defaultFrom: "kmh",
+          defaultTo: "mph",
+          defaultExample: "100",
+          allowNegative: false,
+          note: "",
+          baseUnit: "ms",
+          units: {
+            ms: { name: "Metre per Second", symbol: "m/s", toBase: 1 },
+            kmh: { name: "Kilometre per Hour", symbol: "km/h", toBase: 1 / 3.6 },
+            mph: { name: "Mile per Hour", symbol: "mph", toBase: 0.44704 },
+            kn: { name: "Knot", symbol: "kn", toBase: 1852 / 3600 },
+            fps: { name: "Foot per Second", symbol: "ft/s", toBase: 0.3048 }
+          }
+        },
+        time: {
+          label: "Time",
+          defaultFrom: "hr",
+          defaultTo: "min",
+          defaultExample: "1",
+          allowNegative: false,
+          note: "Note: Months and Years use Gregorian average durations (1 average year = 365.2425 days; 1 average month = 30.436875 days), not variable calendar dates.",
+          baseUnit: "s",
+          units: {
+            ms: { name: "Millisecond", symbol: "ms", toBase: 0.001 },
+            s: { name: "Second", symbol: "s", toBase: 1 },
+            min: { name: "Minute", symbol: "min", toBase: 60 },
+            hr: { name: "Hour", symbol: "hr", toBase: 3600 },
+            day: { name: "Day", symbol: "day", toBase: 86400 },
+            wk: { name: "Week", symbol: "wk", toBase: 604800 },
+            mo: { name: "Month (Average)", symbol: "mo", toBase: 2629746 },
+	    yr: { name: "Year (Average)", symbol: "yr", toBase: 31556952 }
+          }
+        },
+        data: {
+          label: "Data Storage",
+          defaultFrom: "GiB",
+          defaultTo: "GB",
+          defaultExample: "1",
+          allowNegative: false,
+          note: "Decimal SI units (KB, MB, GB, TB) use powers of 1,000. Binary IEC units (KiB, MiB, GiB, TiB) use powers of 1,024.",
+          baseUnit: "B",
+          units: {
+            bit: { name: "Bit", symbol: "b", toBase: 0.125 },
+            B: { name: "Byte", symbol: "B", toBase: 1 },
+            KB: { name: "Kilobyte (Decimal – 10³ B)", symbol: "KB", toBase: 1000 },
+            MB: { name: "Megabyte (Decimal – 10⁶ B)", symbol: "MB", toBase: 1000000 },
+            GB: { name: "Gigabyte (Decimal – 10⁹ B)", symbol: "GB", toBase: 1000000000 },
+            TB: { name: "Terabyte (Decimal – 10¹² B)", symbol: "TB", toBase: 1000000000000 },
+            KiB: { name: "Kibibyte (Binary – 2¹⁰ B)", symbol: "KiB", toBase: 1024 },
+            MiB: { name: "Mebibyte (Binary – 2²⁰ B)", symbol: "MiB", toBase: 1048576 },
+            GiB: { name: "Gibibyte (Binary – 2³⁰ B)", symbol: "GiB", toBase: 1073741824 },
+            TiB: { name: "Tebibyte (Binary – 2⁴⁰ B)", symbol: "TiB", toBase: 1099511627776 }
+          }
+        },
+        energy: {
+          label: "Energy",
+          defaultFrom: "kcal",
+          defaultTo: "kJ",
+          defaultExample: "1",
+          allowNegative: false,
+          note: "Uses thermochemical calorie (1 cal = 4.184 J; 1 kcal = 4,184 J) and BTU (International Table) (1 BTU = 1,055.05585262 J).",
+          baseUnit: "J",
+          units: {
+            J: { name: "Joule", symbol: "J", toBase: 1 },
+            kJ: { name: "Kilojoule", symbol: "kJ", toBase: 1000 },
+            cal: { name: "Calorie (thermochemical)", symbol: "cal", toBase: 4.184 },
+            kcal: { name: "Kilocalorie (Food Calorie)", symbol: "kcal", toBase: 4184 },
+            Wh: { name: "Watt-hour", symbol: "Wh", toBase: 3600 },
+            kWh: { name: "Kilowatt-hour", symbol: "kWh", toBase: 3600000 },
+            BTU: { name: "British Thermal Unit", symbol: "BTU", toBase: 1055.05585262 }
+          }
+        },
+        pressure: {
+          label: "Pressure",
+          defaultFrom: "bar",
+          defaultTo: "psi",
+          defaultExample: "1",
+          allowNegative: false,
+          note: "",
+          baseUnit: "Pa",
+          units: {
+            Pa: { name: "Pascal", symbol: "Pa", toBase: 1 },
+            kPa: { name: "Kilopascal", symbol: "kPa", toBase: 1000 },
+            bar: { name: "Bar", symbol: "bar", toBase: 100000 },
+            psi: { name: "Pound per Square Inch", symbol: "PSI", toBase: 6894.757293168 },
+            atm: { name: "Standard Atmosphere", symbol: "atm", toBase: 101325 },
+            mmHg: { name: "Millimetre of Mercury", symbol: "mmHg", toBase: 133.322387415 }
+          }
+        }
+      };
+
+      // DOM Elements
+      var form = document.getElementById("unitConverterForm");
+      var categorySelect = document.getElementById("categorySelect");
+      var valueInput = document.getElementById("valueInput");
+      var valueHint = document.getElementById("valueHint");
+      var fromUnitSelect = document.getElementById("fromUnitSelect");
+      var toUnitSelect = document.getElementById("toUnitSelect");
+      var swapBtn = document.getElementById("swapBtn");
+      var resetBtn = document.getElementById("resetBtn");
+      var activeCategoryBadge = document.getElementById("activeCategoryBadge");
+      var categoryNote = document.getElementById("categoryNote");
+      var errorBox = document.getElementById("errorBox");
+
+      var resultBox = document.getElementById("resultBox");
+      var resultSubtitle = document.getElementById("resultSubtitle");
+      var resultMainValue = document.getElementById("resultMainValue");
+      var detailOriginal = document.getElementById("detailOriginal");
+      var detailConverted = document.getElementById("detailConverted");
+      var detailFormula = document.getElementById("detailFormula");
+
+      var copyBtn = document.getElementById("copyBtn");
+      var copyBtnText = document.getElementById("copyBtnText");
+      var printBtn = document.getElementById("printBtn");
+      var shortcutButtons = document.querySelectorAll(".shortcut-btn");
+
+      var lastCopyText = "";
+
+      // Set current year in footer
+      var yearSpan = document.getElementById("currentYear");
+      if (yearSpan) {
+        yearSpan.textContent = new Date().getFullYear();
+      }
+
+      // Smart Number Formatting (avoids losing precision on very small or large numbers)
+      function formatNumber(num) {
+        if (!isFinite(num)) return "0";
+        if (Object.is(num, -0) || num === 0) return "0";
+
+        var absVal = Math.abs(num);
+
+        // Very small non-zero numbers: use scientific notation or up to 8 significant digits
+        if (absVal < 0.000001) {
+          return Number(num.toPrecision(6)).toExponential();
+        }
+
+        // Extremely large numbers: use scientific notation above 1e15
+        if (absVal >= 1e15) {
+          return Number(num.toPrecision(8)).toExponential();
+        }
+
+        // Standard range: clean up floating point noise (10 significant digits) and format with commas
+        var cleanNum = Number(num.toPrecision(10));
+        var maxDecimals = absVal < 1 ? 8 : (absVal < 100 ? 6 : 4);
+
+        return cleanNum.toLocaleString("en-US", {
+          minimumFractionDigits: 0,
+          maximumFractionDigits: maxDecimals
+        });
+      }
+
+      // Temperature conversion engine
+      function convertTemperature(val, fromUnit, toUnit) {
+        if (fromUnit === toUnit) return val;
+
+        // Convert to Celsius first
+        var celsius;
+        if (fromUnit === "C") {
+          celsius = val;
+        } else if (fromUnit === "F") {
+          celsius = (val - 32) * (5 / 9);
+        } else if (fromUnit === "K") {
+          celsius = val - 273.15;
+        }
+
+        // Convert from Celsius to Target
+        if (toUnit === "C") {
+          return celsius;
+        } else if (toUnit === "F") {
+          return (celsius * (9 / 5)) + 32;
+        } else if (toUnit === "K") {
+          return celsius + 273.15;
+        }
+        return val;
+      }
+
+      // Build human-readable formula description for Temperature
+      function getTemperatureFormulaText(fromUnit, toUnit) {
+        if (fromUnit === toUnit) return "Same unit (1 : 1)";
+        var map = {
+          "C_F": "°F = (°C × 9/5) + 32",
+          "F_C": "°C = (°F − 32) × 5/9",
+          "C_K": "K = °C + 273.15",
+          "K_C": "°C = K − 273.15",
+          "F_K": "K = ((°F − 32) × 5/9) + 273.15",
+          "K_F": "°F = ((K − 273.15) × 9/5) + 32"
+        };
+        return map[fromUnit + "_" + toUnit] || "";
+      }
+
+      // Populate From and To unit dropdowns when category changes
+      function loadCategoryUnits(categoryKey, preserveResult) {
+        var cat = CATEGORIES[categoryKey];
+        if (!cat) return;
+
+        activeCategoryBadge.textContent = cat.label;
+        valueHint.textContent = cat.allowNegative ? "Supports negative, 0 & positive" : "Enter 0 or positive number";
+
+        if (cat.note) {
+          categoryNote.textContent = cat.note;
+          categoryNote.classList.add("visible");
+        } else {
+          categoryNote.textContent = "";
+          categoryNote.classList.remove("visible");
+        }
+
+        // Safely clear and rebuild options without innerHTML
+        fromUnitSelect.textContent = "";
+        toUnitSelect.textContent = "";
+
+        var unitKeys = Object.keys(cat.units);
+        unitKeys.forEach(function (key) {
+          var u = cat.units[key];
+          var labelText = u.name + " (" + u.symbol + ")";
+
+          var optFrom = document.createElement("option");
+          optFrom.value = key;
+          optFrom.textContent = labelText;
+          fromUnitSelect.appendChild(optFrom);
+
+          var optTo = document.createElement("option");
+          optTo.value = key;
+          optTo.textContent = labelText;
+          toUnitSelect.appendChild(optTo);
+        });
+
+        fromUnitSelect.value = cat.defaultFrom;
+        toUnitSelect.value = cat.defaultTo;
+        valueInput.placeholder = "e.g. " + cat.defaultExample;
+
+        hideError();
+        if (!preserveResult) {
+          resultBox.classList.remove("visible");
+        }
+      }
+
+      function showError(msg) {
+        errorBox.textContent = msg;
+        errorBox.classList.add("visible");
+        resultBox.classList.remove("visible");
+      }
+
+      function hideError() {
+        errorBox.textContent = "";
+        errorBox.classList.remove("visible");
+      }
+
+      // Core Conversion Execution
+      function performConversion() {
+        hideError();
+
+        var catKey = categorySelect.value;
+        var cat = CATEGORIES[catKey];
+        var rawVal = valueInput.value.trim();
+
+        if (rawVal === "") {
+          showError("Please enter a numeric value to convert.");
+          valueInput.focus();
+          return;
+        }
+
+        var numVal = Number(rawVal);
+        if (!isFinite(numVal) || isNaN(numVal)) {
+          showError("Please enter a valid number.");
+          valueInput.focus();
+          return;
+        }
+
+        var fromKey = fromUnitSelect.value;
+        var toKey = toUnitSelect.value;
+        var fromUnit = cat.units[fromKey];
+        var toUnit = cat.units[toKey];
+
+        // Validation rules per category
+        if (!cat.allowNegative && numVal < 0) {
+          showError("Negative values are not valid for " + cat.label + ". Please enter 0 or a positive number.");
+          valueInput.focus();
+          return;
+        }
+
+        if (cat.isTemperature) {
+          if (fromKey === "K" && numVal < 0) {
+            showError("Kelvin cannot be negative (0 K is absolute zero).");
+            valueInput.focus();
+            return;
+          }
+          if (fromKey === "C" && numVal < -273.15) {
+            showError("Temperature in Celsius cannot be below absolute zero (−273.15 °C).");
+            valueInput.focus();
+            return;
+          }
+          if (fromKey === "F" && numVal < -459.67) {
+            showError("Temperature in Fahrenheit cannot be below absolute zero (−459.67 °F).");
+            valueInput.focus();
+            return;
+          }
+        }
+
+        var convertedVal;
+        var formulaText;
+
+        if (cat.isTemperature) {
+          convertedVal = convertTemperature(numVal, fromKey, toKey);
+          formulaText = getTemperatureFormulaText(fromKey, toKey);
+                } else {
+          // Base-unit linear conversion (no intermediate rounding)
+          var baseVal = numVal * fromUnit.toBase;
+          convertedVal = baseVal / toUnit.toBase;
+
+          var unitRatio = fromUnit.toBase / toUnit.toBase;
+          formulaText = "1 " + fromUnit.symbol + " = " + formatNumber(unitRatio) + " " + toUnit.symbol;
+        }
+
+        if (!isFinite(convertedVal)) {
+          showError("The converted value is outside the supported numeric range. Please enter a smaller value.");
+          return;
+        }
+
+        var formattedInput = formatNumber(numVal);
+        var formattedOutput = formatNumber(convertedVal);
+
+        resultSubtitle.textContent = cat.label + " Conversion";
+        resultMainValue.textContent = formattedOutput + " " + toUnit.symbol;
+        detailOriginal.textContent = formattedInput + " " + fromUnit.name + " (" + fromUnit.symbol + ")";
+        detailConverted.textContent = formattedOutput + " " + toUnit.name + " (" + toUnit.symbol + ")";
+        detailFormula.textContent = formulaText;
+
+        lastCopyText = formattedInput + " " + fromUnit.symbol + " = " + formattedOutput + " " + toUnit.symbol;
+        copyBtnText.textContent = "Copy Result";
+        copyBtn.classList.remove("copied");
+
+        resultBox.classList.add("visible");
+      }
+
+      // Swap From & To Units and Recalculate
+      function swapUnits() {
+        var prevFrom = fromUnitSelect.value;
+        var prevTo = toUnitSelect.value;
+
+        fromUnitSelect.value = prevTo;
+        toUnitSelect.value = prevFrom;
+
+        if (valueInput.value.trim() !== "") {
+          performConversion();
+        }
+      }
+
+      // Reset Calculator
+      function resetCalculator() {
+        categorySelect.value = "length";
+        loadCategoryUnits("length", false);
+        valueInput.value = "";
+        hideError();
+        resultBox.classList.remove("visible");
+        valueInput.focus();
+      }
+
+      // Copy Result to Clipboard
+      function copyResult() {
+        if (!lastCopyText) return;
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(lastCopyText).then(function () {
+            copyBtnText.textContent = "Copied!";
+            copyBtn.classList.add("copied");
+            setTimeout(function () {
+              copyBtnText.textContent = "Copy Result";
+              copyBtn.classList.remove("copied");
+            }, 2000);
+          }).catch(fallbackCopy);
+        } else {
+          fallbackCopy();
+        }
+      }
+
+      function fallbackCopy() {
+        var tempInput = document.createElement("textarea");
+        tempInput.value = lastCopyText;
+        tempInput.setAttribute("readonly", "");
+        tempInput.style.position = "absolute";
+        tempInput.style.left = "-9999px";
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        try {
+          document.execCommand("copy");
+          copyBtnText.textContent = "Copied!";
+          copyBtn.classList.add("copied");
+          setTimeout(function () {
+            copyBtnText.textContent = "Copy Result";
+            copyBtn.classList.remove("copied");
+          }, 2000);
+        } catch (err) {
+          // Ignore if clipboard blocked
+        }
+        document.body.removeChild(tempInput);
+      }
+
+      // Event Listeners
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        performConversion();
+      });
+
+      categorySelect.addEventListener("change", function () {
+        var hasVal = valueInput.value.trim() !== "";
+        loadCategoryUnits(categorySelect.value, hasVal);
+        if (hasVal) {
+          performConversion();
+        }
+      });
+
+      fromUnitSelect.addEventListener("change", function () {
+        if (resultBox.classList.contains("visible") && valueInput.value.trim() !== "") {
+          performConversion();
+        }
+      });
+
+      toUnitSelect.addEventListener("change", function () {
+        if (resultBox.classList.contains("visible") && valueInput.value.trim() !== "") {
+          performConversion();
+        }
+      });
+
+      swapBtn.addEventListener("click", swapUnits);
+      resetBtn.addEventListener("click", resetCalculator);
+      copyBtn.addEventListener("click", copyResult);
+      printBtn.addEventListener("click", function () {
+        window.print();
+      });
+
+      // Popular Shortcuts Handler
+      shortcutButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var cat = btn.getAttribute("data-category");
+          var val = btn.getAttribute("data-value");
+          var from = btn.getAttribute("data-from");
+          var to = btn.getAttribute("data-to");
+
+          categorySelect.value = cat;
+          loadCategoryUnits(cat, false);
+          fromUnitSelect.value = from;
+          toUnitSelect.value = to;
+          valueInput.value = val;
+
+          performConversion();
+          resultBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        });
+      });
+
+      // Initialize Default Category on Page Load
+      loadCategoryUnits("length", false);
+    })();
+  </script>
+</body>
+</html>
