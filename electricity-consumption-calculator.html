@@ -74,6 +74,15 @@ button{border:none;padding:11px 18px;border-radius:7px;cursor:pointer;font-size:
 .reset,.secondary{background:#e8edf5;color:#202b3c}
 .add{background:#eaf2ff;color:#1554a5;border:1px solid #bfdbfe}
 .error{display:none;margin-top:12px;color:#b91c1c;font-size:14px;background:#fef2f2;padding:10px;border-radius:7px}
+.preset-modal{display:none;position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:1000;align-items:center;justify-content:center;padding:18px}
+.preset-dialog{background:#fff;width:100%;max-width:440px;border-radius:12px;padding:24px;box-shadow:0 12px 40px rgba(0,0,0,.2)}
+.preset-dialog h3{margin:0 0 16px;color:#1769e0;font-size:19px}
+.preset-dialog .modal-field{margin:13px 0}
+.preset-dialog label{margin-bottom:6px}
+.preset-dialog .hint{margin-top:5px}
+.preset-dialog .buttons{justify-content:flex-end}
+.preset-dialog .add{background:#1769e0;color:#fff;border:0}
+@media(max-width:600px){.preset-dialog{padding:19px}.preset-dialog .buttons button{flex:1}}
 .results{display:none;margin-top:22px}
 .summary-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .summary-item{background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:12px;min-width:0}
@@ -150,6 +159,29 @@ footer p{color:#d1d8e2;font-size:14px}footer a{color:#dce4f0;text-decoration:non
    </div>
    <div class="error" id="error" role="alert"></div>
   </section>
+
+  <div class="preset-modal" id="presetModal" role="dialog" aria-modal="true" aria-labelledby="presetTitle">
+   <div class="preset-dialog">
+    <h3 id="presetTitle">Add Preset Appliance</h3>
+    <div class="modal-field">
+     <label for="presetSelect">Select Appliance</label>
+     <select id="presetSelect">
+      <option value="">-- Select an appliance --</option>
+     </select>
+     <span class="hint">Please select an appliance from the list.</span>
+    </div>
+    <div class="modal-field">
+     <label for="presetQuantity">Number of Appliances</label>
+     <input id="presetQuantity" type="number" min="1" step="1" value="1" placeholder="Please enter the number of appliances">
+     <span class="hint">Please enter the number of appliances.</span>
+    </div>
+    <div class="buttons">
+     <button class="secondary" type="button" id="cancelPresetBtn">Cancel</button>
+     <button class="add" type="button" id="confirmPresetBtn">Add Appliance</button>
+    </div>
+    <div class="error" id="presetError" role="alert"></div>
+   </div>
+  </div>
 
   <section class="calculator" id="results" aria-live="polite">
    <h2>Electricity Consumption &amp; Cost Summary</h2>
@@ -237,12 +269,32 @@ function addRow(data={category:"Other",name:"",qty:1,power:"",hours:""}){
  tr.querySelector(".remove-row").addEventListener("click",()=>{tr.remove();});
  document.getElementById("applianceRows").appendChild(tr);
 }
+function openPresetModal(){
+ const select=document.getElementById("presetSelect");
+ select.innerHTML='<option value="">-- Select an appliance --</option>';
+ presets.forEach((p,i)=>{
+  const option=document.createElement("option");
+  option.value=String(i);
+  option.textContent=`${p.name} (${p.power} kW)`;
+  select.appendChild(option);
+ });
+ document.getElementById("presetQuantity").value="1";
+ document.getElementById("presetError").style.display="none";
+ document.getElementById("presetModal").style.display="flex";
+ select.focus();
+}
+function closePresetModal(){document.getElementById("presetModal").style.display="none";}
 function addPreset(){
- const choice=prompt("Enter preset number:\n"+presets.map((p,i)=>`${i+1}. ${p.name} (${p.power} kW)`).join("\n"));
- if(choice===null)return;
- const index=Number(choice)-1;
- if(!Number.isInteger(index)||index<0||index>=presets.length){alert("Please enter a valid preset number.");return;}
- const p=presets[index];addRow({category:p.category,name:p.name,qty:1,power:p.power,hours:p.hours});
+ const select=document.getElementById("presetSelect");
+ const quantityInput=document.getElementById("presetQuantity");
+ const error=document.getElementById("presetError");
+ const index=select.value===""?-1:Number(select.value);
+ const quantity=Number(quantityInput.value);
+ if(!Number.isInteger(index)||index<0||index>=presets.length){error.textContent="Please select an appliance from the list.";error.style.display="block";select.focus();return;}
+ if(!Number.isInteger(quantity)||quantity<1){error.textContent="Please enter a valid number of appliances (1 or more).";error.style.display="block";quantityInput.focus();return;}
+ const p=presets[index];
+ addRow({category:p.category,name:p.name,qty:quantity,power:p.power,hours:p.hours});
+ closePresetModal();
 }
 function num(id){const v=document.getElementById(id).value.trim();return v===""?NaN:Number(v);}
 function fmt(v){return Number(v).toLocaleString("en",{minimumFractionDigits:2,maximumFractionDigits:2});}
@@ -306,7 +358,10 @@ function resetAll(){
  document.getElementById("error").style.display="none";document.getElementById("results").style.display="none";
 }
 document.getElementById("addRowBtn").addEventListener("click",()=>addRow());
-document.getElementById("presetBtn").addEventListener("click",addPreset);
+document.getElementById("presetBtn").addEventListener("click",openPresetModal);
+document.getElementById("confirmPresetBtn").addEventListener("click",addPreset);
+document.getElementById("cancelPresetBtn").addEventListener("click",closePresetModal);
+document.getElementById("presetModal").addEventListener("click",event=>{if(event.target.id==="presetModal")closePresetModal();});
 document.getElementById("calculateBtn").addEventListener("click",calculate);
 document.getElementById("resetBtn").addEventListener("click",resetAll);
 resetAll();
