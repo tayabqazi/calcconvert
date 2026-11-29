@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Currency Converter – Manual Exchange Rate Calculator | CalcConvert</title>
+  <meta name="description" content="Convert PKR, USD, GBP, EUR, AED, SAR, INR, and other major currencies accurately using your custom manual exchange rate. Fast, private, and offline currency conversion calculator by CalcConvert.">
+  <meta name="keywords" content="currency converter, manual exchange rate calculator, PKR to USD, USD to PKR, AED to PKR, GBP to PKR, forex calculator, CalcConvert">
+  <link rel="canonical" href="https://calcconvert.calcconvert.workers.dev/currency-converter.html">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+  <!-- Open Graph / Social Meta -->
+  <meta property="og:title" content="Currency Converter – Manual Exchange Rate Calculator | CalcConvert">
+  <meta property="og:description" content="Calculate exact currency conversions with your custom exchange rate. Supports PKR, USD, EUR, GBP, AED, SAR, INR, and more.">
+  <meta property="og:url" content="https://calcconvert.calcconvert.workers.dev/currency-converter.html">
+  <meta property="og:type" content="website">
+
+  <!-- Structured Data (FAQPage & WebApplication) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "CalcConvert Manual Currency Converter",
+        "url": "https://calcconvert.calcconvert.workers.dev/currency-converter.html",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "All",
+        "description": "Offline-ready manual currency converter allowing users to calculate conversions across major global currencies using custom exchange rates."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I calculate currency conversion manually?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Multiply the amount in your source currency by the exchange rate for the target currency: Converted Amount = Amount × Exchange Rate. For example, 100 USD × 280 = 28,000 PKR."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why use a manual exchange rate instead of live market rates?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Banks, money changers, remittance providers, and card networks apply their own buy/sell spreads and fees rather than the mid-market interbank rate. Entering your provider's exact rate gives you the true payout or cost."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does the Swap Currencies feature invert the rate?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "When you swap the From and To currencies, the calculator automatically computes the reciprocal rate using the formula: Inverted Rate = 1 ÷ Previous Exchange Rate."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --header-bg: #202b3c;
+      --header-text: #ffffff;
+      --accent: #1769e0;
+      --accent-hover: #1256ba;
+      --accent-light: #eef4fd;
+      --bg-page: #f5f7fb;
+      --card-bg: #ffffff;
+      --text-primary: #1e293b;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border-color: #dce3ee;
+      --border-focus: #1769e0;
+      --success-bg: #f0fdf4;
+      --success-border: #bbf7d0;
+      --success-text: #166534;
+      --error-bg: #fef2f2;
+      --error-border: #fecaca;
+      --error-text: #b91c1c;
+      --shadow-sm: 0 2px 8px rgba(32, 43, 60, 0.06);
+      --shadow-md: 0 6px 20px rgba(32, 43, 60, 0.08);
+      --radius-md: 10px;
+      --radius-lg: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    .site-header {
+      background-color: var(--header-bg);
+      color: var(--header-text);
+      padding: 0 20px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      height: 66px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .logo-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 1.3rem;
+      letter-spacing: -0.02em;
+    }
+
+    .logo-icon {
+      width: 34px;
+      height: 34px;
+      background: var(--accent);
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1rem;
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(23, 105, 224, 0.4);
+    }
+
+    .logo-text span {
+      color: #60a5fa;
+    }
+
+    .back-home-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      padding: 8px 14px;
+      border-radius: 8px;
+      background-color: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .back-home-btn:hover {
+      background-color: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+    }
+
+    /* Main Layout */
+    .main-container {
+      max-width: 960px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 32px 20px 56px;
+      flex: 1;
+    }
+
+    .page-intro {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .page-intro h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--header-bg);
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .page-intro p {
+      font-size: 1.02rem;
+      color: var(--text-secondary);
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    /* Cards */
+    .card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      padding: 28px;
+      margin-bottom: 28px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 16px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .card-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--header-bg);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge-offline {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent);
+      background-color: var(--accent-light);
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(23, 105, 224, 0.2);
+    }
+
+    /* Form Controls */
+    .currency-row {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 14px;
+      align-items: end;
+      margin-bottom: 20px;
+    }
+
+    .inputs-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .form-group label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 7px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .label-hint {
+      font-size: 0.78rem;
+      font-weight: 400;
+      color: var(--text-muted);
+    }
+
+    .form-control {
+      width: 100%;
+      height: 46px;
+      padding: 0 14px;
+      font-size: 1rem;
+      color: var(--text-primary);
+      background-color: #ffffff;
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-md);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      font-family: inherit;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 3px rgba(23, 105, 224, 0.14);
+    }
+
+    select.form-control {
+      cursor: pointer;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      padding-right: 38px;
+    }
+
+    .input-with-prefix {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .currency-tag {
+      position: absolute;
+      right: 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      background-color: var(--bg-page);
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+      pointer-events: none;
+    }
+
+    .input-with-prefix .form-control {
+      padding-right: 68px;
+    }
+
+    .rate-caption {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    /* Swap Button */
+    .swap-btn {
+      height: 46px;
+      padding: 0 14px;
+      background-color: var(--accent-light);
+      color: var(--accent);
+      border: 1.5px solid rgba(23, 105, 224, 0.28);
+      border-radius: var(--radius-md);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .swap-btn:hover {
+      background-color: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .swap-btn svg {
+      transition: transform 0.25s ease;
+    }
+
+    .swap-btn:hover svg {
+      transform: rotate(180deg);
+    }
+
+    /* Action Buttons */
+    .button-group {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      flex: 2;
+      min-width: 180px;
+      height: 48px;
+      background-color: var(--accent);
+      color: #ffffff;
+      border: none;
+      border-radius: var(--radius-md);
+      font-size: 1.02rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.1s ease;
+      box-shadow: 0 3px 10px rgba(23, 105, 224, 0.25);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .btn-primary:active {
+      transform: translateY(1px);
+    }
+
+    .btn-secondary {
+      flex: 1;
+      min-width: 120px;
+      height: 48px;
+      background-color: #f1f5f9;
+      color: var(--text-primary);
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-md);
+      font-size: 0.98rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      background-color: #e2e8f0;
+      border-color: #cbd5e1;
+    }
+
+    /* Validation Alert */
+    .alert-box {
+      display: none;
+      margin-top: 18px;
+      padding: 13px 16px;
+      border-radius: var(--radius-md);
+      font-size: 0.93rem;
+      font-weight: 500;
+      background-color: var(--error-bg);
+      border: 1px solid var(--error-border);
+      color: var(--error-text);
+    }
+
+    .alert-box.visible {
+      display: block;
+    }
+
+    /* Result Box */
+    .result-box {
+      display: none;
+      margin-top: 22px;
+      padding: 22px;
+      background-color: var(--accent-light);
+      border: 1.5px solid rgba(23, 105, 224, 0.25);
+      border-radius: var(--radius-lg);
+      animation: fadeIn 0.22s ease;
+    }
+
+    .result-box.visible {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .result-label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .result-main {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--header-bg);
+      line-height: 1.25;
+      word-break: break-word;
+      margin-bottom: 14px;
+    }
+
+    .result-details {
+      background-color: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      font-size: 0.92rem;
+    }
+
+    .detail-item {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .detail-title {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .detail-value {
+      color: var(--text-primary);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    /* Educational & SEO Content Sections */
+    .content-card h2 {
+      font-size: 1.32rem;
+      font-weight: 700;
+      color: var(--header-bg);
+      margin-bottom: 12px;
+    }
+
+    .content-card h3 {
+      font-size: 1.06rem;
+      font-weight: 700;
+      color: var(--header-bg);
+      margin-top: 18px;
+      margin-bottom: 6px;
+    }
+
+    .content-card p {
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+      font-size: 0.97rem;
+    }
+
+    .formula-banner {
+      background-color: #f8fafc;
+      border-left: 4px solid var(--accent);
+      border-top: 1px solid var(--border-color);
+      border-right: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-color);
+      padding: 14px 18px;
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      margin: 14px 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.96rem;
+      color: var(--header-bg);
+      font-weight: 600;
+    }
+
+    .example-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .example-box {
+      background-color: var(--bg-page);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+
+    .example-box strong {
+      display: block;
+      color: var(--header-bg);
+      margin-bottom: 4px;
+      font-size: 0.95rem;
+    }
+
+    .example-box span {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    /* FAQ Accordion / List */
+    .faq-item {
+      border-bottom: 1px solid var(--border-color);
+      padding: 15px 0;
+    }
+
+    .faq-item:first-of-type {
+      padding-top: 6px;
+    }
+
+    .faq-item:last-of-type {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .faq-question {
+      font-size: 1.03rem;
+      font-weight: 700;
+      color: var(--header-bg);
+      margin-bottom: 6px;
+    }
+
+    .faq-answer {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      margin-bottom: 0;
+    }
+
+    /* Footer */
+    .site-footer {
+      background-color: var(--header-bg);
+      color: #cbd5e1;
+      padding: 28px 20px;
+      margin-top: auto;
+      font-size: 0.9rem;
+    }
+
+    .footer-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      text-align: center;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px 22px;
+    }
+
+    .footer-links a {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .footer-links a:hover {
+      color: #60a5fa;
+      text-decoration: underline;
+    }
+
+    .footer-copy {
+      font-size: 0.84rem;
+      color: #94a3b8;
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 720px) {
+      .page-intro h1 {
+        font-size: 1.6rem;
+      }
+
+      .card {
+        padding: 20px 16px;
+      }
+
+      .currency-row {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .swap-btn {
+        width: 100%;
+      }
+
+      .inputs-row {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .result-main {
+        font-size: 1.6rem;
+      }
+
+      .button-group {
+        flex-direction: column;
+      }
+
+      .btn-primary,
+      .btn-secondary {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="logo-link" aria-label="CalcConvert Home">
+        <span class="logo-icon">CC</span>
+        <span class="logo-text">Calc<span>Convert</span></span>
+      </a>
+      <a href="index.html" class="back-home-btn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="19" y1="12" x2="5" y2="12"></line>
+          <polyline points="12 19 5 12 12 5"></polyline>
+        </svg>
+        Back to Home
+      </a>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-container">
+    <section class="page-intro">
+      <h1>Currency Converter</h1>
+      <p>Convert between PKR, USD, GBP, EUR, AED, SAR, INR, and other world currencies using your exact custom exchange rate.</p>
+    </section>
+
+    <!-- Calculator Card -->
+    <section class="card" aria-labelledby="calculator-heading">
+      <div class="card-header">
+        <h2 class="card-title" id="calculator-heading">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1769e0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="12" y1="1" x2="12" y2="23"></line>
+            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+          </svg>
+          Manual Exchange Rate Calculator
+        </h2>
+        <span class="badge-offline">Custom Rate • Offline Ready</span>
+      </div>
+
+      <form id="currencyForm" novalidate>
+        <!-- Currency Selection Row -->
+        <div class="currency-row">
+          <div class="form-group">
+            <label for="fromCurrency">From Currency</label>
+            <select id="fromCurrency" class="form-control">
+              <option value="USD" selected>USD – US Dollar ($)</option>
+              <option value="PKR">PKR – Pakistani Rupee (₨)</option>
+              <option value="GBP">GBP – British Pound (£)</option>
+              <option value="EUR">EUR – Euro (€)</option>
+              <option value="AED">AED – UAE Dirham (د.إ)</option>
+              <option value="SAR">SAR – Saudi Riyal (﷼)</option>
+              <option value="INR">INR – Indian Rupee (₹)</option>
+              <option value="CAD">CAD – Canadian Dollar (C$)</option>
+              <option value="AUD">AUD – Australian Dollar (A$)</option>
+              <option value="JPY">JPY – Japanese Yen (¥)</option>
+              <option value="CNY">CNY – Chinese Yuan (¥)</option>
+              <option value="CHF">CHF – Swiss Franc (CHF)</option>
+              <option value="SGD">SGD – Singapore Dollar (S$)</option>
+              <option value="QAR">QAR – Qatari Riyal (ر.ق)</option>
+              <option value="KWD">KWD – Kuwaiti Dinar (د.ك)</option>
+              <option value="OMR">OMR – Omani Rial (ر.ع.)</option>
+              <option value="BHD">BHD – Bahraini Dinar (.د.ب)</option>
+              <option value="TRY">TRY – Turkish Lira (₺)</option>
+              <option value="MYR">MYR – Malaysian Ringgit (RM)</option>
+              <option value="NZD">NZD – New Zealand Dollar (NZ$)</option>
+              <option value="ZAR">ZAR – South African Rand (R)</option>
+              <option value="HKD">HKD – Hong Kong Dollar (HK$)</option>
+              <option value="SEK">SEK – Swedish Krona (kr)</option>
+              <option value="NOK">NOK – Norwegian Krone (kr)</option>
+            </select>
+          </div>
+
+          <button type="button" id="swapBtn" class="swap-btn" title="Swap From and To currencies and invert exchange rate" aria-label="Swap Currencies">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="17 1 21 5 17 9"></polyline>
+              <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+              <polyline points="7 23 3 19 7 15"></polyline>
+              <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+            </svg>
+            Swap
+          </button>
+
+          <div class="form-group">
+            <label for="toCurrency">To Currency</label>
+            <select id="toCurrency" class="form-control">
+              <option value="PKR" selected>PKR – Pakistani Rupee (₨)</option>
+              <option value="USD">USD – US Dollar ($)</option>
+              <option value="GBP">GBP – British Pound (£)</option>
+              <option value="EUR">EUR – Euro (€)</option>
+              <option value="AED">AED – UAE Dirham (د.إ)</option>
+              <option value="SAR">SAR – Saudi Riyal (﷼)</option>
+              <option value="INR">INR – Indian Rupee (₹)</option>
+              <option value="CAD">CAD – Canadian Dollar (C$)</option>
+              <option value="AUD">AUD – Australian Dollar (A$)</option>
+              <option value="JPY">JPY – Japanese Yen (¥)</option>
+              <option value="CNY">CNY – Chinese Yuan (¥)</option>
+              <option value="CHF">CHF – Swiss Franc (CHF)</option>
+              <option value="SGD">SGD – Singapore Dollar (S$)</option>
+              <option value="QAR">QAR – Qatari Riyal (ر.ق)</option>
+              <option value="KWD">KWD – Kuwaiti Dinar (د.ك)</option>
+              <option value="OMR">OMR – Omani Rial (ر.ع.)</option>
+              <option value="BHD">BHD – Bahraini Dinar (.د.ب)</option>
+              <option value="TRY">TRY – Turkish Lira (₺)</option>
+              <option value="MYR">MYR – Malaysian Ringgit (RM)</option>
+              <option value="NZD">NZD – New Zealand Dollar (NZ$)</option>
+              <option value="ZAR">ZAR – South African Rand (R)</option>
+              <option value="HKD">HKD – Hong Kong Dollar (HK$)</option>
+              <option value="SEK">SEK – Swedish Krona (kr)</option>
+              <option value="NOK">NOK – Norwegian Krone (kr)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Amount & Exchange Rate Row -->
+        <div class="inputs-row">
+          <div class="form-group">
+            <label for="amountInput">
+              Amount
+              <span class="label-hint">Enter value &gt; 0</span>
+            </label>
+            <div class="input-with-prefix">
+              <input type="number" id="amountInput" class="form-control" placeholder="e.g. 100" step="any" min="0" inputmode="decimal" required>
+              <span class="currency-tag" id="amountCurrencyTag">USD</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="rateInput">
+              Manual Exchange Rate
+              <span class="label-hint" id="ratePairHint">1 USD = ? PKR</span>
+            </label>
+            <div class="input-with-prefix">
+              <input type="number" id="rateInput" class="form-control" placeholder="e.g. 280" step="any" min="0" inputmode="decimal" required>
+              <span class="currency-tag" id="rateCurrencyTag">PKR</span>
+            </div>
+            <div class="rate-caption" id="rateCaptionText">Enter how many PKR equal 1 USD.</div>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="button-group">
+          <button type="submit" id="convertBtn" class="btn-primary">Convert Currency</button>
+          <button type="button" id="resetBtn" class="btn-secondary">Reset</button>
+        </div>
+
+        <!-- Error Message -->
+        <div id="errorBox" class="alert-box" role="alert" aria-live="polite"></div>
+
+        <!-- Result Display -->
+        <div id="resultBox" class="result-box" aria-live="polite">
+          <div class="result-label" id="resultSummaryHeader">Converted Amount</div>
+          <div class="result-main" id="convertedOutput">28,000.00 PKR</div>
+          <div class="result-details">
+            <div class="detail-item">
+              <span class="detail-title">Calculation Formula</span>
+              <span class="detail-value" id="detailFormula">100 USD × 280 = 28,000 PKR</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-title">Applied Exchange Rate</span>
+              <span class="detail-value" id="detailDirectRate">1 USD = 280 PKR</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-title">Inverse Exchange Rate</span>
+              <span class="detail-value" id="detailInverseRate">1 PKR = 0.003571 USD</span>
+            </div>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <!-- Guide & Formula Card -->
+    <section class="card content-card">
+      <h2>How to Use the Manual Currency Converter</h2>
+      <p>
+        Unlike standard market tickers that display mid-market interbank estimates, this calculator lets you enter the exact buy or sell rate quoted by your bank, exchange bureau, remittance app, or invoice agreement. Because all calculations run locally in your browser with zero external API calls, your numbers stay fast, accurate, and private.
+      </p>
+
+      <h3>Currency Conversion Formula</h3>
+      <p>To convert an amount from one currency to another, multiply the source amount by the target currency's exchange rate:</p>
+      <div class="formula-banner">
+        Converted Amount = Amount × Manual Exchange Rate
+      </div>
+
+      <div class="example-grid">
+        <div class="example-box">
+          <strong>Example 1: USD to PKR</strong>
+          <span>Converting <strong>100 USD</strong> at a manual rate of <strong>280 PKR</strong> per USD:<br>100 × 280 = <strong>28,000.00 PKR</strong></span>
+        </div>
+        <div class="example-box">
+          <strong>Example 2: Swapping Currencies (PKR to USD)</strong>
+          <span>Clicking <strong>Swap</strong> automatically inverts the rate (1 ÷ 280 = 0.00357143):<br>28,000 × 0.00357143 = <strong>100.00 USD</strong></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQs Card -->
+    <section class="card content-card">
+      <h2>Frequently Asked Questions (FAQs)</h2>
+
+      <div class="faq-item">
+        <div class="faq-question">1. Why doesn't this converter pull automatic live exchange rates?</div>
+        <p class="faq-answer">
+          Live online rates reflect mid-market interbank averages that retail customers rarely receive. Banks, exchange houses, and remittance services add spreads or processing margins. Entering your own rate ensures the converted figure matches your actual receipt, bill, or remittance payout.
+        </p>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">2. What happens to my exchange rate when I click the Swap button?</div>
+        <p class="faq-answer">
+          Clicking <strong>Swap</strong> switches the <em>From Currency</em> and <em>To Currency</em> dropdowns. If you have already entered a valid exchange rate, the tool automatically calculates its exact reciprocal (<code>1 ÷ Previous Rate</code>) so you can convert in the reverse direction immediately.
+        </p>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">3. Which currencies are supported?</div>
+        <p class="faq-answer">
+          You can convert between 24 widely traded currencies including Pakistani Rupee (PKR), US Dollar (USD), British Pound (GBP), Euro (EUR), UAE Dirham (AED), Saudi Riyal (SAR), Indian Rupee (INR), Canadian Dollar (CAD), Australian Dollar (AUD), Japanese Yen (JPY), Chinese Yuan (CNY), Swiss Franc (CHF), and Singapore Dollar (SGD).
+        </p>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">4. How many decimal places are shown in the result?</div>
+        <p class="faq-answer">
+          Converted amounts are normally shown to 2 decimal places (with extra decimals for very small amounts). Exchange rates are displayed with up to 12 significant digits, while calculations retain the available JavaScript numeric precision.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <nav class="footer-links" aria-label="Footer Navigation">
+        <a href="about-us.html">About Us</a>
+        <a href="contact-us.html">Contact Us</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="disclaimer.html">Disclaimer</a>
+        <a href="terms-and-conditions.html">Terms &amp; Conditions</a>
+      </nav>
+      <p class="footer-copy">&copy; <span id="currentYear">2026</span> CalcConvert. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      // DOM Elements
+      var form = document.getElementById("currencyForm");
+      var fromCurrencyEl = document.getElementById("fromCurrency");
+      var toCurrencyEl = document.getElementById("toCurrency");
+      var amountInputEl = document.getElementById("amountInput");
+      var rateInputEl = document.getElementById("rateInput");
+      var swapBtn = document.getElementById("swapBtn");
+      var resetBtn = document.getElementById("resetBtn");
+
+      var amountCurrencyTag = document.getElementById("amountCurrencyTag");
+      var rateCurrencyTag = document.getElementById("rateCurrencyTag");
+      var ratePairHint = document.getElementById("ratePairHint");
+      var rateCaptionText = document.getElementById("rateCaptionText");
+
+      var errorBox = document.getElementById("errorBox");
+      var resultBox = document.getElementById("resultBox");
+      var resultSummaryHeader = document.getElementById("resultSummaryHeader");
+      var convertedOutput = document.getElementById("convertedOutput");
+      var detailFormula = document.getElementById("detailFormula");
+      var detailDirectRate = document.getElementById("detailDirectRate");
+      var detailInverseRate = document.getElementById("detailInverseRate");
+
+      // Set dynamic footer year
+      var yearEl = document.getElementById("currentYear");
+      if (yearEl) {
+        yearEl.textContent = new Date().getFullYear();
+      }
+
+      // Format number cleanly with commas
+      function formatCurrencyAmount(value) {
+        if (!isFinite(value)) return "0.00";
+        if (Math.abs(value) > 0 && Math.abs(value) < 0.01) {
+          return value.toLocaleString("en-US", {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 6
+          });
+        }
+        return value.toLocaleString("en-US", {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2
+        });
+      }
+
+      function formatRateDisplay(value) {
+        if (!isFinite(value)) return "0";
+        // Show up to 12 significant digits to avoid hiding useful rate precision.
+        return value.toLocaleString("en-US", {
+          maximumSignificantDigits: 12
+        });
+      }
+
+      // Update currency tags and labels when dropdowns change
+      function updateCurrencyLabels() {
+        var fromCode = fromCurrencyEl.value;
+        var toCode = toCurrencyEl.value;
+
+        amountCurrencyTag.textContent = fromCode;
+        rateCurrencyTag.textContent = toCode;
+        ratePairHint.textContent = "1 " + fromCode + " = ? " + toCode;
+        rateCaptionText.textContent = "Enter how many " + toCode + " equal 1 " + fromCode + ".";
+      }
+
+      function showError(message) {
+        errorBox.textContent = message;
+        errorBox.classList.add("visible");
+        resultBox.classList.remove("visible");
+      }
+
+      function hideError() {
+        errorBox.textContent = "";
+        errorBox.classList.remove("visible");
+      }
+
+      // Validate inputs and run calculation
+      function performConversion() {
+        hideError();
+
+        var fromCode = fromCurrencyEl.value;
+        var toCode = toCurrencyEl.value;
+        var rawAmount = amountInputEl.value.trim();
+        var rawRate = rateInputEl.value.trim();
+
+        if (fromCode === toCode) {
+          showError("Please select two different currencies to convert.");
+          toCurrencyEl.focus();
+          return;
+        }
+
+        if (rawAmount === "") {
+          showError("Please enter an amount to convert.");
+          amountInputEl.focus();
+          return;
+        }
+
+        var amount = Number(rawAmount);
+        if (!isFinite(amount) || isNaN(amount)) {
+          showError("Please enter a valid numeric amount.");
+          amountInputEl.focus();
+          return;
+        }
+
+        if (amount <= 0) {
+          showError("Amount must be greater than zero.");
+          amountInputEl.focus();
+          return;
+        }
+
+        if (rawRate === "") {
+          showError("Please enter a manual exchange rate.");
+          rateInputEl.focus();
+          return;
+        }
+
+        var rate = Number(rawRate);
+        if (!isFinite(rate) || isNaN(rate)) {
+          showError("Please enter a valid numeric exchange rate.");
+          rateInputEl.focus();
+          return;
+        }
+
+        if (rate <= 0) {
+          showError("Exchange rate must be greater than zero.");
+          rateInputEl.focus();
+          return;
+        }
+
+        // Core calculation: Converted Amount = Amount * Manual Exchange Rate
+        var convertedAmount = amount * rate;
+        var inverseRate = 1 / rate;
+
+        if (!isFinite(convertedAmount) || !isFinite(inverseRate)) {
+          showError("The amount or exchange rate is too large or too small to calculate. Please check your values.");
+          return;
+        }
+
+        // Populate Result UI
+        resultSummaryHeader.textContent =
+          formatCurrencyAmount(amount) + " " + fromCode + " equals";
+        convertedOutput.textContent =
+          formatCurrencyAmount(convertedAmount) + " " + toCode;
+
+        detailFormula.textContent =
+          formatCurrencyAmount(amount) + " " + fromCode +
+          " × " + formatRateDisplay(rate) +
+          " = " + formatCurrencyAmount(convertedAmount) + " " + toCode;
+
+        detailDirectRate.textContent =
+          "1 " + fromCode + " = " + formatRateDisplay(rate) + " " + toCode;
+
+        detailInverseRate.textContent =
+          "1 " + toCode + " = " + formatRateDisplay(inverseRate) + " " + fromCode;
+
+        resultBox.classList.add("visible");
+      }
+
+      // Swap From & To Currencies and Invert Exchange Rate (1 / previous rate)
+      function swapCurrencies() {
+        var previousFrom = fromCurrencyEl.value;
+        var previousTo = toCurrencyEl.value;
+
+        fromCurrencyEl.value = previousTo;
+        toCurrencyEl.value = previousFrom;
+        updateCurrencyLabels();
+
+        var rawRate = rateInputEl.value.trim();
+        var numericRate = Number(rawRate);
+
+        if (rawRate !== "" && isFinite(numericRate) && numericRate > 0) {
+          var invertedRate = 1 / numericRate;
+          // Keep JavaScript's full available numeric precision for the reverse conversion.
+          rateInputEl.value = String(invertedRate);
+        }
+
+        // Recalculate automatically if valid amount & rate are present
+        var rawAmount = amountInputEl.value.trim();
+        var numericAmount = Number(rawAmount);
+        if (
+          rawAmount !== "" &&
+          isFinite(numericAmount) &&
+          numericAmount > 0 &&
+          rateInputEl.value.trim() !== "" &&
+          Number(rateInputEl.value) > 0
+        ) {
+          performConversion();
+        } else {
+          hideError();
+          resultBox.classList.remove("visible");
+        }
+      }
+
+      // Reset all fields to initial state
+      function resetCalculator() {
+        fromCurrencyEl.value = "USD";
+        toCurrencyEl.value = "PKR";
+        amountInputEl.value = "";
+        rateInputEl.value = "";
+        updateCurrencyLabels();
+        hideError();
+        resultBox.classList.remove("visible");
+        amountInputEl.focus();
+      }
+
+      // Event Listeners
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        performConversion();
+      });
+
+      function handleCurrencyChange() {
+        updateCurrencyLabels();
+        // A rate entered for the previous currency pair must not be reused.
+        rateInputEl.value = "";
+        hideError();
+        resultBox.classList.remove("visible");
+      }
+
+      fromCurrencyEl.addEventListener("change", handleCurrencyChange);
+      toCurrencyEl.addEventListener("change", handleCurrencyChange);
+
+      swapBtn.addEventListener("click", swapCurrencies);
+      resetBtn.addEventListener("click", resetCalculator);
+
+      // Initialize labels on load
+      updateCurrencyLabels();
+    })();
+  </script>
+</body>
+</html>
