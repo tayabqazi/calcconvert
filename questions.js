@@ -4068,7 +4068,7 @@
       "36",
       "40"
     ],
-    "explanation": "Unit cubes with both colors lie on the 4 top edges and 4 bottom edges (8 edges total). Each edge has 5 cubes, and all 5 touch both a side (red) face and top/bottom (blue) face? Wait: corner cubes touch 2 red + 1 blue (so yes, both!). Along the top ring of 5×5, the outer border has 5² − 3² = 16 cubes, all touching top (blue) and at least one side (red). Same for bottom ring: 16 + 16 = 32!",
+    "explanation": "A unit cube has both red and blue paint only if it lies on the perimeter of the top or bottom layer. Each 5×5 layer has 5² − 3² = 16 perimeter cubes. Since there are two such layers, the total is 16 + 16 = 32.",
     "diagram": null
   },
   {
@@ -4180,7 +4180,7 @@
       "Always Prisoner 1",
       "No one can ever be sure"
     ],
-    "explanation": "Wait: if 3 and 4 have the SAME color, 2 immediately knows his is the opposite. If 3 and 4 have DIFFERENT colors, 2 stays silent—so 3 deduces 3 and 4 differ and calls out the opposite of 4's hat!",
+    "explanation": "If Prisoners 3 and 4 wear the same color, Prisoner 2 can deduce that his own hat is the opposite color, because exactly two hats of each color are worn. If their hats differ, Prisoner 2 cannot determine his color and remains silent. Prisoner 3 hears this silence and deduces that his own hat must be opposite to Prisoner 4's hat. Therefore, Prisoner 2 speaks first if 3 and 4 match; otherwise, Prisoner 3 speaks first.",
     "diagram": null
   },
   {
