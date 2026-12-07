@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <meta name="description" content="Estimate the electricity units and cost required to charge your electric vehicle battery from its current level to your target percentage.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://calcconvert.tayabqazi.workers.dev/ev-charging-cost-calculator.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="EV Charging Cost Calculator | CalcConvert">
+  <meta property="og:description" content="Calculate EV battery energy, electricity units, charging losses and estimated charging cost.">
+  <meta property="og:url" content="https://calcconvert.tayabqazi.workers.dev/ev-charging-cost-calculator.html">
+  <meta property="og:site_name" content="CalcConvert">
+  <title>EV Charging Cost Calculator | CalcConvert</title>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "CalcConvert EV Charging Cost Calculator",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "url": "https://calcconvert.tayabqazi.workers.dev/ev-charging-cost-calculator.html",
+    "description": "A free calculator to estimate EV battery charging energy, electricity consumption and charging cost.",
+    "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How is EV charging cost calculated?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The calculator finds the battery energy needed from the difference between the target and current battery percentages. It then adjusts for charging efficiency to estimate electricity drawn from the supply and multiplies that amount by your electricity rate."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the difference between kW and kWh?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "kW measures power, while kWh measures energy. Battery capacity and electricity consumption are measured in kWh."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why is charging efficiency included?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Some energy is lost during charging due to heat and charging-system overhead. Charging efficiency helps estimate the electricity taken from the supply rather than only the energy stored in the battery."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is the charging cost exact?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. It is an estimate based on the battery capacity, battery percentages, electricity rate and charging efficiency entered. Actual consumption can vary by vehicle, charger, temperature and charging conditions."
+        }
+      }
+    ]
+  }
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Arial, sans-serif; background: #f5f7fb; color: #202b3c; line-height: 1.6; }
+    header { background: #202b3c; padding: 17px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .logo { color: white; font-size: 25px; font-weight: bold; text-decoration: none; }
+    .logo span { color: #4d9aff; }
+    .home-link { color: white; text-decoration: none; font-size: 14px; }
+    .container { max-width: 900px; margin: 35px auto; padding: 0 18px; }
+    .intro { margin-bottom: 25px; }
+    h1 { font-size: 30px; margin: 0 0 10px; line-height: 1.25; }
+    .calculator, .info { background: white; border-radius: 12px; padding: 25px; margin-bottom: 20px; box-shadow: 0 3px 15px rgba(0,0,0,0.05); }
+    .calculator h2, .info h2 { font-size: 20px; margin: 0 0 18px; color: #1769e0; }
+    .section-note { margin: -9px 0 17px; color: #64748b; font-size: 13px; }
+    .inputs { display: flex; gap: 14px; flex-wrap: wrap; }
+    .field { flex: 1; min-width: 190px; }
+    label { display: block; font-weight: bold; font-size: 14px; margin-bottom: 7px; }
+    input, select { width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 7px; font-size: 16px; color: #202b3c; background: white; }
+    input:focus, select:focus { outline: none; border-color: #1769e0; box-shadow: 0 0 0 2px rgba(23,105,224,0.12); }
+    .hint { display: block; color: #64748b; font-size: 12px; margin-top: 5px; }
+    .buttons { display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap; }
+    button { border: none; padding: 11px 20px; border-radius: 7px; cursor: pointer; font-size: 15px; font-weight: bold; }
+    .calculate { background: #1769e0; color: white; }
+    .calculate:hover { background: #1055bd; }
+    .reset { background: #e8edf5; color: #202b3c; }
+    .print-button { background: #15803d; color: white; margin-top: 16px; }
+    .print-button:hover { background: #166534; }
+    .error { display: none; margin-top: 14px; padding: 11px 13px; border-radius: 7px; background: #fef2f2; color: #b91c1c; font-size: 14px; }
+    .results { display: none; margin-top: 24px; }
+    .results h2 { color: #1769e0; font-size: 21px; margin: 0 0 14px; }
+    .result-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .result-box { background: #f8fafc; border: 1px solid #e2e8f0; padding: 16px; border-radius: 9px; min-width: 0; }
+    .result-box small { display: block; color: #64748b; font-size: 12px; margin-bottom: 6px; }
+    .result-box strong { font-size: 21px; color: #0f172a; overflow-wrap: anywhere; }
+    .result-box.highlight { background: #eff6ff; border-color: #bfdbfe; }
+    .result-box.highlight strong { color: #1d4ed8; }
+    .result-box.green { background: #f0fdf4; border-color: #bbf7d0; }
+    .result-box.green strong { color: #15803d; }
+    .result-note { font-size: 12px; color: #64748b; margin-top: 13px; line-height: 1.7; }
+    .info h3 { font-size: 17px; margin: 18px 0 5px; }
+    .info p { color: #475569; font-size: 14px; margin: 6px 0 12px; }
+    .formula { background: #f8fafc; border-left: 4px solid #1769e0; padding: 12px 15px; margin: 12px 0; font-size: 14px; overflow-wrap: anywhere; }
+    .faq-item { padding: 13px 0; border-bottom: 1px solid #e2e8f0; }
+    .faq-item:last-child { border-bottom: 0; }
+    .faq-item h3 { margin: 0 0 5px; font-size: 15px; }
+    .faq-item p { margin: 0; }
+    footer { background: #202b3c; color: white; text-align: center; padding: 28px 15px; margin-top: 45px; }
+    footer p { color: #d1d8e2; font-size: 14px; }
+    footer a { color: #dce4f0; text-decoration: none; margin: 0 8px; font-size: 14px; }
+    @media(max-width: 600px) {
+      h1 { font-size: 26px; }
+      .calculator, .info { padding: 20px; }
+      .field { min-width: 100%; }
+      .result-grid { grid-template-columns: 1fr; }
+    }
+    @media print {
+      @page { margin: 15mm; }
+      body * { visibility: hidden !important; }
+      #results, #results * { visibility: visible !important; }
+      #results { display: block !important; position: absolute; left: 0; top: 0; width: 100%; margin: 0; padding: 0; background: white; box-shadow: none; }
+      .print-button { display: none !important; }
+      .result-box { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <a href="index.html" class="logo">Calc<span>Convert</span></a>
+  <a href="index.html" class="home-link">Back to Home</a>
+</header>
+
+<main class="container">
+  <section class="intro">
+    <h1>EV Charging Cost Calculator</h1>
+    <p>Estimate how much electricity and money you need to charge your electric vehicle battery from its current level to your target percentage. Include charging efficiency for a more realistic estimate.</p>
+  </section>
+
+  <section class="calculator">
+    <h2>1. Battery & Charging Details</h2>
+    <p class="section-note">Enter your EV battery capacity and the current and target battery levels.</p>
+    <div class="inputs">
+      <div class="field">
+        <label for="currency">Currency</label>
+        <select id="currency">
+          <option value="PKR" selected>PKR - Pakistani Rupee</option>
+          <option value="USD">USD - US Dollar</option>
+          <option value="GBP">GBP - British Pound</option>
+          <option value="EUR">EUR - Euro</option>
+          <option value="AED">AED - UAE Dirham</option>
+          <option value="SAR">SAR - Saudi Riyal</option>
+          <option value="INR">INR - Indian Rupee</option>
+          <option value="CAD">CAD - Canadian Dollar</option>
+          <option value="AUD">AUD - Australian Dollar</option>
+          <option value="BDT">BDT - Bangladeshi Taka</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="batteryCapacity">Battery Capacity (kWh)</label>
+        <input type="number" id="batteryCapacity" min="0.01" step="any" value="45" placeholder="e.g. 45">
+        <span class="hint">Use the battery's usable capacity if available.</span>
+      </div>
+      <div class="field">
+        <label for="currentLevel">Current Battery Level (%)</label>
+        <input type="number" id="currentLevel" min="0" max="100" step="any" value="20" placeholder="e.g. 20">
+      </div>
+      <div class="field">
+        <label for="targetLevel">Target Battery Level (%)</label>
+        <input type="number" id="targetLevel" min="0" max="100" step="any" value="80" placeholder="e.g. 80">
+      </div>
+    </div>
+  </section>
+
+  <section class="calculator">
+    <h2>2. Electricity & Charging Efficiency</h2>
+    <p class="section-note">Enter the electricity rate charged by your home, office or public charging provider.</p>
+    <div class="inputs">
+      <div class="field">
+        <label for="electricityRate">Electricity Rate per Unit (kWh)</label>
+        <input type="number" id="electricityRate" min="0" step="any" value="60" placeholder="e.g. 60">
+        <span class="hint">Enter the rate in your selected currency per kWh (unit).</span>
+      </div>
+      <div class="field">
+        <label for="efficiency">Charging Efficiency (%)</label>
+        <input type="number" id="efficiency" min="50" max="100" step="any" value="90" placeholder="e.g. 90">
+        <span class="hint">Default is 90%. Adjust if you know your charging efficiency.</span>
+      </div>
+    </div>
+    <div class="buttons">
+      <button class="calculate" type="button" onclick="calculateChargingCost()">Calculate Charging Cost</button>
+      <button class="reset" type="button" onclick="resetCalculator()">Reset</button>
+    </div>
+    <div class="error" id="error" role="alert"></div>
+
+    <div class="results" id="results" aria-live="polite">
+      <h2>Estimated Charging Results</h2>
+      <div class="result-grid">
+        <div class="result-box">
+          <small>Battery Energy to Add</small>
+          <strong id="batteryEnergy">—</strong>
+        </div>
+        <div class="result-box highlight">
+          <small>Electricity Required from Supply</small>
+          <strong id="gridEnergy">—</strong>
+        </div>
+        <div class="result-box">
+          <small>Estimated Charging Loss</small>
+          <strong id="chargingLoss">—</strong>
+        </div>
+        <div class="result-box green">
+          <small>Estimated Total Charging Cost</small>
+          <strong id="chargingCost">—</strong>
+        </div>
+        <div class="result-box">
+          <small>Cost per 1% Battery Added</small>
+          <strong id="costPerPercent">—</strong>
+        </div>
+        <div class="result-box highlight">
+          <small>Battery Level After Charging</small>
+          <strong id="finalLevel">—</strong>
+        </div>
+      </div>
+      <p class="result-note" id="resultNote"></p>
+      <button class="print-button" type="button" onclick="printResults()">Print Results</button>
+    </div>
+  </section>
+
+  <section class="info">
+    <h2>How Does the EV Charging Cost Calculator Work?</h2>
+    <p>This calculator estimates the energy needed to increase your battery from its current percentage to your target percentage. It then accounts for charging efficiency to estimate the electricity drawn from the supply.</p>
+
+    <h3>1. Battery Energy to Add</h3>
+    <div class="formula">Battery Energy (kWh) = Battery Capacity × (Target Battery % − Current Battery %) ÷ 100</div>
+
+    <h3>2. Electricity Required from Supply</h3>
+    <div class="formula">Electricity Required (kWh) = Battery Energy ÷ (Charging Efficiency ÷ 100)</div>
+
+    <h3>3. Estimated Charging Cost</h3>
+    <div class="formula">Charging Cost = Electricity Required (kWh) × Electricity Rate per kWh</div>
+
+    <h3>What Is Charging Efficiency?</h3>
+    <p>Not all electricity drawn from the supply is stored in the battery. Some energy is lost during charging due to heat and charging-system overhead. The efficiency input allows the estimate to include these losses.</p>
+
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-item">
+      <h3>What information do I need?</h3>
+      <p>You need your EV battery capacity, current battery percentage, target battery percentage, electricity rate per unit and an estimated charging efficiency.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Is electricity measured in kW or kWh?</h3>
+      <p>Battery capacity and electricity consumption are measured in kWh (kilowatt-hours), commonly called units. kW measures power, not the amount of energy consumed.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Why is the electricity required higher than the battery energy added?</h3>
+      <p>Charging losses mean some electricity is not stored in the battery. The difference depends on the charging efficiency entered.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Does this calculator estimate charging time?</h3>
+      <p>No. This calculator estimates energy and cost. Charging time also depends on charger power, the vehicle's charging limits and the charging curve.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Are the results exact?</h3>
+      <p>No. Results are estimates based on the values entered. Actual electricity use and cost may vary by vehicle, charger, temperature, battery condition and electricity tariff.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="logo" style="color:white;">CalcConvert</div>
+  <p>Free Online Calculators &amp; Converters for Everyone</p>
+  <div style="margin:20px 0; line-height:2.5;">
+    <a href="about-us.html">About Us</a>
+    <a href="contact-us.html">Contact Us</a>
+    <a href="privacy-policy.html">Privacy Policy</a>
+    <a href="disclaimer.html">Disclaimer</a>
+    <a href="terms-and-conditions.html">Terms &amp; Conditions</a>
+  </div>
+  <p>&copy; 2026 CalcConvert. All rights reserved.</p>
+</footer>
+
+<script>
+  function numberFrom(id) {
+    const raw = document.getElementById(id).value.trim();
+    return raw === '' ? NaN : Number(raw);
+  }
+
+  function formatMoney(amount, currency) {
+    try {
+      return new Intl.NumberFormat('en', {
+        style: 'currency',
+        currency: currency,
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      }).format(amount);
+    } catch (error) {
+      return currency + ' ' + amount.toLocaleString('en', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+    }
+  }
+
+  function calculateChargingCost() {
+    const currency = document.getElementById('currency').value;
+    const capacity = numberFrom('batteryCapacity');
+    const current = numberFrom('currentLevel');
+    const target = numberFrom('targetLevel');
+    const rate = numberFrom('electricityRate');
+    const efficiency = numberFrom('efficiency');
+    const errorBox = document.getElementById('error');
+    const results = document.getElementById('results');
+
+    const values = [capacity, current, target, rate, efficiency];
+    if (values.some(value => !Number.isFinite(value)) ||
+        capacity <= 0 || current < 0 || current > 100 ||
+        target < 0 || target > 100 || target <= current ||
+        rate < 0 || efficiency < 50 || efficiency > 100) {
+      errorBox.textContent = 'Please enter valid values. Battery capacity must be greater than zero, percentages must be between 0 and 100, target level must be higher than current level, electricity rate cannot be negative, and charging efficiency must be between 50% and 100%.';
+      errorBox.style.display = 'block';
+      results.style.display = 'none';
+      return;
+    }
+
+    const batteryEnergy = capacity * (target - current) / 100;
+    const gridEnergy = batteryEnergy / (efficiency / 100);
+    const chargingLoss = gridEnergy - batteryEnergy;
+    const chargingCost = gridEnergy * rate;
+    const percentageAdded = target - current;
+    const costPerPercent = chargingCost / percentageAdded;
+
+    document.getElementById('batteryEnergy').textContent =
+      batteryEnergy.toFixed(2) + ' kWh';
+    document.getElementById('gridEnergy').textContent =
+      gridEnergy.toFixed(2) + ' kWh';
+    document.getElementById('chargingLoss').textContent =
+      chargingLoss.toFixed(2) + ' kWh';
+    document.getElementById('chargingCost').textContent =
+      formatMoney(chargingCost, currency);
+    document.getElementById('costPerPercent').textContent =
+      formatMoney(costPerPercent, currency);
+    document.getElementById('finalLevel').textContent =
+      current.toLocaleString('en') + '% → ' + target.toLocaleString('en') + '%';
+
+    document.getElementById('resultNote').textContent =
+      'To increase the battery from ' + current + '% to ' + target +
+      '%, approximately ' + gridEnergy.toFixed(2) +
+      ' kWh of electricity will be drawn from the supply. At ' +
+      efficiency + '% charging efficiency and the entered tariff, the estimated cost is ' +
+      formatMoney(chargingCost, currency) + '.';
+
+    errorBox.style.display = 'none';
+    results.style.display = 'block';
+  }
+
+  function printResults() {
+    if (document.getElementById('results').style.display !== 'block') return;
+    window.print();
+  }
+
+  function resetCalculator() {
+    document.getElementById('currency').value = 'PKR';
+    document.getElementById('batteryCapacity').value = '45';
+    document.getElementById('currentLevel').value = '20';
+    document.getElementById('targetLevel').value = '80';
+    document.getElementById('electricityRate').value = '60';
+    document.getElementById('efficiency').value = '90';
+    document.getElementById('error').style.display = 'none';
+    document.getElementById('results').style.display = 'none';
+  }
+</script>
+</body>
+</html>
