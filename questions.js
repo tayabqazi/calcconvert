@@ -4267,7 +4267,28 @@
   // -----------------------------------------------------------------------
   // QUIZ STATE AND DOM
   // -----------------------------------------------------------------------
-  let currentLevel = 1;
+   const LEVEL_STORAGE_KEY = "calcconvert_iq_unlocked_level";
+
+  function getSavedLevel() {
+    try {
+      const saved = Number(localStorage.getItem(LEVEL_STORAGE_KEY));
+      return Number.isInteger(saved) && saved >= 1 && saved <= 4 ? saved : 1;
+    } catch (e) {
+      return 1;
+    }
+  }
+
+  function saveUnlockedLevel(level) {
+    try {
+      const saved = getSavedLevel();
+      localStorage.setItem(
+        LEVEL_STORAGE_KEY,
+        String(Math.max(saved, Math.min(4, level)))
+      );
+    } catch (e) {}
+  }
+
+  let currentLevel = getSavedLevel();
   let currentQuestionIndex = 0;
   let attemptQuestions = [];
   let selectedAnswers = [];
@@ -4398,6 +4419,9 @@
       if (selectedAnswers[i] === q.correctAnswer) { correct++; byCategory[q.category].right++; }
     });
     const pct = Math.round(correct / total * 100);
+    if (correct >= 8 && currentLevel < 4) {
+  saveUnlockedLevel(currentLevel + 1);
+}
     scoreDisplay.textContent = `${correct} / ${total}`;
     percentageDisplay.textContent = `${pct}%`;
     correctCountEl.textContent = `Correct: ${correct}`;
@@ -4448,6 +4472,7 @@
 
   function goNextLevel() {
     currentLevel = Math.min(4, currentLevel + 1);
+    saveUnlockedLevel(currentLevel);
     startTest();
   }
 
