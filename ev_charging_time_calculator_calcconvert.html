@@ -609,17 +609,24 @@
       gap: 12px;
     }
 
-    .footer-links a {
-      color: var(--accent-blue);
-      text-decoration: none;
-      font-weight: 600;
-    }
+    .footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+}
 
-    .footer-links a:hover,
-    .footer-links a:focus-visible {
-      text-decoration: underline;
-      outline: none;
-    }
+.footer-links a {
+  color: var(--accent-blue);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.footer-links a:hover,
+.footer-links a:focus-visible {
+  text-decoration: underline;
+  outline: none;
+}
 
     /* Responsive Breakpoints */
     @media (max-width: 768px) {
@@ -986,13 +993,19 @@
   </main>
 
   <footer class="site-footer">
-    <div class="footer-inner">
-      <span>&copy; <span id="current-year">2026</span> CalcConvert. All rights reserved.</span>
-      <div class="footer-links">
-        <a href="https://calcconvert.calcconvert.workers.dev/">Back to CalcConvert Homepage</a>
-      </div>
+  <div class="footer-inner">
+    <span>&copy; <span id="current-year">2026</span> CalcConvert. All rights reserved.</span>
+
+    <div class="footer-links">
+      <a href="about-us.html">About Us</a>
+      <a href="contact-us.html">Contact Us</a>
+      <a href="privacy-policy.html">Privacy Policy</a>
+      <a href="disclaimer.html">Disclaimer</a>
+      <a href="terms-and-conditions.html">Terms &amp; Conditions</a>
+      <a href="https://calcconvert.calcconvert.workers.dev/">Home</a>
     </div>
-  </footer>
+  </div>
+</footer>
 
   <script>
     (function () {
