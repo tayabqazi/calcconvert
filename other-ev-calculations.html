@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Other EV Calculations – EV Range, Battery Usage, Cost per KM &amp; Monthly Savings | CalcConvert</title>
-  <meta name="description" content="Calculate EV driving range, battery usage, electricity cost per kilometre, and monthly savings compared with petrol vehicles using CalcConvert's free EV calculators.">
+  <meta name="description" content="Free EV Range Calculator, EV Battery Usage Calculator, EV Cost per KM, and EV Monthly Savings Calculator with formulas, worked examples, FAQs, and a complete EV guide on CalcConvert.">
   <style>
     :root {
       --bg-page: #f4f7fb;
@@ -558,6 +558,210 @@
       color: var(--text-muted);
     }
 
+
+    /* Educational Content & Guide Sections */
+    .edu-content {
+      margin-top: 28px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .edu-block h3 {
+      margin: 0 0 8px;
+      font-size: 1.0625rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .edu-block p {
+      margin: 0 0 10px;
+      font-size: 0.9375rem;
+      color: var(--text-secondary);
+    }
+
+    .edu-block p:last-child {
+      margin-bottom: 0;
+    }
+
+    .edu-block ul, .edu-block ol {
+      margin: 8px 0 0;
+      padding-left: 20px;
+      color: var(--text-secondary);
+      font-size: 0.9375rem;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .formula-card {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin: 8px 0 10px;
+    }
+
+    .formula-card .formula-line {
+      display: block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    .formula-card .formula-line:last-child {
+      margin-bottom: 0;
+    }
+
+    .example-box {
+      background-color: var(--bg-highlight);
+      border: 1px solid #bfdbfe;
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-top: 8px;
+    }
+
+    .example-box p {
+      margin: 0 0 8px;
+      color: var(--text-primary);
+    }
+
+    .example-box ol {
+      margin: 6px 0 0;
+      padding-left: 20px;
+      color: var(--text-primary);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .faq-item {
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      background-color: var(--bg-subtle);
+    }
+
+    .faq-item summary {
+      padding: 12px 16px;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-item summary::after {
+      content: "+";
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .faq-item[open] summary::after {
+      content: "−";
+    }
+
+    .faq-answer {
+      padding: 0 16px 14px;
+      border-top: 1px solid var(--border-color);
+      font-size: 0.9375rem;
+      color: var(--text-secondary);
+    }
+
+    .faq-answer p {
+      margin: 10px 0 0;
+    }
+
+    /* Complete EV Guide Section */
+    .guide-section {
+      margin-top: 28px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .guide-section h2 {
+      margin: 0 0 12px;
+      font-size: 1.375rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .guide-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-top: 16px;
+    }
+
+    .guide-card {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+    }
+
+    .guide-card h3 {
+      margin: 0 0 8px;
+      font-size: 1.0625rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .guide-card p {
+      margin: 0 0 8px;
+      font-size: 0.9375rem;
+      color: var(--text-secondary);
+    }
+
+    .guide-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .guide-card ul {
+      margin: 6px 0 0;
+      padding-left: 18px;
+      font-size: 0.9375rem;
+      color: var(--text-secondary);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    @media (max-width: 768px) {
+      .guide-section {
+        padding: 18px;
+      }
+
+      .guide-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
     /* Responsive Breakpoints */
     @media (max-width: 768px) {
       .selector-bar {
@@ -618,7 +822,7 @@
         <div class="calc-grid">
           <div class="inputs-group">
             <div class="field">
-              <label for="range-capacity">Battery Capacity (kWh)</label>
+              <label for="range-capacity">Usable Battery Capacity (kWh)</label>
               <div class="input-wrap">
                 <input type="number" id="range-capacity" value="45" min="0.01" step="any" inputmode="decimal">
               </div>
@@ -671,25 +875,104 @@
           </div>
         </div>
 
-        <details class="formula-details">
-          <summary>How is this calculated?</summary>
-          <div class="formula-body">
+        
+<details class="formula-details">
+  <summary>How is this calculated?</summary>
+  <div class="formula-body">
+    <ul>
+      <li>
+        <strong>Available Battery Energy:</strong> Multiplies the usable battery capacity by your current battery percentage. The battery percentage displayed by a vehicle is generally based on its usable battery capacity and Battery Management System (BMS).
+        <br>
+        <span class="formula-code">Available Energy = Usable Battery Capacity × Current Battery Level ÷ 100</span>
+      </li>
+      <li>
+        <strong>Estimated Driving Range:</strong> Divides available energy by your energy consumption per 100 km, then multiplies by 100.
+        <br>
+        <span class="formula-code">Estimated Range = (Available Energy ÷ Energy Consumption) × 100</span>
+      </li>
+      <li>
+        <strong>Estimated Range at 100% Battery:</strong> Divides the full usable battery capacity by your energy consumption per 100 km, then multiplies by 100.
+        <br>
+        <span class="formula-code">Full Range = (Usable Battery Capacity ÷ Energy Consumption) × 100</span>
+      </li>
+    </ul>
+    <p><strong>Note:</strong> Enter the vehicle's usable battery capacity, not its gross battery capacity. Energy consumption should be based on the same usable-battery basis.</p>
+  </div>
+</details>
+
+        <div class="edu-content">
+          <div class="edu-block">
+            <h3>Introduction to the EV Range Calculator</h3>
+            <p><strong>Electric vehicle range</strong> is the estimated distance an EV can travel on its currently stored battery energy before needing a recharge. Unlike a petrol car that measures fuel in litres, an electric car stores energy in kilowatt-hours (kWh) and consumes it at a rate measured in kWh per 100 kilometres (kWh/100 km).</p>
+            <p>Use this <strong>EV Range Calculator</strong> before a daily commute or intercity trip to check how far your current charge percentage can take you, or to compare how different driving efficiency levels affect your total 100% battery range.</p>
+          </div>
+
+          <div class="edu-block">
+            <h3>Calculation Formula</h3>
+            <div class="formula-card">
+              <span class="formula-line">Available Battery Energy (kWh) = Usable Battery Capacity (kWh) × Current Battery Level (%) ÷ 100</span>
+              <span class="formula-line">Estimated Driving Range (km) = (Available Battery Energy ÷ Energy Consumption) × 100</span>
+              <span class="formula-line">Full Battery Range (km) = (Usable Battery Capacity ÷ Energy Consumption) × 100</span>
+            </div>
             <ul>
-              <li>
-                <strong>Available Battery Energy:</strong> Multiplies total battery capacity by your current battery percentage.<br>
-                <span class="formula-code">Available Energy = Battery Capacity × Current Battery Level ÷ 100</span>
-              </li>
-              <li>
-                <strong>Estimated Driving Range:</strong> Divides available energy by your energy consumption per 100 km, then multiplies by 100.<br>
-                <span class="formula-code">Estimated Range = (Available Energy ÷ Energy Consumption) × 100</span>
-              </li>
-              <li>
-                <strong>Estimated Range at 100% Battery:</strong> Divides full battery capacity by your energy consumption per 100 km, then multiplies by 100.<br>
-                <span class="formula-code">Full Range = (Battery Capacity ÷ Energy Consumption) × 100</span>
-              </li>
+              <li><strong>Usable Battery Capacity (kWh):</strong> Energy available to the vehicle at 100% charge, excluding any capacity buffer the manufacturer reserves.</li>
+              <li><strong>Current Battery Level (%):</strong> Your current state of charge from 0% to 100%.</li>
+              <li><strong>Average Energy Consumption (kWh/100 km):</strong> The electricity your EV uses to travel 100 km. Lower values mean higher efficiency.</li>
+              <li><strong>Estimated Driving Range (km):</strong> Expected distance at your current battery level.</li>
             </ul>
           </div>
-        </details>
+
+          <div class="edu-block">
+            <h3>How Is the Calculation Done?</h3>
+            <p>First, the calculator converts your current battery percentage into actual usable energy in kWh. Next, it divides that energy by your consumption per 100 km and multiplies by 100 to find the distance in kilometres.</p>
+            <div class="example-box">
+              <p><strong>Worked Example:</strong> 45 kWh usable battery capacity, 80% current battery level, 15 kWh/100 km consumption</p>
+              <ol>
+                <li><strong>Available Battery Energy:</strong> 45 × 80 ÷ 100 = <strong>36 kWh</strong></li>
+                <li><strong>Estimated Driving Range:</strong> (36 ÷ 15) × 100 = <strong>240 km</strong></li>
+                <li><strong>Estimated Range at 100% Battery:</strong> (45 ÷ 15) × 100 = <strong>300 km</strong></li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="edu-block">
+            <h3>Factors Affecting Real-World EV Range</h3>
+            <ul>
+              <li><strong>Driving Speed:</strong> Highway speeds (100–120 km/h) increase aerodynamic drag and raise kWh/100 km consumption compared with steady city speeds (40–60 km/h).</li>
+              <li><strong>Air Conditioning &amp; Heating:</strong> Running the AC in hot Pakistani summers or cabin heating in winter draws power directly from the main battery pack.</li>
+              <li><strong>Traffic &amp; Driving Style:</strong> Smooth acceleration and regenerative braking recover energy in stop-and-go traffic, whereas aggressive acceleration reduces range.</li>
+              <li><strong>Weather &amp; Terrain:</strong> Steep uphill climbs, headwinds, and extreme temperatures increase energy demand.</li>
+              <li><strong>Tyre Pressure &amp; Battery Condition:</strong> Underinflated tyres raise rolling resistance, and older batteries may gradually hold slightly less usable capacity.</li>
+            </ul>
+          </div>
+
+          <div class="edu-block">
+            <h3>EV Range Calculator FAQs</h3>
+            <div class="faq-list">
+              <details class="faq-item">
+                <summary>Why is my real-world EV range lower than the brochure or WLTP figure?</summary>
+                <div class="faq-answer"><p>Official test cycles (such as WLTP or NEDC) are conducted in controlled laboratory conditions without heavy AC use, steep hills, or high-speed highway cruising. Real-world consumption in kWh/100 km is often higher, which reduces actual range.</p></div>
+              </details>
+              <details class="faq-item">
+                <summary>What does kWh/100 km mean for an electric car?</summary>
+                <div class="faq-answer"><p>It measures how many kilowatt-hours of electricity the EV consumes to travel 100 kilometres. For example, 15 kWh/100 km is equivalent to 0.15 kWh per kilometre, or roughly 6.67 km per kWh.</p></div>
+              </details>
+              <details class="faq-item">
+                <summary>Should I plan trips right down to 0% battery?</summary>
+                <div class="faq-answer"><p>No. It is good practice to keep a buffer of 10% to 20% for unexpected detours, traffic, or charger availability. You can enter a lower usable percentage in the calculator to see your safe buffer range.</p></div>
+              </details>
+              <details class="faq-item">
+                <summary>Does air conditioning significantly reduce EV driving range?</summary>
+                <div class="faq-answer"><p>Yes, especially in slow city traffic during hot weather when the compressor runs continuously. Depending on outside temperature, AC usage can increase energy consumption by roughly 1 to 3 kWh per hour.</p></div>
+              </details>
+              <details class="faq-item">
+                <summary>How can I find my EV's average energy consumption?</summary>
+                <div class="faq-answer"><p>Most electric vehicles display average consumption in kWh/100 km (or km/kWh) on the instrument cluster or infotainment trip screen. If your car shows km/kWh, divide 100 by that number to convert it to kWh/100 km.</p></div>
+              </details>
+            </div>
+          </div>
+        </div>
+
       </section>
 
       <!-- Calculator 2: EV Battery Usage -->
@@ -705,7 +988,7 @@
         <div class="calc-grid">
           <div class="inputs-group">
             <div class="field">
-              <label for="usage-capacity">Battery Capacity (kWh)</label>
+              <label for="usage-capacity">Usable Battery Capacity (kWh)</label>
               <div class="input-wrap">
                 <input type="number" id="usage-capacity" value="45" min="0.01" step="any" inputmode="decimal">
               </div>
@@ -776,15 +1059,15 @@
             <ul>
               <li>
                 <strong>Available Starting Energy:</strong> Calculates the energy in your battery at the start of the trip.<br>
-                <span class="formula-code">Starting Energy = Battery Capacity × Starting Battery Level ÷ 100</span>
+                <span class="formula-code">Starting Energy = Usable Battery Capacity × Starting Battery Level ÷ 100</span>
               </li>
               <li>
                 <strong>Battery Energy Used:</strong> Multiplies your driving distance by energy consumption per 100 km.<br>
                 <span class="formula-code">Energy Used = Driving Distance × Energy Consumption ÷ 100</span>
               </li>
               <li>
-                <strong>Battery Percentage Used:</strong> Shows the percentage of total battery capacity consumed.<br>
-                <span class="formula-code">Battery Used (%) = Energy Used ÷ Battery Capacity × 100</span>
+                <strong>Battery Percentage Used:</strong> Shows the percentage of usable battery capacity consumed.<br>
+                <span class="formula-code">Battery Used (%) = Energy Used ÷ Usable Battery Capacity × 100</span>
               </li>
               <li>
                 <strong>Remaining Battery Energy &amp; Percentage:</strong> Subtracts energy used from starting energy (capped at 0 kWh and 0% if required energy exceeds available starting energy).<br>
@@ -794,6 +1077,81 @@
             </ul>
           </div>
         </details>
+
+        <div class="edu-content">
+          <div class="edu-block">
+            <h3>Introduction to the EV Battery Usage Calculator</h3>
+            <p><strong>Battery energy consumption</strong> for a journey is the total amount of electricity (in kWh) your EV uses to cover a specific distance. Knowing how much battery a trip will consume helps you decide whether you can complete a round trip without stopping at a public charger.</p>
+            <p>Use this <strong>EV Battery Usage Calculator</strong> when planning a specific drive—such as a daily commute or weekend trip—to see both the energy consumed in kWh and the remaining battery percentage you will arrive with.</p>
+          </div>
+
+        
+<div class="edu-block">
+  <h3>Calculation Formula</h3>
+  <div class="formula-card">
+    <span class="formula-line">Starting Energy (kWh) = Usable Battery Capacity (kWh) × Starting Battery Level (%) ÷ 100</span>
+    <span class="formula-line">Energy Used (kWh) = Driving Distance (km) × Energy Consumption (kWh/100 km) ÷ 100</span>
+    <span class="formula-line">Battery Used (%) = (Energy Used ÷ Usable Battery Capacity) × 100</span>
+    <span class="formula-line">Remaining Energy (kWh) = Starting Energy − Energy Used</span>
+    <span class="formula-line">Remaining Battery (%) = Starting Battery Level (%) − Battery Used (%)</span>
+  </div>
+  <p><strong>Important distinction:</strong> <em>Battery Used (%)</em> represents the percentage of the vehicle's <strong>usable battery capacity</strong> consumed during the trip. In most EVs, the dashboard battery percentage (State of Charge or SOC) is estimated by the vehicle's Battery Management System (BMS) based on usable battery energy. By entering the usable battery capacity and keeping energy consumption on the same basis, subtracting Battery Used (%) from Starting Battery Level (%) provides an estimate of the remaining battery percentage. Actual dashboard readings may vary slightly depending on the vehicle's BMS.</p>
+</div>
+
+
+          <div class="edu-block">
+            <h3>How Is the Calculation Done?</h3>
+            <p>The calculator determines how much energy is in your battery at the start, calculates the kWh required for the trip distance, expresses that usage as a percentage of usable battery capacity, and subtracts it from your starting level.</p>
+            <div class="example-box">
+              <p><strong>Worked Example:</strong> 45 kWh usable battery capacity, 100 km journey, 15 kWh/100 km consumption, 100% starting charge</p>
+              <ol>
+                <li><strong>Available Starting Energy:</strong> 45 × 100 ÷ 100 = <strong>45 kWh</strong></li>
+                <li><strong>Battery Energy Used:</strong> 100 × 15 ÷ 100 = <strong>15 kWh</strong></li>
+                <li><strong>Battery Percentage Used:</strong> (15 ÷ 45) × 100 = <strong>33.33% of usable battery capacity</strong></li>
+                <li><strong>Remaining Battery Energy:</strong> 45 − 15 = <strong>30 kWh</strong></li>
+                <li><strong>Remaining Battery Percentage:</strong> 100% − 33.33% = <strong>66.67%</strong></li>
+              </ol>
+            </div>
+            <p><strong>What happens if the trip requires more energy than available?</strong> If your required trip energy exceeds your available starting energy, the calculator prevents negative battery readings by displaying <strong>0 kWh</strong> and <strong>0%</strong> remaining, shows a clear warning, and still reports the full calculated energy requirement (in kWh) so you know how much extra charge you need along the way.</p>
+          </div>
+
+          <div class="edu-block">
+            <h3>Factors Affecting Trip Battery Usage</h3>
+            <ul>
+              <li><strong>Elevation Changes:</strong> Driving uphill consumes significantly more energy per km, while downhill descents allow regenerative braking to recover part of that energy.</li>
+              <li><strong>Cabin Climate Control:</strong> Heavy AC or heater usage during slow traffic increases total kWh used over the same distance.</li>
+              <li><strong>Payload &amp; Roof Racks:</strong> Carrying extra passengers, heavy luggage, or roof-mounted cargo increases rolling and aerodynamic resistance.</li>
+              <li><strong>Route Type:</strong> Stop-and-go city routes behave differently from steady 100 km/h motorway journeys.</li>
+            </ul>
+          </div>
+
+          <div class="edu-block">
+            <h3>EV Battery Usage Calculator FAQs</h3>
+            <div class="faq-list">
+              <details class="faq-item">
+                <summary>How is "Battery Percentage Used" calculated?</summary>
+                <div class="faq-answer"><p>Your car's dashboard battery percentage (SOC) is generally estimated by its Battery Management System (BMS) based on usable battery energy. This calculator uses the usable battery capacity you enter to estimate trip consumption and the remaining battery percentage. Actual dashboard readings may vary slightly depending on the vehicle's BMS.</p></div>
+              </details>
+              <details class="faq-item">
+                <summary>What if I start a 100 km trip at 50% battery instead of 100%?</summary>
+                <div class="faq-answer"><p>With a 45 kWh battery and 15 kWh/100 km consumption, the trip still uses 15 kWh (33.33% of usable battery capacity). Starting at 50% (22.5 kWh) leaves you with 7.5 kWh and 16.67% remaining.</p></div>
+              </details>
+              <details class="faq-item">
+                <summary>Does regenerative braking reduce battery usage?</summary>
+                <div class="faq-answer"><p>Yes. Regenerative braking converts kinetic energy back into electrical energy when slowing down or going downhill, which lowers your average kWh/100 km consumption.</p></div>
+              </details>
+              <details class="faq-item">
+                <summary>Why does the calculator show 0 kWh remaining when energy used exceeds starting energy?</summary>
+                <div class="faq-answer"><p>A battery cannot hold negative energy. Capping remaining energy at 0 kWh reflects that the vehicle would run out of charge before finishing the trip unless you recharge en route.</p></div>
+              </details>
+              <details class="faq-item">
+                <summary>Can I use this calculator for a round trip?</summary>
+                <div class="faq-answer"><p>Yes. Simply enter the total round-trip distance in kilometres to see if your starting battery charge is enough to get there and back without charging.</p></div>
+              </details>
+            </div>
+          </div>
+        </div>
+
       </section>
 
       <!-- Calculator 3: EV Cost per KM -->
@@ -885,6 +1243,81 @@
             </ul>
           </div>
         </details>
+
+        <div class="edu-content">
+          <div class="edu-block">
+            <h3>Introduction to the EV Cost per KM Calculator</h3>
+            <p><strong>EV cost per kilometre</strong> tells you how much electricity you spend for every kilometre you drive. Because electricity tariffs vary widely between home solar, standard grid slabs, and commercial fast chargers, calculating your exact cost per km helps you budget accurately for daily commuting and road trips.</p>
+            <p>Use this <strong>EV Cost per KM Calculator</strong> whenever your electricity tariff changes or when you want to estimate the electricity bill for a specific trip distance.</p>
+          </div>
+
+          <div class="edu-block">
+            <h3>Calculation Formula</h3>
+            <div class="formula-card">
+              <span class="formula-line">Cost per KM (Rs/km) = (Energy Consumption (kWh/100 km) × Electricity Rate (Rs/kWh)) ÷ 100</span>
+              <span class="formula-line">Cost per 100 KM (Rs) = Energy Consumption (kWh/100 km) × Electricity Rate (Rs/kWh)</span>
+              <span class="formula-line">Trip Energy (kWh) = Trip Distance (km) × Energy Consumption (kWh/100 km) ÷ 100</span>
+              <span class="formula-line">Total Trip Cost (Rs) = Trip Energy (kWh) × Electricity Rate (Rs/kWh)</span>
+            </div>
+            <ul>
+              <li><strong>Average Energy Consumption (kWh/100 km):</strong> Electricity used per 100 km of driving.</li>
+              <li><strong>Electricity Rate (Rs/kWh):</strong> Your unit price of electricity in Pakistani Rupees per kilowatt-hour (also called per "unit").</li>
+              <li><strong>Trip Distance (km):</strong> Length of the journey you want to price.</li>
+            </ul>
+          </div>
+
+          <div class="edu-block">
+            <h3>How Is the Calculation Done?</h3>
+            <p>Multiplying your EV's consumption per 100 km by the electricity rate gives the cost to drive 100 km. Dividing that by 100 gives the cost for a single kilometre, and scaling by your trip distance gives the total trip electricity cost.</p>
+            <div class="example-box">
+              <p><strong>Worked Example:</strong> 15 kWh/100 km consumption, Rs 50/kWh electricity rate, 100 km trip</p>
+              <ol>
+                <li><strong>Cost per KM:</strong> (15 × 50) ÷ 100 = <strong>Rs 7.50/km</strong></li>
+                <li><strong>Cost per 100 KM:</strong> 15 × 50 = <strong>Rs 750</strong></li>
+                <li><strong>Electricity Required for Trip:</strong> 100 × 15 ÷ 100 = <strong>15 kWh</strong></li>
+                <li><strong>Total Trip Electricity Cost:</strong> 15 × 50 = <strong>Rs 750</strong></li>
+              </ol>
+            </div>
+            <p><em>Note:</em> This calculation estimates your <strong>electricity running cost only</strong> based on the tariff entered. It does not represent total vehicle ownership cost.</p>
+          </div>
+
+          <div class="edu-block">
+            <h3>Factors Affecting Your Charging Cost per KM</h3>
+            <ul>
+              <li><strong>Home vs. Public Charging:</strong> Home AC charging at residential or off-peak tariffs is typically much cheaper than commercial DC fast-charging stations, which include station fees and taxes.</li>
+              <li><strong>Solar Net Metering:</strong> Charging during sunny hours from a home solar system can lower your effective Rs/kWh rate dramatically.</li>
+              <li><strong>Charging Losses:</strong> Between 5% and 15% of electricity drawn from the wall socket is lost as heat in the charger and battery during charging, meaning you pay for slightly more kWh at the meter than enters the battery.</li>
+              <li><strong>Electricity Tariff Slabs &amp; Taxes:</strong> Adding EV charging to a monthly home bill may push usage into a higher tariff slab, and utility bills often include fuel price adjustments and taxes.</li>
+            </ul>
+          </div>
+
+          <div class="edu-block">
+            <h3>EV Cost per KM Calculator FAQs</h3>
+            <div class="faq-list">
+              <details class="faq-item">
+                <summary>Is "1 unit" on an electricity bill equal to 1 kWh?</summary>
+                <div class="faq-answer"><p>Yes. In Pakistan and most countries, 1 electricity unit on your utility bill equals 1 kilowatt-hour (kWh). You can divide your total monthly bill (including taxes and surcharges) by total units consumed to find your effective Rs/kWh rate.</p></div>
+              </details>
+              <details class="faq-item">
+                <summary>Why is my actual charging bill slightly higher than the trip energy shown?</summary>
+                <div class="faq-answer"><p>The calculator estimates energy consumed while driving. When charging from a wall outlet or public charger, minor AC-to-DC conversion and thermal losses (typically 5%–15%) mean the meter records slightly more kWh than the battery stores.</p></div>
+              </details>
+              <details class="faq-item">
+                <summary>How do public DC fast chargers affect cost per km?</summary>
+                <div class="faq-answer"><p>Public fast chargers generally charge a higher per-kWh rate—and sometimes a session or per-minute fee—than home electricity. Enter the public charger's Rs/kWh rate in the calculator to see the exact difference.</p></div>
+              </details>
+              <details class="faq-item">
+                <summary>Does this calculator include maintenance or insurance costs?</summary>
+                <div class="faq-answer"><p>No. It calculates electricity running cost only. Servicing, tyres, insurance, registration, and depreciation are separate ownership expenses.</p></div>
+              </details>
+              <details class="faq-item">
+                <summary>How can I reduce my EV cost per km?</summary>
+                <div class="faq-answer"><p>Charging at home during off-peak hours or using rooftop solar lowers your Rs/kWh rate, while smooth driving and proper tyre pressure lower your kWh/100 km consumption.</p></div>
+              </details>
+            </div>
+          </div>
+        </div>
+
       </section>
 
       <!-- Calculator 4: EV Monthly Savings -->
@@ -910,7 +1343,7 @@
             <div class="field">
               <label for="sav-days">Driving Days per Month</label>
               <div class="input-wrap">
-                <input type="number" id="sav-days" value="26" min="1" max="31" step="any" inputmode="decimal">
+                <input type="number" id="sav-days" value="26" min="1" max="31" step="1" inputmode="numeric">
               </div>
               <span class="field-error" id="err-sav-days" aria-live="polite"></span>
             </div>
@@ -967,8 +1400,7 @@
               </div>
               <div class="result-item">
                 <span class="result-label">Monthly Petrol Consumption</span>
-                <span class="result-value" id="out-sav-petrol-litres">86.67 litres</span>
-              </div>
+                <span class="result-value" id="out-sav-petrol-litres">86.6667 litres</span></div>
               <div class="result-item">
                 <span class="result-label">Monthly Petrol Running Cost</span>
                 <span class="result-value" id="out-sav-petrol-cost">Rs 23,400</span>
@@ -1012,6 +1444,152 @@
             </ul>
           </div>
         </details>
+
+        <div class="edu-content">
+          <div class="edu-block">
+            <h3>Introduction to the EV Monthly Savings Calculator</h3>
+            <p>One of the biggest reasons drivers consider an electric vehicle is lower monthly fuel spending. However, actual savings depend heavily on how many kilometres you drive each month, your local electricity rate, and current petrol prices.</p>
+            <p>Use this <strong>EV Monthly Savings Calculator</strong> to compare the estimated monthly and annual energy cost of an EV against a petrol car using your own driving habits and local energy prices.</p>
+          </div>
+
+          <div class="edu-block">
+            <h3>Calculation Formula</h3>
+            <div class="formula-card">
+              <span class="formula-line">Monthly Distance (km) = Daily Driving Distance × Driving Days per Month</span>
+              <span class="formula-line">EV Energy (kWh) = Monthly Distance × EV Consumption (kWh/100 km) ÷ 100</span>
+              <span class="formula-line">EV Monthly Cost (Rs) = EV Energy × Electricity Rate (Rs/kWh)</span>
+              <span class="formula-line">Petrol Litres = Monthly Distance ÷ Petrol Vehicle Average (km/litre)</span>
+              <span class="formula-line">Petrol Monthly Cost (Rs) = Petrol Litres × Petrol Price (Rs/litre)</span>
+              <span class="formula-line">Monthly Savings (Rs) = Petrol Monthly Cost − EV Monthly Cost</span>
+              <span class="formula-line">Annual Savings (Rs) = Monthly Savings × 12</span>
+            </div>
+            <p><strong>Negative or zero results:</strong> If electricity is very expensive or the petrol vehicle is unusually efficient such that the EV monthly cost is higher than the petrol cost, the calculator clearly displays the <strong>additional EV cost</strong> rather than labelling a negative number as savings. If both costs are equal, it displays zero savings.</p>
+          </div>
+
+          <div class="edu-block">
+            <h3>How Is the Calculation Done?</h3>
+            <p>First, the calculator finds your total monthly driving distance. It then calculates the monthly electricity cost for the EV and the monthly fuel cost for the petrol vehicle over that exact same distance, and subtracts the two. The EV electricity cost is estimated using battery-side energy consumption. Actual electricity meter consumption may be higher due to charging losses.</p>
+            <div class="example-box">
+              <p><strong>Worked Example:</strong> 40 km/day, 26 days/month, EV 15 kWh/100 km at Rs 50/kWh, Petrol 12 km/litre at Rs 270/litre</p>
+              <ol>
+                <li><strong>Total Monthly Distance:</strong> 40 × 26 = <strong>1,040 km</strong></li>
+                <li><strong>Monthly EV Electricity Consumption:</strong> 1,040 × 15 ÷ 100 = <strong>156 kWh</strong></li>
+                <li><strong>Monthly EV Running Cost:</strong> 156 × 50 = <strong>Rs 7,800</strong></li>
+                <li><strong>Monthly Petrol Consumption:</strong> 1,040 ÷ 12 = <strong>86.6667 litres</strong></li>
+                <li><strong>Monthly Petrol Running Cost:</strong> 86.6667 × 270 ≈ <strong>Rs 23,400</strong></li>
+                <li><strong>Estimated Monthly Savings:</strong> 23,400 − 7,800 = <strong>Rs 15,600</strong></li>
+                <li><strong>Estimated Annual Savings:</strong> 15,600 × 12 = <strong>Rs 187,200</strong></li>
+              </ol>
+            </div>
+            <p><em>Important scope note:</em> This comparison covers <strong>energy running costs only</strong>. Vehicle purchase price, depreciation, maintenance, insurance, financing, and home charger installation costs are excluded.</p>
+          </div>
+
+          <div class="edu-block">
+            <h3>Factors Affecting Monthly EV Savings</h3>
+            <ul>
+              <li><strong>Monthly Mileage:</strong> Higher daily distances multiply the cost gap between electricity and petrol, increasing monthly savings.</li>
+              <li><strong>Electricity Tariff vs. Petrol Price:</strong> Home solar or off-peak electricity widens savings, whereas relying solely on expensive commercial fast chargers narrows the gap.</li>
+              <li><strong>Petrol Car Fuel Economy:</strong> Comparing an EV against a fuel-heavy 10–12 km/litre petrol car yields larger savings than comparing against a 20+ km/litre hybrid.</li>
+              <li><strong>Real-World Driving Efficiency:</strong> Heavy traffic, high speeds, and constant AC usage affect both EV kWh/100 km and petrol km/litre averages.</li>
+            </ul>
+          </div>
+
+          <div class="edu-block">
+            <h3>EV Monthly Savings Calculator FAQs</h3>
+            <div class="faq-list">
+              <details class="faq-item">
+                <summary>Does this calculator guarantee I will save money with an EV?</summary>
+                <div class="faq-answer"><p>No. It estimates monthly energy running-cost differences based solely on your inputs. Total financial benefit also depends on vehicle purchase price, resale value, insurance, financing, and maintenance.</p></div>
+              </details>
+              <details class="faq-item">
+                <summary>What happens if my electricity rate is high enough that the EV costs more per month?</summary>
+                <div class="faq-answer"><p>The calculator detects when EV Monthly Cost exceeds Petrol Monthly Cost and switches the label to show how much higher the EV running cost is per month and per year, rather than showing negative savings.</p></div>
+              </details>
+              <details class="faq-item">
+                <summary>Should I include taxes and surcharges in the Electricity Rate?</summary>
+                <div class="faq-answer"><p>Yes, for the most realistic estimate, use your effective all-in Rs/kWh rate from your electricity bill (including taxes, fuel adjustments, and surcharges) or the exact rate charged by your public charging network.</p></div>
+              </details>
+              <details class="faq-item">
+                <summary>How are annual savings calculated?</summary>
+                <div class="faq-answer"><p>Annual savings multiply your estimated monthly savings by 12, assuming similar driving days, energy consumption, and energy prices across the year.</p></div>
+              </details>
+              <details class="faq-item">
+                <summary>Why are purchase price and maintenance excluded?</summary>
+                <div class="faq-answer"><p>Purchase prices, financing rates, and insurance premiums vary dramatically by vehicle model and buyer. Keeping the calculator focused on energy costs gives a transparent, apples-to-apples fuel comparison.</p></div>
+              </details>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+
+      <section class="guide-section" id="ev-complete-guide">
+        <h2>Electric Vehicle Calculations: Complete Guide</h2>
+        <p>Whether you already drive an electric car or are comparing EV running costs before buying one, understanding a few core energy concepts makes every range, charging, and cost estimate easy to verify.</p>
+
+        <div class="guide-grid">
+          <div class="guide-card">
+            <h3>Understanding EV Battery Capacity (kWh)</h3>
+            <p>Battery capacity is measured in <strong>kilowatt-hours (kWh)</strong>, which is the total amount of electrical energy the battery can store—similar to the size of a petrol tank in litres.</p>
+            <p>A 45 kWh battery can deliver 45 kilowatts of power for one hour, or 15 kilowatts for three hours. Larger batteries generally support longer driving range, though heavier batteries can slightly increase energy consumption.</p>
+          </div>
+
+          <div class="guide-card">
+            <h3>Understanding Energy Consumption (kWh/100 km)</h3>
+            <p><strong>Energy consumption</strong> measures how many kWh of electricity an EV uses to travel 100 kilometres. A typical compact or midsize EV uses around <strong>13 to 18 kWh/100 km</strong> depending on speed, weather, and driving style.</p>
+            <p>Lower kWh/100 km means better efficiency—just like higher km/litre means better fuel economy in a petrol car.</p>
+          </div>
+
+          <div class="guide-card">
+            <h3>Battery Capacity (kWh) vs. Charging Power (kW)</h3>
+            <p>People often confuse <strong>kWh</strong> and <strong>kW</strong>, but they measure different things:</p>
+            <ul>
+              <li><strong>kWh (Energy):</strong> How much electricity the battery holds (tank size).</li>
+              <li><strong>kW (Power):</strong> How fast electricity flows into the battery while charging (hose speed).</li>
+            </ul>
+            <p>For example, charging 30 kWh into a battery on a 7 kW home wallbox takes roughly 4 to 5 hours, whereas a 60 kW DC fast charger delivers that same energy in under an hour.</p>
+          </div>
+
+          <div class="guide-card">
+            <h3>EV Range vs. Real-World Range</h3>
+            <p>Rated range figures from manufacturers are measured under standardized test cycles. Real-world driving range varies because highway speeds, air conditioning, cabin heating, uphill grades, headwinds, and aggressive acceleration all increase kWh/100 km consumption.</p>
+            <p>Tracking your own average kWh/100 km on your EV's trip computer gives the most accurate inputs for our <strong>EV Range Calculator</strong> and <strong>EV Battery Usage Calculator</strong>.</p>
+          </div>
+
+          <div class="guide-card">
+            <h3>Charging Efficiency &amp; Charging Losses</h3>
+            <p>When you charge an EV from a wall outlet or public station, not 100% of the electricity drawn from the grid ends up stored in the battery. Some energy is converted to heat by the onboard charger, cables, and battery thermal management.</p>
+            <p>Typical charging losses range from <strong>5% to 15%</strong>. Keep this in mind when comparing your EV's driving energy estimates against your utility meter.</p>
+          </div>
+
+          <div class="guide-card">
+            <h3>Practical Tips to Improve EV Efficiency &amp; Range</h3>
+            <ul>
+              <li>Maintain steady highway speeds—slowing from 120 km/h to 95 km/h noticeably lowers aerodynamic drag.</li>
+              <li>Use regenerative braking smoothly in city traffic to recover energy when decelerating.</li>
+              <li>Keep tyres inflated to the manufacturer's recommended pressure.</li>
+              <li>Pre-cool or pre-warm the cabin while still plugged in before departing.</li>
+              <li>Remove unnecessary heavy cargo or roof racks when not needed.</li>
+            </ul>
+          </div>
+
+          <div class="guide-card">
+            <h3>Common EV Calculation Mistakes</h3>
+            <ul>
+              <li><strong>Mixing up kWh and kW:</strong> Using charger power (kW) instead of battery capacity (kWh) in range formulas.</li>
+              <li><strong>Ignoring charging tariff differences:</strong> Assuming public fast-charging costs the same as off-peak home electricity.</li>
+              <li><strong>Using inconsistent battery capacity values:</strong> Always use the vehicle's usable battery capacity and ensure that energy consumption is measured on the same basis. Your vehicle's BMS estimates the dashboard battery percentage using its own battery management calculations.</li>
+              <li><strong>Treating estimates as guarantees:</strong> Real-world weather, traffic, and terrain always cause variation.</li>
+            </ul>
+          </div>
+
+          <div class="guide-card">
+            <h3>EV vs. Petrol Running Costs</h3>
+            <p>In most daily driving scenarios with residential electricity tariffs, an EV costs significantly less per kilometre to energize than a comparable petrol car. Using our example figures (15 kWh/100 km at Rs 50/kWh vs. 12 km/litre at Rs 270/litre), the EV costs <strong>Rs 7.50/km</strong> compared with <strong>Rs 22.50/km</strong> for petrol.</p>
+            <p>However, actual financial savings depend on your local electricity rate, petrol price, annual mileage, and whether you charge at home or at commercial fast chargers.</p>
+          </div>
+        </div>
       </section>
 
       <section class="about-section">
@@ -1103,6 +1681,11 @@
           inputEl.classList.add("invalid");
           return null;
         }
+        if (rules.integer && !Number.isInteger(num)) {
+          errEl.textContent = "Please enter a whole number of days.";
+          inputEl.classList.add("invalid");
+          return null;
+        }
         errEl.textContent = "";
         inputEl.classList.remove("invalid");
         return num;
@@ -1119,23 +1702,50 @@
         });
       }
 
-      /* Tab Switching */
-      var tabs = document.querySelectorAll(".selector-btn");
-      var panels = document.querySelectorAll(".calc-panel");
+     
+/* Tab Switching */
+var tabs = document.querySelectorAll(".selector-btn");
+var panels = document.querySelectorAll(".calc-panel");
 
-      tabs.forEach(function (tab) {
-        tab.addEventListener("click", function () {
-          var targetId = tab.getAttribute("data-target");
-          tabs.forEach(function (t) {
-            var isSelected = t === tab;
-            t.classList.toggle("active", isSelected);
-            t.setAttribute("aria-selected", isSelected ? "true" : "false");
-          });
-          panels.forEach(function (panel) {
-            panel.classList.toggle("active", panel.id === targetId);
-          });
-        });
-      });
+function activateTab(tab) {
+  var targetId = tab.getAttribute("data-target");
+
+  tabs.forEach(function (t) {
+    var isSelected = t === tab;
+    t.classList.toggle("active", isSelected);
+    t.setAttribute("aria-selected", isSelected ? "true" : "false");
+    t.setAttribute("tabindex", isSelected ? "0" : "-1");
+  });
+
+  panels.forEach(function (panel) {
+    panel.classList.toggle("active", panel.id === targetId);
+  });
+}
+
+tabs.forEach(function (tab, index) {
+  tab.setAttribute("tabindex", index === 0 ? "0" : "-1");
+
+  tab.addEventListener("click", function () {
+    activateTab(tab);
+  });
+
+  tab.addEventListener("keydown", function (event) {
+    var newIndex = index;
+
+    if (event.key === "ArrowRight") {
+      newIndex = (index + 1) % tabs.length;
+    } else if (event.key === "ArrowLeft") {
+      newIndex = (index - 1 + tabs.length) % tabs.length;
+    } else {
+      return;
+    }
+
+    event.preventDefault();
+    activateTab(tabs[newIndex]);
+    tabs[newIndex].focus();
+  });
+});
+
 
       /* Calculator 1: EV Range */
       var rangeInputs = {
@@ -1260,7 +1870,7 @@
       /* Calculator 4: EV Monthly Savings */
       var savingsInputs = {
         dailyDist: { el: document.getElementById("sav-daily-dist"), err: document.getElementById("err-sav-daily-dist"), rules: { gteZero: true }, def: "40" },
-        days: { el: document.getElementById("sav-days"), err: document.getElementById("err-sav-days"), rules: { min: 1, max: 31 }, def: "26" },
+        days: { el: document.getElementById("sav-days"), err: document.getElementById("err-sav-days"), rules: { min: 1, max: 31, integer: true }, def: "26" },
         evCons: { el: document.getElementById("sav-ev-consumption"), err: document.getElementById("err-sav-ev-consumption"), rules: { gtZero: true }, def: "15" },
         elecRate: { el: document.getElementById("sav-elec-rate"), err: document.getElementById("err-sav-elec-rate"), rules: { gteZero: true }, def: "50" },
         petrolAvg: { el: document.getElementById("sav-petrol-avg"), err: document.getElementById("err-sav-petrol-avg"), rules: { gtZero: true }, def: "12" },
