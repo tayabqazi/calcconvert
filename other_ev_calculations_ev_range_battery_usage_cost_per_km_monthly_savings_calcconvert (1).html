@@ -1,0 +1,1385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Other EV Calculations – EV Range, Battery Usage, Cost per KM &amp; Monthly Savings | CalcConvert</title>
+  <meta name="description" content="Calculate EV driving range, battery usage, electricity cost per kilometre, and monthly savings compared with petrol vehicles using CalcConvert's free EV calculators.">
+  <style>
+    :root {
+      --bg-page: #f4f7fb;
+      --bg-card: #ffffff;
+      --bg-subtle: #f8fafc;
+      --bg-highlight: #eff6ff;
+      --bg-warning: #fef2f2;
+      --bg-success: #ecfdf5;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+      --border-focus: #2563eb;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-soft: #dbeafe;
+      --success-text: #065f46;
+      --success-border: #a7f3d0;
+      --warning-text: #991b1b;
+      --warning-border: #fecaca;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 14px rgba(15, 23, 42, 0.06);
+      --radius-md: 10px;
+      --radius-lg: 14px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 16px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Header */
+    .site-header {
+      background-color: var(--bg-card);
+      border-bottom: 1px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 0;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-name {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+    }
+
+    .brand-tagline {
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+    }
+
+    .btn-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: var(--accent);
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 0.875rem;
+      padding: 9px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--accent);
+      transition: background-color 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn-home:hover {
+      background-color: var(--accent-hover);
+      text-decoration: none;
+    }
+
+    /* Main Content */
+    .main-content {
+      flex: 1;
+      padding: 28px 0 40px;
+    }
+
+    .page-intro {
+      margin-bottom: 24px;
+    }
+
+    .page-intro h1 {
+      margin: 0 0 8px;
+      font-size: 1.875rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+    }
+
+    .page-intro p {
+      margin: 0;
+      color: var(--text-secondary);
+      font-size: 1rem;
+      max-width: 720px;
+    }
+
+    /* Calculator Selector */
+    .selector-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .selector-btn {
+      appearance: none;
+      background-color: var(--bg-card);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .selector-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .selector-btn.active {
+      background-color: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .selector-btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* Calculator Panel */
+    .calc-panel {
+      display: none;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      padding: 24px;
+    }
+
+    .calc-panel.active {
+      display: block;
+    }
+
+    .calc-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-color);
+      flex-wrap: wrap;
+    }
+
+    .calc-header h2 {
+      margin: 0 0 4px;
+      font-size: 1.375rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .calc-header p {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--text-secondary);
+    }
+
+    .btn-reset {
+      appearance: none;
+      background-color: var(--bg-subtle);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-reset:hover {
+      background-color: #e2e8f0;
+      color: var(--text-primary);
+    }
+
+    .btn-reset:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* Two-column layout inside calculator */
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    /* Form Inputs */
+    .inputs-group {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field label {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-wrap input {
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 1rem;
+      font-family: inherit;
+      color: var(--text-primary);
+      background-color: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .input-wrap input:focus {
+      outline: none;
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+
+    .input-wrap input.invalid {
+      border-color: #dc2626;
+      background-color: #fffafb;
+    }
+
+    .field-error {
+      font-size: 0.8125rem;
+      color: #dc2626;
+      min-height: 1.1em;
+    }
+
+    .field-error:empty {
+      display: none;
+    }
+
+    /* Results Box */
+    .results-box {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 20px;
+    }
+
+    .results-box h3 {
+      margin: 0 0 14px;
+      font-size: 1.0625rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .validation-banner {
+      background-color: var(--bg-warning);
+      border: 1px solid var(--warning-border);
+      color: var(--warning-text);
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      margin-bottom: 14px;
+    }
+
+    .validation-banner[hidden] {
+      display: none;
+    }
+
+    .info-banner {
+      background-color: var(--bg-highlight);
+      border: 1px solid #bfdbfe;
+      color: #1e40af;
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      margin-bottom: 14px;
+    }
+
+    .info-banner[hidden] {
+      display: none;
+    }
+
+    .results-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .result-item {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 12px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+    }
+
+    .result-item.highlight {
+      background-color: var(--bg-highlight);
+      border-color: #bfdbfe;
+    }
+
+    .result-item.positive {
+      background-color: var(--bg-success);
+      border-color: var(--success-border);
+    }
+
+    .result-item.negative {
+      background-color: var(--bg-warning);
+      border-color: var(--warning-border);
+    }
+
+    .result-label {
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .result-value {
+      font-size: 1.0625rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .result-item.highlight .result-value {
+      color: #1d4ed8;
+    }
+
+    .result-item.positive .result-value {
+      color: var(--success-text);
+    }
+
+    .result-item.negative .result-value {
+      color: var(--warning-text);
+    }
+
+    .calc-note {
+      margin-top: 16px;
+      padding: 12px 14px;
+      background-color: #f8fafc;
+      border-left: 3px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+    }
+
+    /* Collapsible Formula Section */
+    .formula-details {
+      margin-top: 22px;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      background-color: var(--bg-subtle);
+    }
+
+    .formula-details summary {
+      padding: 12px 16px;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .formula-details summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .formula-details summary::after {
+      content: "+";
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .formula-details[open] summary::after {
+      content: "−";
+    }
+
+    .formula-body {
+      padding: 0 16px 16px;
+      border-top: 1px solid var(--border-color);
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+    }
+
+    .formula-body ul {
+      margin: 12px 0 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .formula-code {
+      display: inline-block;
+      margin-top: 3px;
+      padding: 3px 8px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.8125rem;
+      color: var(--text-primary);
+    }
+
+    /* About Section */
+    .about-section {
+      margin-top: 28px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .about-section h2 {
+      margin: 0 0 8px;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .about-section p {
+      margin: 0 0 10px;
+      font-size: 0.9375rem;
+      color: var(--text-secondary);
+    }
+
+    .about-section p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Footer */
+    .site-footer {
+      background-color: var(--bg-card);
+      border-top: 1px solid var(--border-color);
+      padding: 24px 0;
+      margin-top: auto;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      text-align: center;
+    }
+
+    .footer-home-wrap {
+      margin-bottom: 4px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px 20px;
+      font-size: 0.875rem;
+    }
+
+    .footer-links a {
+      color: var(--text-secondary);
+    }
+
+    .footer-links a:hover {
+      color: var(--accent);
+    }
+
+    .footer-copy {
+      margin: 0;
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 768px) {
+      .selector-bar {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .calc-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .calc-panel {
+        padding: 18px;
+      }
+
+      .page-intro h1 {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-name">CalcConvert</span>
+        <span class="brand-tagline">Calculations Made Simple.</span>
+      </div>
+      <nav aria-label="Primary navigation">
+        <a href="https://calcconvert.calcconvert.workers.dev/" class="btn-home">← Back to Home</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div class="container">
+      <section class="page-intro">
+        <h1>Other EV Calculations</h1>
+        <p>Estimate your electric vehicle's driving range, trip battery usage, electricity cost per kilometre, and monthly running-cost savings compared with a petrol vehicle.</p>
+      </section>
+
+      <div class="selector-bar" role="tablist" aria-label="EV Calculators">
+        <button type="button" class="selector-btn active" role="tab" aria-selected="true" aria-controls="panel-range" id="tab-range" data-target="panel-range">EV Range</button>
+        <button type="button" class="selector-btn" role="tab" aria-selected="false" aria-controls="panel-usage" id="tab-usage" data-target="panel-usage">Battery Usage</button>
+        <button type="button" class="selector-btn" role="tab" aria-selected="false" aria-controls="panel-cost" id="tab-cost" data-target="panel-cost">Cost per KM</button>
+        <button type="button" class="selector-btn" role="tab" aria-selected="false" aria-controls="panel-savings" id="tab-savings" data-target="panel-savings">Monthly Savings</button>
+      </div>
+
+      <!-- Calculator 1: EV Range -->
+      <section id="panel-range" class="calc-panel active" role="tabpanel" aria-labelledby="tab-range">
+        <div class="calc-header">
+          <div>
+            <h2>EV Range Calculator</h2>
+            <p>Calculate estimated driving range from your battery capacity, current charge percentage, and energy consumption.</p>
+          </div>
+          <button type="button" class="btn-reset" data-reset="range">Reset</button>
+        </div>
+
+        <div class="calc-grid">
+          <div class="inputs-group">
+            <div class="field">
+              <label for="range-capacity">Battery Capacity (kWh)</label>
+              <div class="input-wrap">
+                <input type="number" id="range-capacity" value="45" min="0.01" step="any" inputmode="decimal">
+              </div>
+              <span class="field-error" id="err-range-capacity" aria-live="polite"></span>
+            </div>
+
+            <div class="field">
+              <label for="range-level">Current Battery Level (%)</label>
+              <div class="input-wrap">
+                <input type="number" id="range-level" value="80" min="0" max="100" step="any" inputmode="decimal">
+              </div>
+              <span class="field-error" id="err-range-level" aria-live="polite"></span>
+            </div>
+
+            <div class="field">
+              <label for="range-consumption">Average Energy Consumption (kWh/100 km)</label>
+              <div class="input-wrap">
+                <input type="number" id="range-consumption" value="15" min="0.01" step="any" inputmode="decimal">
+              </div>
+              <span class="field-error" id="err-range-consumption" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <div class="results-box">
+            <h3>Estimated Range Results</h3>
+            <div class="validation-banner" id="banner-range" hidden role="alert"></div>
+            <div class="results-list" id="results-range">
+              <div class="result-item highlight">
+                <span class="result-label">Estimated Driving Range</span>
+                <span class="result-value" id="out-range-estimated">240 km</span>
+              </div>
+              <div class="result-item">
+                <span class="result-label">Available Battery Energy</span>
+                <span class="result-value" id="out-range-energy">36 kWh</span>
+              </div>
+              <div class="result-item">
+                <span class="result-label">Estimated Range at 100% Battery</span>
+                <span class="result-value" id="out-range-full">300 km</span>
+              </div>
+              <div class="result-item">
+                <span class="result-label">Current Battery Level</span>
+                <span class="result-value" id="out-range-level">80%</span>
+              </div>
+              <div class="result-item">
+                <span class="result-label">Energy Consumption</span>
+                <span class="result-value" id="out-range-consumption">15 kWh/100 km</span>
+              </div>
+            </div>
+            <p class="calc-note">Actual range can vary due to driving speed, traffic, weather, AC/heater usage, terrain, tyre pressure, and driving style.</p>
+          </div>
+        </div>
+
+        <details class="formula-details">
+          <summary>How is this calculated?</summary>
+          <div class="formula-body">
+            <ul>
+              <li>
+                <strong>Available Battery Energy:</strong> Multiplies total battery capacity by your current battery percentage.<br>
+                <span class="formula-code">Available Energy = Battery Capacity × Current Battery Level ÷ 100</span>
+              </li>
+              <li>
+                <strong>Estimated Driving Range:</strong> Divides available energy by your energy consumption per 100 km, then multiplies by 100.<br>
+                <span class="formula-code">Estimated Range = (Available Energy ÷ Energy Consumption) × 100</span>
+              </li>
+              <li>
+                <strong>Estimated Range at 100% Battery:</strong> Divides full battery capacity by your energy consumption per 100 km, then multiplies by 100.<br>
+                <span class="formula-code">Full Range = (Battery Capacity ÷ Energy Consumption) × 100</span>
+              </li>
+            </ul>
+          </div>
+        </details>
+      </section>
+
+      <!-- Calculator 2: EV Battery Usage -->
+      <section id="panel-usage" class="calc-panel" role="tabpanel" aria-labelledby="tab-usage">
+        <div class="calc-header">
+          <div>
+            <h2>EV Battery Usage Calculator</h2>
+            <p>Calculate how much battery energy a trip consumes and how much battery capacity remains afterward.</p>
+          </div>
+          <button type="button" class="btn-reset" data-reset="usage">Reset</button>
+        </div>
+
+        <div class="calc-grid">
+          <div class="inputs-group">
+            <div class="field">
+              <label for="usage-capacity">Battery Capacity (kWh)</label>
+              <div class="input-wrap">
+                <input type="number" id="usage-capacity" value="45" min="0.01" step="any" inputmode="decimal">
+              </div>
+              <span class="field-error" id="err-usage-capacity" aria-live="polite"></span>
+            </div>
+
+            <div class="field">
+              <label for="usage-distance">Driving Distance (km)</label>
+              <div class="input-wrap">
+                <input type="number" id="usage-distance" value="100" min="0" step="any" inputmode="decimal">
+              </div>
+              <span class="field-error" id="err-usage-distance" aria-live="polite"></span>
+            </div>
+
+            <div class="field">
+              <label for="usage-consumption">Average Energy Consumption (kWh/100 km)</label>
+              <div class="input-wrap">
+                <input type="number" id="usage-consumption" value="15" min="0.01" step="any" inputmode="decimal">
+              </div>
+              <span class="field-error" id="err-usage-consumption" aria-live="polite"></span>
+            </div>
+
+            <div class="field">
+              <label for="usage-start">Starting Battery Level (%)</label>
+              <div class="input-wrap">
+                <input type="number" id="usage-start" value="100" min="0" max="100" step="any" inputmode="decimal">
+              </div>
+              <span class="field-error" id="err-usage-start" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <div class="results-box">
+            <h3>Battery Usage Results</h3>
+            <div class="validation-banner" id="banner-usage" hidden role="alert"></div>
+            <div class="validation-banner" id="warn-usage-exceed" hidden role="alert"></div>
+            <div class="results-list" id="results-usage">
+              <div class="result-item highlight">
+                <span class="result-label">Battery Energy Used</span>
+                <span class="result-value" id="out-usage-used-kwh">15 kWh</span>
+              </div>
+              <div class="result-item">
+                <span class="result-label">Battery Percentage Used</span>
+                <span class="result-value" id="out-usage-used-pct">33.33%</span>
+              </div>
+              <div class="result-item">
+                <span class="result-label">Remaining Battery Energy</span>
+                <span class="result-value" id="out-usage-rem-kwh">30 kWh</span>
+              </div>
+              <div class="result-item">
+                <span class="result-label">Remaining Battery Percentage</span>
+                <span class="result-value" id="out-usage-rem-pct">66.67%</span>
+              </div>
+              <div class="result-item">
+                <span class="result-label">Starting Battery Energy</span>
+                <span class="result-value" id="out-usage-start-kwh">45 kWh</span>
+              </div>
+              <div class="result-item">
+                <span class="result-label">Driving Distance</span>
+                <span class="result-value" id="out-usage-distance">100 km</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <details class="formula-details">
+          <summary>How is this calculated?</summary>
+          <div class="formula-body">
+            <ul>
+              <li>
+                <strong>Available Starting Energy:</strong> Calculates the energy in your battery at the start of the trip.<br>
+                <span class="formula-code">Starting Energy = Battery Capacity × Starting Battery Level ÷ 100</span>
+              </li>
+              <li>
+                <strong>Battery Energy Used:</strong> Multiplies your driving distance by energy consumption per 100 km.<br>
+                <span class="formula-code">Energy Used = Driving Distance × Energy Consumption ÷ 100</span>
+              </li>
+              <li>
+                <strong>Battery Percentage Used:</strong> Shows the percentage of total battery capacity consumed.<br>
+                <span class="formula-code">Battery Used (%) = Energy Used ÷ Battery Capacity × 100</span>
+              </li>
+              <li>
+                <strong>Remaining Battery Energy &amp; Percentage:</strong> Subtracts energy used from starting energy (capped at 0 kWh and 0% if required energy exceeds available starting energy).<br>
+                <span class="formula-code">Remaining Energy = Starting Energy − Energy Used</span><br>
+                <span class="formula-code">Remaining Battery (%) = Starting Battery Level − Battery Used (%)</span>
+              </li>
+            </ul>
+          </div>
+        </details>
+      </section>
+
+      <!-- Calculator 3: EV Cost per KM -->
+      <section id="panel-cost" class="calc-panel" role="tabpanel" aria-labelledby="tab-cost">
+        <div class="calc-header">
+          <div>
+            <h2>EV Cost per KM Calculator</h2>
+            <p>Calculate your EV electricity cost per kilometre, per 100 km, and for a specific trip distance.</p>
+          </div>
+          <button type="button" class="btn-reset" data-reset="cost">Reset</button>
+        </div>
+
+        <div class="calc-grid">
+          <div class="inputs-group">
+            <div class="field">
+              <label for="cost-consumption">Average Energy Consumption (kWh/100 km)</label>
+              <div class="input-wrap">
+                <input type="number" id="cost-consumption" value="15" min="0.01" step="any" inputmode="decimal">
+              </div>
+              <span class="field-error" id="err-cost-consumption" aria-live="polite"></span>
+            </div>
+
+            <div class="field">
+              <label for="cost-rate">Electricity Rate (Rs/kWh)</label>
+              <div class="input-wrap">
+                <input type="number" id="cost-rate" value="50" min="0" step="any" inputmode="decimal">
+              </div>
+              <span class="field-error" id="err-cost-rate" aria-live="polite"></span>
+            </div>
+
+            <div class="field">
+              <label for="cost-distance">Trip Distance (km)</label>
+              <div class="input-wrap">
+                <input type="number" id="cost-distance" value="100" min="0" step="any" inputmode="decimal">
+              </div>
+              <span class="field-error" id="err-cost-distance" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <div class="results-box">
+            <h3>Electricity Cost Results</h3>
+            <div class="validation-banner" id="banner-cost" hidden role="alert"></div>
+            <div class="results-list" id="results-cost">
+              <div class="result-item highlight">
+                <span class="result-label">Electricity Cost per KM</span>
+                <span class="result-value" id="out-cost-per-km">Rs 7.50/km</span>
+              </div>
+              <div class="result-item">
+                <span class="result-label">Electricity Cost per 100 KM</span>
+                <span class="result-value" id="out-cost-per-100km">Rs 750</span>
+              </div>
+              <div class="result-item">
+                <span class="result-label">Electricity Required for Trip</span>
+                <span class="result-value" id="out-cost-trip-energy">15 kWh</span>
+              </div>
+              <div class="result-item">
+                <span class="result-label">Total Trip Electricity Cost</span>
+                <span class="result-value" id="out-cost-trip-total">Rs 750</span>
+              </div>
+              <div class="result-item">
+                <span class="result-label">Trip Distance</span>
+                <span class="result-value" id="out-cost-distance">100 km</span>
+              </div>
+            </div>
+            <p class="calc-note">This result depends on the electricity tariff you enter. Actual charging costs may vary due to charging losses, charger fees, taxes, and different tariff rates.</p>
+          </div>
+        </div>
+
+        <details class="formula-details">
+          <summary>How is this calculated?</summary>
+          <div class="formula-body">
+            <ul>
+              <li>
+                <strong>Electricity Cost per KM:</strong> Calculates the electricity cost for 1 kilometre of driving.<br>
+                <span class="formula-code">Cost per KM = (Energy Consumption × Electricity Rate) ÷ 100</span>
+              </li>
+              <li>
+                <strong>Electricity Cost per 100 KM:</strong> Multiplies energy used per 100 km by your electricity rate.<br>
+                <span class="formula-code">Cost per 100 KM = Energy Consumption × Electricity Rate</span>
+              </li>
+              <li>
+                <strong>Energy Required for Trip:</strong> Multiplies trip distance by energy consumption per 100 km.<br>
+                <span class="formula-code">Trip Energy = Trip Distance × Energy Consumption ÷ 100</span>
+              </li>
+              <li>
+                <strong>Total Trip Electricity Cost:</strong> Multiplies total trip energy by your electricity rate.<br>
+                <span class="formula-code">Trip Cost = Trip Energy × Electricity Rate</span>
+              </li>
+            </ul>
+          </div>
+        </details>
+      </section>
+
+      <!-- Calculator 4: EV Monthly Savings -->
+      <section id="panel-savings" class="calc-panel" role="tabpanel" aria-labelledby="tab-savings">
+        <div class="calc-header">
+          <div>
+            <h2>EV Monthly Savings Calculator</h2>
+            <p>Compare the monthly running cost of an electric vehicle against a petrol vehicle and estimate monthly and annual savings.</p>
+          </div>
+          <button type="button" class="btn-reset" data-reset="savings">Reset</button>
+        </div>
+
+        <div class="calc-grid">
+          <div class="inputs-group">
+            <div class="field">
+              <label for="sav-daily-dist">Daily Driving Distance (km)</label>
+              <div class="input-wrap">
+                <input type="number" id="sav-daily-dist" value="40" min="0" step="any" inputmode="decimal">
+              </div>
+              <span class="field-error" id="err-sav-daily-dist" aria-live="polite"></span>
+            </div>
+
+            <div class="field">
+              <label for="sav-days">Driving Days per Month</label>
+              <div class="input-wrap">
+                <input type="number" id="sav-days" value="26" min="1" max="31" step="any" inputmode="decimal">
+              </div>
+              <span class="field-error" id="err-sav-days" aria-live="polite"></span>
+            </div>
+
+            <div class="field">
+              <label for="sav-ev-consumption">EV Average Energy Consumption (kWh/100 km)</label>
+              <div class="input-wrap">
+                <input type="number" id="sav-ev-consumption" value="15" min="0.01" step="any" inputmode="decimal">
+              </div>
+              <span class="field-error" id="err-sav-ev-consumption" aria-live="polite"></span>
+            </div>
+
+            <div class="field">
+              <label for="sav-elec-rate">Electricity Rate (Rs/kWh)</label>
+              <div class="input-wrap">
+                <input type="number" id="sav-elec-rate" value="50" min="0" step="any" inputmode="decimal">
+              </div>
+              <span class="field-error" id="err-sav-elec-rate" aria-live="polite"></span>
+            </div>
+
+            <div class="field">
+              <label for="sav-petrol-avg">Petrol Vehicle Average (km/litre)</label>
+              <div class="input-wrap">
+                <input type="number" id="sav-petrol-avg" value="12" min="0.01" step="any" inputmode="decimal">
+              </div>
+              <span class="field-error" id="err-sav-petrol-avg" aria-live="polite"></span>
+            </div>
+
+            <div class="field">
+              <label for="sav-petrol-price">Petrol Price (Rs/litre)</label>
+              <div class="input-wrap">
+                <input type="number" id="sav-petrol-price" value="270" min="0" step="any" inputmode="decimal">
+              </div>
+              <span class="field-error" id="err-sav-petrol-price" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <div class="results-box">
+            <h3>Monthly Comparison Results</h3>
+            <div class="validation-banner" id="banner-savings" hidden role="alert"></div>
+            <div class="info-banner" id="info-savings-status" hidden></div>
+            <div class="results-list" id="results-savings">
+              <div class="result-item">
+                <span class="result-label">Total Monthly Driving Distance</span>
+                <span class="result-value" id="out-sav-distance">1,040 km</span>
+              </div>
+              <div class="result-item">
+                <span class="result-label">Monthly EV Electricity Consumption</span>
+                <span class="result-value" id="out-sav-ev-kwh">156 kWh</span>
+              </div>
+              <div class="result-item">
+                <span class="result-label">Monthly EV Running Cost</span>
+                <span class="result-value" id="out-sav-ev-cost">Rs 7,800</span>
+              </div>
+              <div class="result-item">
+                <span class="result-label">Monthly Petrol Consumption</span>
+                <span class="result-value" id="out-sav-petrol-litres">86.67 litres</span>
+              </div>
+              <div class="result-item">
+                <span class="result-label">Monthly Petrol Running Cost</span>
+                <span class="result-value" id="out-sav-petrol-cost">Rs 23,400</span>
+              </div>
+              <div class="result-item positive" id="row-sav-monthly">
+                <span class="result-label" id="lbl-sav-monthly">Estimated Monthly Savings</span>
+                <span class="result-value" id="out-sav-monthly">Rs 15,600</span>
+              </div>
+              <div class="result-item positive" id="row-sav-annual">
+                <span class="result-label" id="lbl-sav-annual">Estimated Annual Savings</span>
+                <span class="result-value" id="out-sav-annual">Rs 187,200</span>
+              </div>
+            </div>
+            <p class="calc-note">This calculator compares estimated vehicle running costs only. It does not include vehicle purchase price, depreciation, maintenance, insurance, financing, home charger installation, or other ownership costs. Actual costs depend on driving conditions, vehicle efficiency, electricity tariffs, and petrol prices.</p>
+          </div>
+        </div>
+
+        <details class="formula-details">
+          <summary>How is this calculated?</summary>
+          <div class="formula-body">
+            <ul>
+              <li>
+                <strong>Monthly Driving Distance:</strong> Multiplies daily distance by driving days in a month.<br>
+                <span class="formula-code">Monthly Distance = Daily Distance × Driving Days per Month</span>
+              </li>
+              <li>
+                <strong>Monthly EV Electricity Consumption &amp; Cost:</strong> Calculates kWh needed per month and multiplies by the electricity rate.<br>
+                <span class="formula-code">EV Energy = Monthly Distance × EV Consumption ÷ 100</span><br>
+                <span class="formula-code">EV Monthly Cost = EV Energy × Electricity Rate</span>
+              </li>
+              <li>
+                <strong>Monthly Petrol Consumption &amp; Cost:</strong> Divides monthly distance by petrol fuel average (km/litre) and multiplies by petrol price.<br>
+                <span class="formula-code">Petrol Litres = Monthly Distance ÷ Petrol Vehicle Average</span><br>
+                <span class="formula-code">Petrol Monthly Cost = Petrol Litres × Petrol Price</span>
+              </li>
+              <li>
+                <strong>Monthly &amp; Annual Difference:</strong> Subtracts EV monthly cost from petrol monthly cost, and multiplies by 12 for annual figures.<br>
+                <span class="formula-code">Monthly Savings = Petrol Monthly Cost − EV Monthly Cost</span><br>
+                <span class="formula-code">Annual Savings = Monthly Savings × 12</span>
+              </li>
+            </ul>
+          </div>
+        </details>
+      </section>
+
+      <section class="about-section">
+        <h2>About EV Calculations</h2>
+        <p>These tools help electric vehicle owners and prospective buyers estimate driving range, trip battery consumption, charging-related running costs, and potential monthly or annual savings compared with petrol vehicles.</p>
+        <p>All figures shown are estimates based on the values you enter. Actual EV performance and costs depend on vehicle specifications, road and traffic conditions, weather, driving behaviour, charging efficiency, and local energy tariffs.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-home-wrap">
+        <a href="https://calcconvert.calcconvert.workers.dev/" class="btn-home">← Back to Home</a>
+      </div>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="about-us.html">About Us</a>
+        <a href="contact-us.html">Contact Us</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="disclaimer.html">Disclaimer</a>
+        <a href="terms-and-conditions.html">Terms &amp; Conditions</a>
+      </nav>
+      <p class="footer-copy">© 2026 CalcConvert. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      function formatNumber(val, maxDecimals) {
+        var decimals = typeof maxDecimals === "number" ? maxDecimals : 2;
+        if (Math.abs(val) < 1e-12) {
+          val = 0;
+        }
+        return val.toLocaleString("en-US", {
+          minimumFractionDigits: 0,
+          maximumFractionDigits: decimals
+        });
+      }
+
+      function formatMoney(val) {
+        if (Math.abs(val) < 1e-9) {
+          return "Rs 0";
+        }
+        var isWhole = Math.abs(val - Math.round(val)) < 1e-9;
+        var formatted = Math.abs(val).toLocaleString("en-US", {
+          minimumFractionDigits: isWhole ? 0 : 2,
+          maximumFractionDigits: isWhole ? 0 : 2
+        });
+        return (val < 0 ? "-Rs " : "Rs ") + formatted;
+      }
+
+      function parseInput(inputEl, errEl, rules) {
+        var raw = inputEl.value.trim();
+        if (inputEl.validity && inputEl.validity.badInput) {
+          errEl.textContent = "Please enter a valid number.";
+          inputEl.classList.add("invalid");
+          return null;
+        }
+        if (raw === "") {
+          errEl.textContent = "This field cannot be empty.";
+          inputEl.classList.add("invalid");
+          return null;
+        }
+        var num = Number(raw);
+        if (!Number.isFinite(num)) {
+          errEl.textContent = "Please enter a finite numeric value.";
+          inputEl.classList.add("invalid");
+          return null;
+        }
+        if (rules.gtZero && num <= 0) {
+          errEl.textContent = "Value must be greater than 0.";
+          inputEl.classList.add("invalid");
+          return null;
+        }
+        if (rules.gteZero && num < 0) {
+          errEl.textContent = "Value cannot be negative.";
+          inputEl.classList.add("invalid");
+          return null;
+        }
+        if (typeof rules.min === "number" && num < rules.min) {
+          errEl.textContent = "Value must be at least " + rules.min + ".";
+          inputEl.classList.add("invalid");
+          return null;
+        }
+        if (typeof rules.max === "number" && num > rules.max) {
+          errEl.textContent = "Value must be " + rules.max + " or less.";
+          inputEl.classList.add("invalid");
+          return null;
+        }
+        errEl.textContent = "";
+        inputEl.classList.remove("invalid");
+        return num;
+      }
+
+      function setFieldsInvalid(ids, message, bannerEl) {
+        bannerEl.textContent = message;
+        bannerEl.hidden = false;
+        ids.forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el) {
+            el.textContent = "—";
+          }
+        });
+      }
+
+      /* Tab Switching */
+      var tabs = document.querySelectorAll(".selector-btn");
+      var panels = document.querySelectorAll(".calc-panel");
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          var targetId = tab.getAttribute("data-target");
+          tabs.forEach(function (t) {
+            var isSelected = t === tab;
+            t.classList.toggle("active", isSelected);
+            t.setAttribute("aria-selected", isSelected ? "true" : "false");
+          });
+          panels.forEach(function (panel) {
+            panel.classList.toggle("active", panel.id === targetId);
+          });
+        });
+      });
+
+      /* Calculator 1: EV Range */
+      var rangeInputs = {
+        capacity: { el: document.getElementById("range-capacity"), err: document.getElementById("err-range-capacity"), rules: { gtZero: true }, def: "45" },
+        level: { el: document.getElementById("range-level"), err: document.getElementById("err-range-level"), rules: { min: 0, max: 100 }, def: "80" },
+        consumption: { el: document.getElementById("range-consumption"), err: document.getElementById("err-range-consumption"), rules: { gtZero: true }, def: "15" }
+      };
+
+      function updateRange() {
+        var cap = parseInput(rangeInputs.capacity.el, rangeInputs.capacity.err, rangeInputs.capacity.rules);
+        var lvl = parseInput(rangeInputs.level.el, rangeInputs.level.err, rangeInputs.level.rules);
+        var cons = parseInput(rangeInputs.consumption.el, rangeInputs.consumption.err, rangeInputs.consumption.rules);
+        var banner = document.getElementById("banner-range");
+
+        if (cap === null || lvl === null || cons === null) {
+          setFieldsInvalid(
+            ["out-range-estimated", "out-range-energy", "out-range-full", "out-range-level", "out-range-consumption"],
+            "Please fix the highlighted input values to calculate EV range.",
+            banner
+          );
+          return;
+        }
+
+        banner.hidden = true;
+        var availableEnergy = (cap * lvl) / 100;
+        var estimatedRange = (availableEnergy / cons) * 100;
+        var fullRange = (cap / cons) * 100;
+
+        document.getElementById("out-range-estimated").textContent = formatNumber(estimatedRange, 2) + " km";
+        document.getElementById("out-range-energy").textContent = formatNumber(availableEnergy, 2) + " kWh";
+        document.getElementById("out-range-full").textContent = formatNumber(fullRange, 2) + " km";
+        document.getElementById("out-range-level").textContent = formatNumber(lvl, 2) + "%";
+        document.getElementById("out-range-consumption").textContent = formatNumber(cons, 2) + " kWh/100 km";
+      }
+
+      /* Calculator 2: EV Battery Usage */
+      var usageInputs = {
+        capacity: { el: document.getElementById("usage-capacity"), err: document.getElementById("err-usage-capacity"), rules: { gtZero: true }, def: "45" },
+        distance: { el: document.getElementById("usage-distance"), err: document.getElementById("err-usage-distance"), rules: { gteZero: true }, def: "100" },
+        consumption: { el: document.getElementById("usage-consumption"), err: document.getElementById("err-usage-consumption"), rules: { gtZero: true }, def: "15" },
+        start: { el: document.getElementById("usage-start"), err: document.getElementById("err-usage-start"), rules: { min: 0, max: 100 }, def: "100" }
+      };
+
+      function updateUsage() {
+        var cap = parseInput(usageInputs.capacity.el, usageInputs.capacity.err, usageInputs.capacity.rules);
+        var dist = parseInput(usageInputs.distance.el, usageInputs.distance.err, usageInputs.distance.rules);
+        var cons = parseInput(usageInputs.consumption.el, usageInputs.consumption.err, usageInputs.consumption.rules);
+        var startPct = parseInput(usageInputs.start.el, usageInputs.start.err, usageInputs.start.rules);
+        var banner = document.getElementById("banner-usage");
+        var exceedWarn = document.getElementById("warn-usage-exceed");
+
+        if (cap === null || dist === null || cons === null || startPct === null) {
+          exceedWarn.hidden = true;
+          setFieldsInvalid(
+            ["out-usage-used-kwh", "out-usage-used-pct", "out-usage-rem-kwh", "out-usage-rem-pct", "out-usage-start-kwh", "out-usage-distance"],
+            "Please fix the highlighted input values to calculate battery usage.",
+            banner
+          );
+          return;
+        }
+
+        banner.hidden = true;
+        var startingEnergy = (cap * startPct) / 100;
+        var energyUsed = (dist * cons) / 100;
+        var pctUsed = (energyUsed / cap) * 100;
+        var rawRemainingEnergy = startingEnergy - energyUsed;
+        var rawRemainingPct = startPct - pctUsed;
+
+        var remainingEnergy = rawRemainingEnergy < 0 ? 0 : rawRemainingEnergy;
+        var remainingPct = rawRemainingPct < 0 ? 0 : rawRemainingPct;
+
+        if (energyUsed > startingEnergy + 1e-9) {
+          exceedWarn.textContent = "Warning: The selected driving distance exceeds your available starting battery capacity (" + formatNumber(startingEnergy, 2) + " kWh available vs " + formatNumber(energyUsed, 2) + " kWh required).";
+          exceedWarn.hidden = false;
+        } else {
+          exceedWarn.hidden = true;
+        }
+
+        document.getElementById("out-usage-used-kwh").textContent = formatNumber(energyUsed, 2) + " kWh";
+        document.getElementById("out-usage-used-pct").textContent = formatNumber(pctUsed, 2) + "%";
+        document.getElementById("out-usage-rem-kwh").textContent = formatNumber(remainingEnergy, 2) + " kWh";
+        document.getElementById("out-usage-rem-pct").textContent = formatNumber(remainingPct, 2) + "%";
+        document.getElementById("out-usage-start-kwh").textContent = formatNumber(startingEnergy, 2) + " kWh";
+        document.getElementById("out-usage-distance").textContent = formatNumber(dist, 2) + " km";
+      }
+
+      /* Calculator 3: EV Cost per KM */
+      var costInputs = {
+        consumption: { el: document.getElementById("cost-consumption"), err: document.getElementById("err-cost-consumption"), rules: { gtZero: true }, def: "15" },
+        rate: { el: document.getElementById("cost-rate"), err: document.getElementById("err-cost-rate"), rules: { gteZero: true }, def: "50" },
+        distance: { el: document.getElementById("cost-distance"), err: document.getElementById("err-cost-distance"), rules: { gteZero: true }, def: "100" }
+      };
+
+      function updateCost() {
+        var cons = parseInput(costInputs.consumption.el, costInputs.consumption.err, costInputs.consumption.rules);
+        var rate = parseInput(costInputs.rate.el, costInputs.rate.err, costInputs.rate.rules);
+        var dist = parseInput(costInputs.distance.el, costInputs.distance.err, costInputs.distance.rules);
+        var banner = document.getElementById("banner-cost");
+
+        if (cons === null || rate === null || dist === null) {
+          setFieldsInvalid(
+            ["out-cost-per-km", "out-cost-per-100km", "out-cost-trip-energy", "out-cost-trip-total", "out-cost-distance"],
+            "Please fix the highlighted input values to calculate electricity cost.",
+            banner
+          );
+          return;
+        }
+
+        banner.hidden = true;
+        var costPerKm = (cons * rate) / 100;
+        var costPer100Km = cons * rate;
+        var tripEnergy = (dist * cons) / 100;
+        var tripCost = tripEnergy * rate;
+
+        document.getElementById("out-cost-per-km").textContent = formatMoney(costPerKm) + "/km";
+        document.getElementById("out-cost-per-100km").textContent = formatMoney(costPer100Km);
+        document.getElementById("out-cost-trip-energy").textContent = formatNumber(tripEnergy, 2) + " kWh";
+        document.getElementById("out-cost-trip-total").textContent = formatMoney(tripCost);
+        document.getElementById("out-cost-distance").textContent = formatNumber(dist, 2) + " km";
+      }
+
+      /* Calculator 4: EV Monthly Savings */
+      var savingsInputs = {
+        dailyDist: { el: document.getElementById("sav-daily-dist"), err: document.getElementById("err-sav-daily-dist"), rules: { gteZero: true }, def: "40" },
+        days: { el: document.getElementById("sav-days"), err: document.getElementById("err-sav-days"), rules: { min: 1, max: 31 }, def: "26" },
+        evCons: { el: document.getElementById("sav-ev-consumption"), err: document.getElementById("err-sav-ev-consumption"), rules: { gtZero: true }, def: "15" },
+        elecRate: { el: document.getElementById("sav-elec-rate"), err: document.getElementById("err-sav-elec-rate"), rules: { gteZero: true }, def: "50" },
+        petrolAvg: { el: document.getElementById("sav-petrol-avg"), err: document.getElementById("err-sav-petrol-avg"), rules: { gtZero: true }, def: "12" },
+        petrolPrice: { el: document.getElementById("sav-petrol-price"), err: document.getElementById("err-sav-petrol-price"), rules: { gteZero: true }, def: "270" }
+      };
+
+      function updateSavings() {
+        var dailyDist = parseInput(savingsInputs.dailyDist.el, savingsInputs.dailyDist.err, savingsInputs.dailyDist.rules);
+        var days = parseInput(savingsInputs.days.el, savingsInputs.days.err, savingsInputs.days.rules);
+        var evCons = parseInput(savingsInputs.evCons.el, savingsInputs.evCons.err, savingsInputs.evCons.rules);
+        var elecRate = parseInput(savingsInputs.elecRate.el, savingsInputs.elecRate.err, savingsInputs.elecRate.rules);
+        var petrolAvg = parseInput(savingsInputs.petrolAvg.el, savingsInputs.petrolAvg.err, savingsInputs.petrolAvg.rules);
+        var petrolPrice = parseInput(savingsInputs.petrolPrice.el, savingsInputs.petrolPrice.err, savingsInputs.petrolPrice.rules);
+        var banner = document.getElementById("banner-savings");
+        var statusBanner = document.getElementById("info-savings-status");
+        var rowMonthly = document.getElementById("row-sav-monthly");
+        var rowAnnual = document.getElementById("row-sav-annual");
+        var lblMonthly = document.getElementById("lbl-sav-monthly");
+        var lblAnnual = document.getElementById("lbl-sav-annual");
+
+        if (dailyDist === null || days === null || evCons === null || elecRate === null || petrolAvg === null || petrolPrice === null) {
+          statusBanner.hidden = true;
+          setFieldsInvalid(
+            ["out-sav-distance", "out-sav-ev-kwh", "out-sav-ev-cost", "out-sav-petrol-litres", "out-sav-petrol-cost", "out-sav-monthly", "out-sav-annual"],
+            "Please fix the highlighted input values to calculate monthly savings.",
+            banner
+          );
+          return;
+        }
+
+        banner.hidden = true;
+        var monthlyDistance = dailyDist * days;
+        var evEnergy = (monthlyDistance * evCons) / 100;
+        var evMonthlyCost = evEnergy * elecRate;
+        var petrolLitres = monthlyDistance / petrolAvg;
+        var petrolMonthlyCost = petrolLitres * petrolPrice;
+        var monthlySavings = petrolMonthlyCost - evMonthlyCost;
+        var annualSavings = monthlySavings * 12;
+
+        document.getElementById("out-sav-distance").textContent = formatNumber(monthlyDistance, 2) + " km";
+        document.getElementById("out-sav-ev-kwh").textContent = formatNumber(evEnergy, 2) + " kWh";
+        document.getElementById("out-sav-ev-cost").textContent = formatMoney(evMonthlyCost);
+        document.getElementById("out-sav-petrol-litres").textContent = formatNumber(petrolLitres, 2) + " litres";
+        document.getElementById("out-sav-petrol-cost").textContent = formatMoney(petrolMonthlyCost);
+
+        rowMonthly.classList.remove("positive", "negative", "highlight");
+        rowAnnual.classList.remove("positive", "negative", "highlight");
+
+        if (monthlySavings > 1e-9) {
+          statusBanner.hidden = true;
+          lblMonthly.textContent = "Estimated Monthly Savings";
+          lblAnnual.textContent = "Estimated Annual Savings";
+          rowMonthly.classList.add("positive");
+          rowAnnual.classList.add("positive");
+          document.getElementById("out-sav-monthly").textContent = formatMoney(monthlySavings);
+          document.getElementById("out-sav-annual").textContent = formatMoney(annualSavings);
+        } else if (monthlySavings < -1e-9) {
+          var higherMonthly = Math.abs(monthlySavings);
+          var higherAnnual = Math.abs(annualSavings);
+          statusBanner.textContent = "At these rates, the EV running cost is higher than the petrol vehicle by " + formatMoney(higherMonthly) + " per month.";
+          statusBanner.hidden = false;
+          lblMonthly.textContent = "EV Cost Higher By (Monthly)";
+          lblAnnual.textContent = "EV Cost Higher By (Annual)";
+          rowMonthly.classList.add("negative");
+          rowAnnual.classList.add("negative");
+          document.getElementById("out-sav-monthly").textContent = formatMoney(higherMonthly);
+          document.getElementById("out-sav-annual").textContent = formatMoney(higherAnnual);
+        } else {
+          statusBanner.textContent = "Zero savings: EV and petrol monthly running costs are equal.";
+          statusBanner.hidden = false;
+          lblMonthly.textContent = "Estimated Monthly Savings";
+          lblAnnual.textContent = "Estimated Annual Savings";
+          rowMonthly.classList.add("highlight");
+          rowAnnual.classList.add("highlight");
+          document.getElementById("out-sav-monthly").textContent = "Rs 0";
+          document.getElementById("out-sav-annual").textContent = "Rs 0";
+        }
+      }
+
+      /* Wire input listeners */
+      Object.keys(rangeInputs).forEach(function (k) {
+        rangeInputs[k].el.addEventListener("input", updateRange);
+      });
+      Object.keys(usageInputs).forEach(function (k) {
+        usageInputs[k].el.addEventListener("input", updateUsage);
+      });
+      Object.keys(costInputs).forEach(function (k) {
+        costInputs[k].el.addEventListener("input", updateCost);
+      });
+      Object.keys(savingsInputs).forEach(function (k) {
+        savingsInputs[k].el.addEventListener("input", updateSavings);
+      });
+
+      /* Wire reset buttons independently */
+      var resetGroups = {
+        range: { inputs: rangeInputs, fn: updateRange },
+        usage: { inputs: usageInputs, fn: updateUsage },
+        cost: { inputs: costInputs, fn: updateCost },
+        savings: { inputs: savingsInputs, fn: updateSavings }
+      };
+
+      document.querySelectorAll(".btn-reset").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var groupKey = btn.getAttribute("data-reset");
+          var group = resetGroups[groupKey];
+          if (!group) return;
+          Object.keys(group.inputs).forEach(function (k) {
+            group.inputs[k].el.value = group.inputs[k].def;
+          });
+          group.fn();
+        });
+      });
+
+      /* Initial calculation on load */
+      updateRange();
+      updateUsage();
+      updateCost();
+      updateSavings();
+    })();
+  </script>
+</body>
+</html>
