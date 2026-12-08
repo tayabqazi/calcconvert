@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EV Charging Time Calculator | CalcConvert</title>
+  <meta name="description" content="Estimate your electric vehicle (EV) charging time, battery energy required, effective charging power, and grid electricity usage with CalcConvert's free EV Charging Time Calculator.">
+  <link rel="canonical" href="https://calcconvert.tayabqazi.workers.dev/ev-charging-time-calculator.html">
+  <style>
+    :root {
+      --navy-header: #202b3c;
+      --navy-header-dark: #161f2c;
+      --accent-blue: #4d9aff;
+      --heading-blue: #1769e0;
+      --heading-blue-dark: #1254b5;
+      --bg-page: #f3f6fa;
+      --bg-card: #ffffff;
+      --bg-subtle: #f8fafd;
+      --text-main: #1e293b;
+      --text-muted: #526277;
+      --border-color: #dce4ef;
+      --error-red: #c81e1e;
+      --error-bg: #fef2f2;
+      --error-border: #fecaca;
+      --warning-amber: #b45309;
+      --warning-bg: #fffbeb;
+      --warning-border: #fde68a;
+      --success-green: #0f766e;
+      --radius-lg: 12px;
+      --radius-md: 8px;
+      --shadow-card: 0 4px 18px rgba(32, 43, 60, 0.06);
+      --shadow-focus: 0 0 0 3px rgba(77, 154, 255, 0.25);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Header */
+    .site-header {
+      background-color: var(--navy-header);
+      color: #ffffff;
+      padding: 20px 16px 28px;
+      border-bottom: 4px solid var(--accent-blue);
+    }
+
+    .header-inner {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .top-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.25rem;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-link:hover,
+    .brand-link:focus-visible {
+      color: var(--accent-blue);
+      outline: none;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background-color: var(--accent-blue);
+      color: var(--navy-header);
+      flex-shrink: 0;
+    }
+
+    .nav-home-link {
+      color: #dbeafe;
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid rgba(77, 154, 255, 0.4);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .nav-home-link:hover,
+    .nav-home-link:focus-visible {
+      background-color: rgba(77, 154, 255, 0.18);
+      color: #ffffff;
+      outline: none;
+    }
+
+    .hero-title {
+      margin: 0 0 8px;
+      font-size: clamp(1.6rem, 3.2vw, 2.2rem);
+      font-weight: 700;
+      line-height: 1.2;
+      color: #ffffff;
+    }
+
+    .hero-subtitle {
+      margin: 0;
+      color: #cbd5e1;
+      font-size: 1rem;
+      max-width: 720px;
+    }
+
+    /* Main Container */
+    .main-container {
+      max-width: 900px;
+      margin: 24px auto 40px;
+      padding: 0 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    /* Cards */
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      padding: 24px;
+    }
+
+    .section-heading {
+      margin: 0 0 6px;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--heading-blue);
+      line-height: 1.3;
+    }
+
+    .section-intro {
+      margin: 0 0 20px;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Form Grid */
+    .inputs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px 20px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .field-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .unit-tag {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--heading-blue);
+      background-color: #eaf2ff;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .input-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .field-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 14px;
+      font-size: 1rem;
+      font-family: inherit;
+      color: var(--text-main);
+      background-color: #ffffff;
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-md);
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .field-input:focus {
+      outline: none;
+      border-color: var(--accent-blue);
+      box-shadow: var(--shadow-focus);
+    }
+
+    .field-input.is-invalid {
+      border-color: var(--error-red);
+      background-color: #fffafa;
+    }
+
+    .field-input.is-invalid:focus {
+      box-shadow: 0 0 0 3px rgba(200, 30, 30, 0.18);
+    }
+
+    .help-text {
+      margin: 6px 0 0;
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .field-error {
+      margin: 5px 0 0;
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--error-red);
+      display: none;
+    }
+
+    .field-error.visible {
+      display: block;
+    }
+
+    /* Validation Summary Banner */
+    .error-banner {
+      display: none;
+      margin-top: 18px;
+      padding: 14px 16px;
+      background-color: var(--error-bg);
+      border: 1px solid var(--error-border);
+      border-left: 4px solid var(--error-red);
+      border-radius: var(--radius-md);
+      color: var(--error-red);
+      font-size: 0.92rem;
+    }
+
+    .error-banner.visible {
+      display: block;
+    }
+
+    .error-banner strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .error-banner ul {
+      margin: 4px 0 0;
+      padding-left: 18px;
+    }
+
+    /* Action Buttons */
+    .actions-row {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 18px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 600;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.1s ease;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-secondary {
+      background-color: #ffffff;
+      color: var(--text-main);
+      border: 1.5px solid var(--border-color);
+    }
+
+    .btn-secondary:hover,
+    .btn-secondary:focus-visible {
+      background-color: var(--bg-subtle);
+      border-color: var(--accent-blue);
+      outline: none;
+    }
+
+    .btn-primary {
+      background-color: var(--heading-blue);
+      color: #ffffff;
+      border: 1.5px solid var(--heading-blue);
+    }
+
+    .btn-primary:hover,
+    .btn-primary:focus-visible {
+      background-color: var(--heading-blue-dark);
+      border-color: var(--heading-blue-dark);
+      outline: none;
+    }
+
+    /* Results Section */
+    .results-card.is-muted {
+      opacity: 0.65;
+    }
+
+    .primary-result-box {
+      background: linear-gradient(135deg, #202b3c 0%, #2a3b54 100%);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 24px 22px;
+      text-align: center;
+      border: 1px solid #334663;
+      margin-bottom: 18px;
+    }
+
+    .primary-result-label {
+      margin: 0 0 6px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #93c5fd;
+    }
+
+    .primary-result-value {
+      margin: 0;
+      font-size: clamp(2rem, 4.5vw, 2.75rem);
+      font-weight: 800;
+      line-height: 1.15;
+      color: #ffffff;
+    }
+
+    .primary-result-sub {
+      margin: 8px 0 0;
+      font-size: 0.94rem;
+      color: #cbd5e1;
+    }
+
+    /* Battery Progress Bar */
+    .battery-visual {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      max-width: 520px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .battery-visual-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: #dbeafe;
+      margin-bottom: 6px;
+    }
+
+    .battery-track {
+      width: 100%;
+      height: 12px;
+      background-color: rgba(255, 255, 255, 0.16);
+      border-radius: 999px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .battery-fill-current {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 100%;
+      background-color: #64748b;
+      transition: width 0.25s ease;
+    }
+
+    .battery-fill-added {
+      position: absolute;
+      top: 0;
+      height: 100%;
+      background-color: var(--accent-blue);
+      transition: left 0.25s ease, width 0.25s ease;
+    }
+
+    /* Secondary Results Grid */
+    .secondary-results-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .metric-card {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .metric-title {
+      margin: 0 0 6px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .metric-value {
+      margin: 0;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--heading-blue);
+      line-height: 1.2;
+    }
+
+    .metric-note {
+      margin: 6px 0 0;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* Disclaimer Box */
+    .disclaimer-card {
+      background-color: var(--warning-bg);
+      border: 1px solid var(--warning-border);
+      border-left: 4px solid #d97706;
+    }
+
+    .disclaimer-heading {
+      margin: 0 0 8px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #92400e;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .disclaimer-card p {
+      margin: 0 0 10px;
+      color: #78350f;
+      font-size: 0.94rem;
+    }
+
+    .disclaimer-card ul {
+      margin: 0;
+      padding-left: 20px;
+      color: #78350f;
+      font-size: 0.93rem;
+    }
+
+    .disclaimer-card li + li {
+      margin-top: 5px;
+    }
+
+    /* How It Works */
+    .formula-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .formula-box {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+
+    .formula-box h3 {
+      margin: 0 0 6px;
+      font-size: 0.95rem;
+      color: var(--heading-blue);
+    }
+
+    .formula-box code {
+      display: block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.84rem;
+      color: var(--navy-header);
+      background-color: #eaf2ff;
+      padding: 8px 10px;
+      border-radius: 6px;
+      word-break: break-word;
+    }
+
+    /* FAQ Accordion */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .faq-item {
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background-color: #ffffff;
+    }
+
+    .faq-trigger {
+      width: 100%;
+      background-color: var(--bg-subtle);
+      border: none;
+      padding: 14px 16px;
+      text-align: left;
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--text-main);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      transition: background-color 0.15s ease;
+    }
+
+    .faq-trigger:hover,
+    .faq-trigger:focus-visible {
+      background-color: #edf4ff;
+      outline: none;
+    }
+
+    .faq-icon {
+      flex-shrink: 0;
+      color: var(--heading-blue);
+      transition: transform 0.2s ease;
+    }
+
+    .faq-trigger[aria-expanded="true"] .faq-icon {
+      transform: rotate(180deg);
+    }
+
+    .faq-panel {
+      padding: 0 16px 14px;
+      color: var(--text-muted);
+      font-size: 0.93rem;
+      display: none;
+      border-top: 1px solid var(--border-color);
+      padding-top: 12px;
+    }
+
+    .faq-panel.open {
+      display: block;
+    }
+
+    .faq-panel p {
+      margin: 0;
+    }
+
+    /* Footer */
+    .site-footer {
+      background-color: var(--navy-header);
+      color: #cbd5e1;
+      padding: 24px 16px;
+      margin-top: 32px;
+      font-size: 0.9rem;
+    }
+
+    .footer-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-links a {
+      color: var(--accent-blue);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .footer-links a:hover,
+    .footer-links a:focus-visible {
+      text-decoration: underline;
+      outline: none;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 768px) {
+      .inputs-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .secondary-results-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .formula-list {
+        grid-template-columns: 1fr;
+      }
+
+      .card {
+        padding: 18px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .actions-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .btn {
+        width: 100%;
+      }
+    }
+
+    /* Print Styles */
+    @media print {
+      body {
+        background-color: #ffffff;
+        color: #000000;
+      }
+
+      .site-header {
+        background-color: #ffffff !important;
+        color: #000000 !important;
+        border-bottom: 2px solid #202b3c;
+        padding: 10px 0 14px;
+      }
+
+      .hero-title {
+        color: #000000 !important;
+      }
+
+      .hero-subtitle {
+        color: #333333 !important;
+      }
+
+      .nav-home-link,
+      .actions-row,
+      .site-footer {
+        display: none !important;
+      }
+
+      .card {
+        box-shadow: none;
+        border: 1px solid #cbd5e1;
+        break-inside: avoid;
+      }
+
+      .primary-result-box {
+        background: #f8fafc !important;
+        color: #000000 !important;
+        border: 2px solid #202b3c;
+      }
+
+      .primary-result-label,
+      .primary-result-value,
+      .primary-result-sub,
+      .battery-visual-labels {
+        color: #000000 !important;
+      }
+
+      .faq-panel {
+        display: block !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <nav class="top-nav" aria-label="Primary Navigation">
+        <a href="https://calcconvert.tayabqazi.workers.dev/" class="brand-link">
+          <span class="brand-badge" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+            </svg>
+          </span>
+          <span>CalcConvert</span>
+        </a>
+        <a href="https://calcconvert.tayabqazi.workers.dev/" class="nav-home-link">&larr; All Calculators</a>
+      </nav>
+      <h1 class="hero-title">EV Charging Time Calculator</h1>
+      <p class="hero-subtitle">Estimate how long it takes to charge your electric vehicle, how much battery energy is needed, and total grid electricity consumed.</p>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <!-- Calculator Inputs Card -->
+    <section class="card" aria-labelledby="inputs-heading">
+      <h2 id="inputs-heading" class="section-heading">Charging Parameters</h2>
+      <p class="section-intro">Enter your vehicle battery specifications and charger details below. Results update automatically as you type.</p>
+
+      <form id="ev-calculator-form" novalidate>
+        <div class="inputs-grid">
+          <!-- 1. Battery Capacity -->
+          <div class="field-group">
+            <label class="field-label" for="batteryCapacity">
+              <span>Battery Capacity</span>
+              <span class="unit-tag">kWh</span>
+            </label>
+            <div class="input-wrapper">
+              <input type="number" id="batteryCapacity" name="batteryCapacity" class="field-input" value="45" min="0.1" step="any" inputmode="decimal" aria-describedby="help-batteryCapacity err-batteryCapacity">
+            </div>
+            <p id="help-batteryCapacity" class="help-text">Total usable energy capacity of your EV's battery pack in kilowatt-hours (kWh).</p>
+            <p id="err-batteryCapacity" class="field-error" role="alert"></p>
+          </div>
+
+          <!-- 2. Current Battery Level -->
+          <div class="field-group">
+            <label class="field-label" for="currentLevel">
+              <span>Current Battery Level</span>
+              <span class="unit-tag">%</span>
+            </label>
+            <div class="input-wrapper">
+              <input type="number" id="currentLevel" name="currentLevel" class="field-input" value="20" min="0" max="100" step="any" inputmode="decimal" aria-describedby="help-currentLevel err-currentLevel">
+            </div>
+            <p id="help-currentLevel" class="help-text">Your EV's current state of charge (0% to 100%) before plugging in.</p>
+            <p id="err-currentLevel" class="field-error" role="alert"></p>
+          </div>
+
+          <!-- 3. Target Battery Level -->
+          <div class="field-group">
+            <label class="field-label" for="targetLevel">
+              <span>Target Battery Level</span>
+              <span class="unit-tag">%</span>
+            </label>
+            <div class="input-wrapper">
+              <input type="number" id="targetLevel" name="targetLevel" class="field-input" value="80" min="0" max="100" step="any" inputmode="decimal" aria-describedby="help-targetLevel err-targetLevel">
+            </div>
+            <p id="help-targetLevel" class="help-text">Your desired state of charge (commonly 80% for daily driving or 100% for trips).</p>
+            <p id="err-targetLevel" class="field-error" role="alert"></p>
+          </div>
+
+          <!-- 4. Charger Power -->
+          <div class="field-group">
+            <label class="field-label" for="chargerPower">
+              <span>Charger Power</span>
+              <span class="unit-tag">kW</span>
+            </label>
+            <div class="input-wrapper">
+              <input type="number" id="chargerPower" name="chargerPower" class="field-input" value="7" min="0.1" step="any" inputmode="decimal" aria-describedby="help-chargerPower err-chargerPower">
+            </div>
+            <p id="help-chargerPower" class="help-text">Maximum power output of the wallbox, home outlet, or public charging station (kW).</p>
+            <p id="err-chargerPower" class="field-error" role="alert"></p>
+          </div>
+
+          <!-- 5. Vehicle Maximum Charging Power -->
+          <div class="field-group">
+            <label class="field-label" for="vehicleMaxPower">
+              <span>Vehicle Maximum Charging Power</span>
+              <span class="unit-tag">kW</span>
+            </label>
+            <div class="input-wrapper">
+              <input type="number" id="vehicleMaxPower" name="vehicleMaxPower" class="field-input" value="7" min="0.1" step="any" inputmode="decimal" aria-describedby="help-vehicleMaxPower err-vehicleMaxPower">
+            </div>
+            <p id="help-vehicleMaxPower" class="help-text">The highest charging rate your EV's onboard charger (AC) or battery (DC) can accept.</p>
+            <p id="err-vehicleMaxPower" class="field-error" role="alert"></p>
+          </div>
+
+          <!-- 6. Charging Efficiency -->
+          <div class="field-group">
+            <label class="field-label" for="chargingEfficiency">
+              <span>Charging Efficiency</span>
+              <span class="unit-tag">%</span>
+            </label>
+            <div class="input-wrapper">
+              <input type="number" id="chargingEfficiency" name="chargingEfficiency" class="field-input" value="90" min="50" max="100" step="any" inputmode="decimal" aria-describedby="help-chargingEfficiency err-chargingEfficiency">
+            </div>
+            <p id="help-chargingEfficiency" class="help-text">Percentage of grid electricity stored in the battery (typically 85%–95% after heat/conversion losses).</p>
+            <p id="err-chargingEfficiency" class="field-error" role="alert"></p>
+          </div>
+        </div>
+
+        <div id="error-summary" class="error-banner" role="alert" aria-live="polite">
+          <strong>Please fix the following input issues:</strong>
+          <ul id="error-summary-list"></ul>
+        </div>
+
+        <div class="actions-row">
+          <button type="button" id="reset-btn" class="btn btn-secondary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="1 4 1 10 7 10"></polyline>
+              <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+            </svg>
+            Reset Defaults
+          </button>
+          <button type="button" id="print-btn" class="btn btn-primary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 6 2 18 2 18 9"></polyline>
+              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+              <rect x="6" y="14" width="12" height="8"></rect>
+            </svg>
+            Print Results
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Results Card -->
+    <section id="results-card" class="card results-card" aria-labelledby="results-heading" aria-live="polite">
+      <h2 id="results-heading" class="section-heading">Estimated Charging Results</h2>
+      <p class="section-intro">Calculated from your battery size, target charge window, effective power limit, and charging efficiency.</p>
+
+      <div class="primary-result-box">
+        <p class="primary-result-label">Estimated Charging Time</p>
+        <p id="res-charging-time" class="primary-result-value">4 hrs 17 mins</p>
+        <p id="res-charging-hours" class="primary-result-sub">4.29 hours total at 7.00 kW effective power</p>
+
+        <div class="battery-visual" aria-hidden="true">
+          <div class="battery-visual-labels">
+            <span id="vis-start-label">Start: 20%</span>
+            <span id="vis-added-label">+60% added</span>
+            <span id="vis-target-label">Target: 80%</span>
+          </div>
+          <div class="battery-track">
+            <div id="vis-fill-current" class="battery-fill-current" style="width: 20%;"></div>
+            <div id="vis-fill-added" class="battery-fill-added" style="left: 20%; width: 60%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="secondary-results-grid">
+        <div class="metric-card">
+          <div>
+            <p class="metric-title">Battery Energy Required</p>
+            <p id="res-battery-energy" class="metric-value">27.00 kWh</p>
+          </div>
+          <p class="metric-note">Net energy stored in your EV battery</p>
+        </div>
+
+        <div class="metric-card">
+          <div>
+            <p class="metric-title">Effective Charging Power</p>
+            <p id="res-effective-power" class="metric-value">7.00 kW</p>
+          </div>
+          <p class="metric-note">Lower of charger &amp; vehicle limits</p>
+        </div>
+
+        <div class="metric-card">
+          <div>
+            <p class="metric-title">Estimated Grid Electricity</p>
+            <p id="res-grid-energy" class="metric-value">30.00 kWh</p>
+          </div>
+          <p class="metric-note">Total energy drawn from the grid</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Important Accuracy Disclaimer -->
+    <section class="card disclaimer-card" aria-labelledby="disclaimer-heading">
+      <h2 id="disclaimer-heading" class="disclaimer-heading">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="8" x2="12" y2="12"></line>
+          <line x1="12" y1="16" x2="12.01" y2="16"></line>
+        </svg>
+        Important Accuracy Disclaimer
+      </h2>
+      <p>This calculator provides an <strong>estimated</strong> charging time based on average charging power. Actual real-world charging times can be longer for several reasons:</p>
+      <ul>
+        <li><strong>Tapering at higher battery levels:</strong> EV charging speed slows down significantly above 80% state of charge to protect battery health.</li>
+        <li><strong>Battery temperature limits:</strong> Very cold or very hot batteries may cause the vehicle to reduce charging power until thermal conditioning completes.</li>
+        <li><strong>Variable charger output:</strong> Shared public stations, grid load, or voltage drops can cause actual charger delivery to fall below its rated kW.</li>
+        <li><strong>Charging curves &amp; BMS limits:</strong> Every vehicle's battery management system (BMS) follows a unique charging curve that dynamically adjusts power throughout the session.</li>
+      </ul>
+    </section>
+
+    <!-- How the Calculator Works -->
+    <section class="card" aria-labelledby="how-heading">
+      <h2 id="how-heading" class="section-heading">How This EV Charging Calculator Works</h2>
+      <p class="section-intro">The calculator determines how much energy your battery needs, caps charging speed at the lower of your charger or vehicle limit, and accounts for AC-to-DC conversion losses.</p>
+      <div class="formula-list">
+        <div class="formula-box">
+          <h3>1. Battery Energy Required</h3>
+          <code>Battery Capacity × (Target % − Current %) ÷ 100</code>
+        </div>
+        <div class="formula-box">
+          <h3>2. Effective Charging Power</h3>
+          <code>min(Charger Power, Vehicle Max Power)</code>
+        </div>
+        <div class="formula-box">
+          <h3>3. Estimated Grid Electricity</h3>
+          <code>Battery Energy Required ÷ (Efficiency % ÷ 100)</code>
+        </div>
+        <div class="formula-box">
+          <h3>4. Estimated Charging Time</h3>
+          <code>Battery Energy ÷ (Effective Power × Efficiency % ÷ 100)</code>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="card" aria-labelledby="faq-heading">
+      <h2 id="faq-heading" class="section-heading">Frequently Asked Questions</h2>
+      <p class="section-intro">Common questions about EV charging speeds, efficiency, and battery limits.</p>
+
+      <div class="faq-list">
+        <div class="faq-item">
+          <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-1">
+            <span>Why does effective charging power use the lower of charger and vehicle power?</span>
+            <svg class="faq-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div id="faq-1" class="faq-panel">
+            <p>Charging speed is always bottlenecked by the slower component. For example, if you plug an EV with a 7 kW onboard AC charger into a 22 kW AC station, the car will only draw up to 7 kW.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-2">
+            <span>What is charging efficiency and why is grid electricity higher than battery energy?</span>
+            <svg class="faq-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div id="faq-2" class="faq-panel">
+            <p>Some electricity from the wall is lost as heat in cables, the onboard AC-to-DC converter, and battery thermal management. With 90% efficiency, drawing 30 kWh from the grid stores 27 kWh in the battery.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-3">
+            <span>Why is 20% to 80% used as the default charging range?</span>
+            <svg class="faq-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div id="faq-3" class="faq-panel">
+            <p>Most EV manufacturers recommend keeping daily charging between 20% and 80% to reduce battery degradation, and DC fast charging slows down considerably above 80%.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-4">
+            <span>Can I use this calculator for both home AC and public DC fast chargers?</span>
+            <svg class="faq-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div id="faq-4" class="faq-panel">
+            <p>Yes. For home AC charging, enter your wallbox rating (e.g., 7 kW or 11 kW) and your EV's onboard AC limit. For DC fast charging, enter the DC station's kW and your EV's average DC charging power, keeping in mind that DC speeds taper as the battery fills.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>&copy; <span id="current-year">2026</span> CalcConvert. All rights reserved.</span>
+      <div class="footer-links">
+        <a href="https://calcconvert.tayabqazi.workers.dev/">Back to CalcConvert Homepage</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var DEFAULTS = {
+        batteryCapacity: '45',
+        currentLevel: '20',
+        targetLevel: '80',
+        chargerPower: '7',
+        vehicleMaxPower: '7',
+        chargingEfficiency: '90'
+      };
+
+      var fields = {
+        batteryCapacity: document.getElementById('batteryCapacity'),
+        currentLevel: document.getElementById('currentLevel'),
+        targetLevel: document.getElementById('targetLevel'),
+        chargerPower: document.getElementById('chargerPower'),
+        vehicleMaxPower: document.getElementById('vehicleMaxPower'),
+        chargingEfficiency: document.getElementById('chargingEfficiency')
+      };
+
+      var errorEls = {
+        batteryCapacity: document.getElementById('err-batteryCapacity'),
+        currentLevel: document.getElementById('err-currentLevel'),
+        targetLevel: document.getElementById('err-targetLevel'),
+        chargerPower: document.getElementById('err-chargerPower'),
+        vehicleMaxPower: document.getElementById('err-vehicleMaxPower'),
+        chargingEfficiency: document.getElementById('err-chargingEfficiency')
+      };
+
+      var errorSummary = document.getElementById('error-summary');
+      var errorSummaryList = document.getElementById('error-summary-list');
+      var resultsCard = document.getElementById('results-card');
+
+      var resChargingTime = document.getElementById('res-charging-time');
+      var resChargingHours = document.getElementById('res-charging-hours');
+      var resBatteryEnergy = document.getElementById('res-battery-energy');
+      var resEffectivePower = document.getElementById('res-effective-power');
+      var resGridEnergy = document.getElementById('res-grid-energy');
+
+      var visStartLabel = document.getElementById('vis-start-label');
+      var visAddedLabel = document.getElementById('vis-added-label');
+      var visTargetLabel = document.getElementById('vis-target-label');
+      var visFillCurrent = document.getElementById('vis-fill-current');
+      var visFillAdded = document.getElementById('vis-fill-added');
+
+      var resetBtn = document.getElementById('reset-btn');
+      var printBtn = document.getElementById('print-btn');
+
+      var yearEl = document.getElementById('current-year');
+      if (yearEl) {
+        yearEl.textContent = String(new Date().getFullYear());
+      }
+
+      function parseNumericValue(inputEl) {
+        var raw = inputEl.value.trim();
+        if (raw === '') {
+          return NaN;
+        }
+        return Number(raw);
+      }
+
+      function setFieldError(key, message) {
+        var inputEl = fields[key];
+        var errEl = errorEls[key];
+        if (message) {
+          inputEl.classList.add('is-invalid');
+          inputEl.setAttribute('aria-invalid', 'true');
+          errEl.textContent = message;
+          errEl.classList.add('visible');
+        } else {
+          inputEl.classList.remove('is-invalid');
+          inputEl.removeAttribute('aria-invalid');
+          errEl.textContent = '';
+          errEl.classList.remove('visible');
+        }
+      }
+
+      function formatDuration(hoursDecimal) {
+        var totalMinutes = Math.round(hoursDecimal * 60);
+        if (totalMinutes < 1) {
+          return 'Less than 1 min';
+        }
+        var hrs = Math.floor(totalMinutes / 60);
+        var mins = totalMinutes % 60;
+        var parts = [];
+        if (hrs > 0) {
+          parts.push(hrs + (hrs === 1 ? ' hr' : ' hrs'));
+        }
+        if (mins > 0 || hrs === 0) {
+          parts.push(mins + (mins === 1 ? ' min' : ' mins'));
+        }
+        return parts.join(' ');
+      }
+
+      function showInvalidResults() {
+        resultsCard.classList.add('is-muted');
+        resChargingTime.textContent = '--';
+        resChargingHours.textContent = 'Enter valid values above to calculate charging time';
+        resBatteryEnergy.textContent = '-- kWh';
+        resEffectivePower.textContent = '-- kW';
+        resGridEnergy.textContent = '-- kWh';
+        visStartLabel.textContent = 'Start: --%';
+        visAddedLabel.textContent = '+--% added';
+        visTargetLabel.textContent = 'Target: --%';
+        visFillCurrent.style.width = '0%';
+        visFillAdded.style.left = '0%';
+        visFillAdded.style.width = '0%';
+      }
+
+      function validateAndCalculate() {
+        var values = {
+          batteryCapacity: parseNumericValue(fields.batteryCapacity),
+          currentLevel: parseNumericValue(fields.currentLevel),
+          targetLevel: parseNumericValue(fields.targetLevel),
+          chargerPower: parseNumericValue(fields.chargerPower),
+          vehicleMaxPower: parseNumericValue(fields.vehicleMaxPower),
+          chargingEfficiency: parseNumericValue(fields.chargingEfficiency)
+        };
+
+        var errors = {};
+
+        if (!Number.isFinite(values.batteryCapacity) || values.batteryCapacity <= 0) {
+          errors.batteryCapacity = 'Battery capacity must be greater than 0 kWh.';
+        }
+
+        if (!Number.isFinite(values.currentLevel) || values.currentLevel < 0 || values.currentLevel > 100) {
+          errors.currentLevel = 'Current battery level must be between 0% and 100%.';
+        }
+
+        if (!Number.isFinite(values.targetLevel) || values.targetLevel < 0 || values.targetLevel > 100) {
+          errors.targetLevel = 'Target battery level must be between 0% and 100%.';
+        } else if (
+          Number.isFinite(values.currentLevel) &&
+          values.currentLevel >= 0 &&
+          values.currentLevel <= 100 &&
+          values.targetLevel <= values.currentLevel
+        ) {
+          errors.targetLevel = 'Target battery level must be greater than current battery level.';
+        }
+
+        if (!Number.isFinite(values.chargerPower) || values.chargerPower <= 0) {
+          errors.chargerPower = 'Charger power must be greater than 0 kW.';
+        }
+
+        if (!Number.isFinite(values.vehicleMaxPower) || values.vehicleMaxPower <= 0) {
+          errors.vehicleMaxPower = 'Vehicle maximum charging power must be greater than 0 kW.';
+        }
+
+        if (!Number.isFinite(values.chargingEfficiency) || values.chargingEfficiency < 50 || values.chargingEfficiency > 100) {
+          errors.chargingEfficiency = 'Charging efficiency must be between 50% and 100%.';
+        }
+
+        var errorMessages = [];
+        Object.keys(fields).forEach(function (key) {
+          var msg = errors[key] || '';
+          setFieldError(key, msg);
+          if (msg) {
+            errorMessages.push(msg);
+          }
+        });
+
+        if (errorMessages.length > 0) {
+          errorSummaryList.innerHTML = '';
+          errorMessages.forEach(function (msg) {
+            var li = document.createElement('li');
+            li.textContent = msg;
+            errorSummaryList.appendChild(li);
+          });
+          errorSummary.classList.add('visible');
+          showInvalidResults();
+          return;
+        }
+
+        errorSummary.classList.remove('visible');
+        errorSummaryList.innerHTML = '';
+        resultsCard.classList.remove('is-muted');
+
+        var batteryEnergyRequired = values.batteryCapacity * (values.targetLevel - values.currentLevel) / 100;
+        var effectivePower = Math.min(values.chargerPower, values.vehicleMaxPower);
+        var efficiencyFactor = values.chargingEfficiency / 100;
+        var gridEnergyRequired = batteryEnergyRequired / efficiencyFactor;
+        var chargingTimeHours = batteryEnergyRequired / (effectivePower * efficiencyFactor);
+
+        resChargingTime.textContent = formatDuration(chargingTimeHours);
+        resChargingHours.textContent = chargingTimeHours.toFixed(2) + ' hours total at ' + effectivePower.toFixed(2) + ' kW effective power';
+        resBatteryEnergy.textContent = batteryEnergyRequired.toFixed(2) + ' kWh';
+        resEffectivePower.textContent = effectivePower.toFixed(2) + ' kW';
+        resGridEnergy.textContent = gridEnergyRequired.toFixed(2) + ' kWh';
+
+        var addedPct = values.targetLevel - values.currentLevel;
+        visStartLabel.textContent = 'Start: ' + values.currentLevel.toFixed(0) + '%';
+        visAddedLabel.textContent = '+' + addedPct.toFixed(0) + '% added';
+        visTargetLabel.textContent = 'Target: ' + values.targetLevel.toFixed(0) + '%';
+        visFillCurrent.style.width = values.currentLevel + '%';
+        visFillAdded.style.left = values.currentLevel + '%';
+        visFillAdded.style.width = addedPct + '%';
+      }
+
+      Object.keys(fields).forEach(function (key) {
+        fields[key].addEventListener('input', validateAndCalculate);
+        fields[key].addEventListener('change', validateAndCalculate);
+      });
+
+      resetBtn.addEventListener('click', function () {
+        Object.keys(DEFAULTS).forEach(function (key) {
+          fields[key].value = DEFAULTS[key];
+        });
+        validateAndCalculate();
+      });
+
+      printBtn.addEventListener('click', function () {
+        window.print();
+      });
+
+      var faqTriggers = document.querySelectorAll('.faq-trigger');
+      faqTriggers.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var expanded = btn.getAttribute('aria-expanded') === 'true';
+          var panelId = btn.getAttribute('aria-controls');
+          var panel = document.getElementById(panelId);
+          btn.setAttribute('aria-expanded', String(!expanded));
+          if (panel) {
+            if (expanded) {
+              panel.classList.remove('open');
+            } else {
+              panel.classList.add('open');
+            }
+          }
+        });
+      });
+
+      validateAndCalculate();
+    })();
+  </script>
+</body>
+</html>
