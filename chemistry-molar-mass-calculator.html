@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Calculate the molar mass of chemical formulas with element counts and a clear step-by-step calculation.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://calcconvert.calcconvert.workers.dev/chemistry-molar-mass-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Chemistry Formula & Molar Mass Calculator | CalcConvert">
+<meta property="og:description" content="Calculate molar mass with element breakdown and step-by-step working.">
+<meta property="og:url" content="https://calcconvert.calcconvert.workers.dev/chemistry-molar-mass-calculator.html">
+<meta property="og:site_name" content="CalcConvert">
+<title>Chemistry Formula & Molar Mass Calculator | CalcConvert</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f7fb;color:#202b3c;line-height:1.6}
+header{background:#202b3c;padding:17px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.logo{font-size:23px;font-weight:bold;color:#fff;text-decoration:none}.logo span{color:#60a5fa}
+.home-link{color:#e2e8f0;text-decoration:none;font-size:14px}
+.container{width:min(940px,92%);margin:32px auto}
+.intro{text-align:center;margin-bottom:25px}.intro h1{font-size:30px;margin:0 0 8px;color:#202b3c}.intro p{color:#526174;margin:0 auto;max-width:760px}
+.calculator,.info{background:#fff;border-radius:12px;padding:25px;margin-bottom:22px;box-shadow:0 3px 14px rgba(15,23,42,.07)}
+.calculator h2,.info h2{color:#1769e0;font-size:21px;margin:0 0 15px}
+label{display:block;font-weight:bold;font-size:14px;margin-bottom:6px}
+input{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:7px;font-size:16px;color:#202b3c}
+input:focus{outline:2px solid #bfdbfe;border-color:#1769e0}
+.hint{font-size:12px;color:#64748b;margin:6px 0 0}
+.examples{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}
+.example{background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe;padding:7px 11px;border-radius:20px;font-size:13px;cursor:pointer}
+.example:hover{background:#dbeafe}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+button{border:0;padding:11px 20px;border-radius:7px;cursor:pointer;font-size:15px;font-weight:bold}
+.calculate{background:#1769e0;color:#fff}.calculate:hover{background:#1055bd}
+.reset{background:#e8edf5;color:#202b3c}
+.print-button{background:#15803d;color:#fff;margin-top:15px}
+.error{display:none;margin-top:14px;padding:11px 13px;border-radius:7px;background:#fef2f2;color:#b91c1c;font-size:14px}
+.results{display:none;margin-top:24px}
+.results h2{color:#1769e0;font-size:21px;margin:0 0 14px}
+.result-box{background:#eff6ff;border:1px solid #bfdbfe;padding:17px;border-radius:9px;margin-bottom:17px}
+.result-box small{display:block;color:#475569;margin-bottom:5px}.result-box strong{font-size:27px;color:#1d4ed8;overflow-wrap:anywhere}
+.table-wrap{width:100%;overflow-x:auto;margin-top:14px}
+table{width:100%;border-collapse:collapse;min-width:520px}
+th,td{padding:10px;border-bottom:1px solid #e2e8f0;text-align:right;font-size:14px}
+th{background:#f1f5f9;color:#334155}th:first-child,td:first-child{text-align:left}
+.steps{background:#f8fafc;border-left:4px solid #1769e0;padding:13px 16px;margin-top:17px;overflow-wrap:anywhere}
+.steps p{margin:5px 0;font-size:14px}
+.note{font-size:12px;color:#64748b;margin-top:14px}
+.info h3{font-size:17px;margin:18px 0 5px}.info p{color:#475569;font-size:14px;margin:6px 0 12px}
+.formula{background:#f8fafc;border-left:4px solid #1769e0;padding:12px 15px;margin:12px 0;font-size:14px;overflow-wrap:anywhere}
+.faq-item{padding:13px 0;border-bottom:1px solid #e2e8f0}.faq-item:last-child{border-bottom:0}.faq-item h3{margin:0 0 5px;font-size:15px}.faq-item p{margin:0}
+footer{background:#202b3c;color:#fff;text-align:center;padding:28px 15px;margin-top:45px}
+footer p{color:#d1d8e2;font-size:14px}footer a{color:#dce4f0;text-decoration:none;margin:0 8px;font-size:14px}
+@media(max-width:600px){.container{margin:22px auto}.intro h1{font-size:26px}.calculator,.info{padding:20px}.result-box strong{font-size:23px}}
+@media print{header,.intro,.calculator,.info,footer,.print-button{display:none!important}body{background:#fff}.container{width:100%;margin:0}.results{display:block!important}.result-box{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><a href="index.html" class="logo">Calc<span>Convert</span></a><a href="index.html" class="home-link">Back to Home</a></header>
+<main class="container">
+<section class="intro">
+<h1>Chemistry Formula &amp; Molar Mass Calculator</h1>
+<p>Enter a chemical formula to calculate its molar mass. View the number of atoms of each element and follow the calculation step by step.</p>
+</section>
+<section class="calculator">
+<h2>1. Enter a Chemical Formula</h2>
+<label for="formulaInput">Chemical formula</label>
+<input id="formulaInput" type="text" placeholder="e.g. H2SO4 or Ca(OH)2" autocomplete="off" spellcheck="false">
+<p class="hint">Use element symbols and numbers. Parentheses and square brackets are supported, including nested groups.</p>
+<div class="examples" aria-label="Example formulas">
+<button type="button" class="example" data-formula="H2O">H₂O</button>
+<button type="button" class="example" data-formula="NaCl">NaCl</button>
+<button type="button" class="example" data-formula="H2SO4">H₂SO₄</button>
+<button type="button" class="example" data-formula="Ca(OH)2">Ca(OH)₂</button>
+<button type="button" class="example" data-formula="Al2(SO4)3">Al₂(SO₄)₃</button>
+<button type="button" class="example" data-formula="C6H12O6">C₆H₁₂O₆</button>
+</div>
+<div class="actions"><button type="button" class="calculate" id="calculateBtn">Calculate Molar Mass</button><button type="button" class="reset" id="resetBtn">Reset</button></div>
+<div class="error" id="error" role="alert"></div>
+<div class="results" id="results" aria-live="polite">
+<h2>2. Calculation Result</h2>
+<div class="result-box"><small>Total molar mass</small><strong id="totalMass">—</strong><div>grams per mole (g/mol)</div></div>
+<h3>Element Breakdown</h3>
+<div class="table-wrap"><table><thead><tr><th>Element</th><th>Atom count</th><th>Atomic mass (u)</th><th>Subtotal (g/mol)</th></tr></thead><tbody id="breakdown"></tbody></table></div>
+<div class="steps"><strong>Step-by-step working</strong><div id="working"></div></div>
+<p class="note">Atomic weights are rounded reference values. The calculated value is an estimate and may differ slightly depending on the isotope composition and reference table used. Passing formula syntax validation does not confirm that a compound exists or is stable.</p>
+<button type="button" class="print-button" onclick="window.print()">Print Result</button>
+</div>
+</section>
+<section class="info">
+<h2>How to Use This Calculator</h2>
+<p>Enter a formula such as H2O, NaCl, H2SO4 or Ca(OH)2, then select Calculate Molar Mass. The calculator checks the formula structure and displays each element's atom count, atomic mass and contribution to the total.</p>
+<h3>What is molar mass?</h3>
+<p>Molar mass is the mass of one mole of a substance, usually expressed in grams per mole (g/mol). For a molecular or formula unit, it is calculated by adding the atomic masses of all atoms shown in the chemical formula.</p>
+<h3>Calculation method</h3>
+<div class="formula">Molar mass = Σ (number of atoms of each element × atomic mass of that element)</div>
+<p>For water (H2O): 2 × 1.008 + 1 × 15.999 = 18.015 g/mol.</p>
+<h3>Supported formula format</h3>
+<p>This calculator supports standard element symbols, integer subscripts, parentheses ( ) and square brackets [ ], including nested groups. You may also use Unicode subscripts such as H₂O. It does not currently support hydrate dots, leading coefficients, ionic charges, isotope notation or reaction equations.</p>
+<h3>Important note</h3>
+<p>The tool validates formula syntax and recognized element symbols only. It does not determine whether the entered formula represents a known, stable or experimentally verified chemical compound.</p>
+<h2>Frequently Asked Questions</h2>
+<div class="faq-item"><h3>Why is my formula rejected?</h3><p>Check capitalization, element symbols, subscripts and matching brackets. For example, write sodium chloride as NaCl, not Nacl. Unknown symbols and malformed formulas are rejected rather than assigned an estimated result.</p></div>
+<div class="faq-item"><h3>Can I enter brackets such as Ca(OH)2?</h3><p>Yes. Parentheses and square brackets are supported, including nested groups. The number after a closing bracket multiplies every atom inside that group.</p></div>
+<div class="faq-item"><h3>Does this calculator prove that a compound exists?</h3><p>No. It checks formula structure and recognized element symbols only. Chemical existence, stability and bonding require separate chemical knowledge or evidence.</p></div>
+<div class="faq-item"><h3>Why might my result differ from a textbook?</h3><p>Atomic weights can be rounded differently between reference sources. Natural isotope composition can also cause small variations.</p></div>
+</section>
+</main>
+<footer><div class="logo" style="color:white">CalcConvert</div><p>Free Online Calculators &amp; Converters for Everyone</p>
+<div style="margin:20px 0;line-height:2.5"><a href="about-us.html">About Us</a><a href="contact-us.html">Contact Us</a><a href="privacy-policy.html">Privacy Policy</a><a href="disclaimer.html">Disclaimer</a><a href="terms-and-conditions.html">Terms &amp; Conditions</a></div>
+<p>&copy; 2026 CalcConvert. All rights reserved.</p></footer>
+<script>
+// Rounded reference atomic weights (u); bracketed values are conventional mass numbers for elements without standard atomic weights.
+const atomicMass = {
+H:1.008,He:4.0026,Li:6.94,Be:9.0122,B:10.81,C:12.011,N:14.007,O:15.999,F:18.998,Ne:20.180,
+Na:22.990,Mg:24.305,Al:26.982,Si:28.085,P:30.974,S:32.06,Cl:35.45,Ar:39.948,K:39.098,Ca:40.078,
+Sc:44.956,Ti:47.867,V:50.942,Cr:51.996,Mn:54.938,Fe:55.845,Co:58.933,Ni:58.693,Cu:63.546,Zn:65.38,
+Ga:69.723,Ge:72.630,As:74.922,Se:78.971,Br:79.904,Kr:83.798,Rb:85.468,Sr:87.62,Y:88.906,Zr:91.224,
+Nb:92.906,Mo:95.95,Tc:98,Ru:101.07,Rh:102.906,Pd:106.42,Ag:107.868,Cd:112.414,In:114.818,Sn:118.710,
+Sb:121.760,Te:127.60,I:126.904,Xe:131.293,Cs:132.905,Ba:137.327,La:138.905,Ce:140.116,Pr:140.908,Nd:144.242,
+Pm:145,Sm:150.36,Eu:151.964,Gd:157.25,Tb:158.925,Dy:162.500,Ho:164.930,Er:167.259,Tm:168.934,Yb:173.045,Lu:174.967,
+Hf:178.49,Ta:180.948,W:183.84,Re:186.207,Os:190.23,Ir:192.217,Pt:195.084,Au:196.967,Hg:200.592,Tl:204.38,
+Pb:207.2,Bi:208.980,Po:209,At:210,Rn:222,Fr:223,Ra:226,Ac:227,Th:232.038,U:238.029,Np:237,Pu:244,
+Am:243,Cm:247,Bk:247,Cf:251,Es:252,Fm:257,Md:258,No:259,Lr:266,Rf:267,Db:268,Sg:269,Bh:270,Hs:277,
+Mt:278,Ds:281,Rg:282,Cn:285,Nh:286,Fl:289,Mc:290,Lv:293,Ts:294,Og:294
+};
+const subscriptMap = {'₀':'0','₁':'1','₂':'2','₃':'3','₄':'4','₅':'5','₆':'6','₇':'7','₈':'8','₉':'9'};
+function normalizeFormula(value){return value.replace(/[₀-₉]/g,ch=>subscriptMap[ch]).replace(/\s+/g,'');}
+function parseFormula(input){
+  const formula=normalizeFormula(input);
+  if(!formula) throw new Error('Please enter a chemical formula.');
+  if(/[^A-Za-z0-9()[\]]/.test(formula)) throw new Error('Unsupported character found. Use element symbols, numbers and brackets only.');
+  let i=0;
+  function readNumber(){
+    const start=i;
+    while(i<formula.length && /[0-9]/.test(formula[i])) i++;
+    if(start===i) return 1;
+    const n=Number(formula.slice(start,i));
+    if(!Number.isSafeInteger(n)||n<1) throw new Error('Subscripts must be positive whole numbers greater than zero.');
+    return n;
+  }
+  function parseGroup(expectedClose=null){
+    const counts={};
+    let found=false;
+    while(i<formula.length){
+      const ch=formula[i];
+      if(ch===')'||ch===']'){
+        if(!expectedClose) throw new Error('There is an unexpected closing bracket.');
+        if(ch!==expectedClose) throw new Error('The brackets do not match. Please check your formula.');
+        i++;
+        return {counts,found};
+      }
+      if(ch==='('||ch==='['){
+        const close=ch==='('?')':']';
+        i++;
+        const inner=parseGroup(close);
+        if(!inner.found) throw new Error('Empty brackets are not a valid part of a formula.');
+        const multiplier=readNumber();
+        Object.entries(inner.counts).forEach(([el,count])=>counts[el]=(counts[el]||0)+count*multiplier);
+        found=true;
+        continue;
+      }
+      if(/[a-z]/.test(ch)) throw new Error('Element symbols must start with a capital letter. Check: '+ch);
+      if(/[A-Z]/.test(ch)){
+        let symbol=ch;i++;
+        if(i<formula.length && /[a-z]/.test(formula[i])) symbol+=formula[i++];
+        if(!Object.prototype.hasOwnProperty.call(atomicMass,symbol)) throw new Error('Unknown element symbol: '+symbol+'. Please check the spelling and capitalization.');
+        const amount=readNumber();
+        counts[symbol]=(counts[symbol]||0)+amount;
+        found=true;
+        continue;
+      }
+      throw new Error('Invalid formula near: '+formula.slice(i));
+    }
+    if(expectedClose) throw new Error('A closing bracket is missing.');
+    return {counts,found};
+  }
+  const parsed=parseGroup();
+  if(i!==formula.length || !parsed.found) throw new Error('Please enter a complete chemical formula.');
+  return parsed.counts;
+}
+function calculate(){
+  const error=document.getElementById('error'),results=document.getElementById('results');
+  error.style.display='none';results.style.display='none';
+  try{
+    const raw=document.getElementById('formulaInput').value;
+    const counts=parseFormula(raw);
+    const symbols=Object.keys(counts);
+    const rows=symbols.map(symbol=>({symbol,count:counts[symbol],mass:atomicMass[symbol],subtotal:counts[symbol]*atomicMass[symbol]}));
+    const total=rows.reduce((sum,row)=>sum+row.subtotal,0);
+    document.getElementById('totalMass').textContent=total.toFixed(4)+' g/mol';
+    document.getElementById('breakdown').innerHTML=rows.map(row=>`<tr><td>${row.symbol}</td><td>${row.count}</td><td>${row.mass}</td><td>${row.subtotal.toFixed(4)}</td></tr>`).join('');
+    const lines=rows.map(row=>`<p>${row.symbol}: ${row.count} × ${row.mass} = ${row.subtotal.toFixed(4)} g/mol</p>`);
+    lines.push(`<p><strong>Total = ${rows.map(row=>row.subtotal.toFixed(4)).join(' + ')} = ${total.toFixed(4)} g/mol</strong></p>`);
+    document.getElementById('working').innerHTML=lines.join('');
+    results.style.display='block';
+  }catch(err){error.textContent=err.message;error.style.display='block';}
+}
+document.getElementById('calculateBtn').addEventListener('click',calculate);
+document.getElementById('formulaInput').addEventListener('keydown',e=>{if(e.key==='Enter')calculate();});
+document.getElementById('resetBtn').addEventListener('click',()=>{
+ document.getElementById('formulaInput').value='';
+ document.getElementById('error').style.display='none';
+ document.getElementById('results').style.display='none';
+ document.getElementById('formulaInput').focus();
+});
+document.querySelectorAll('.example').forEach(button=>button.addEventListener('click',()=>{
+ document.getElementById('formulaInput').value=button.dataset.formula;
+ calculate();
+}));
+</script>
+</body>
+</html>
