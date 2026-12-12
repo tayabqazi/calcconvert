@@ -1,0 +1,1428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%231769e0%27/%3E%3Ctext x=%2732%27 y=%2744%27 font-family=%27Arial,sans-serif%27 font-size=%2740%27 font-weight=%27700%27 text-anchor=%27middle%27 fill=%27white%27%3EC%3C/text%3E%3C/svg%3E">
+<meta name="description" content="Build chemical formulas interactively using all 118 elements of the periodic table, set atom quantities and ionic charges, and inspect element breakdowns.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://calcconvert.tayabqazi.workers.dev/interactive-chemical-formula-builder.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Interactive Chemical Formula Builder | CalcConvert">
+<meta property="og:description" content="Build chemical formulas interactively from the periodic table with live formula preview, ionic charge calculation, and element breakdown.">
+<meta property="og:url" content="https://calcconvert.tayabqazi.workers.dev/interactive-chemical-formula-builder.html">
+<meta property="og:site_name" content="CalcConvert">
+<title>Interactive Chemical Formula Builder | CalcConvert</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f7fb;color:#202b3c;line-height:1.6}
+header{background:#202b3c;padding:17px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.logo{font-size:23px;font-weight:bold;color:#fff;text-decoration:none}
+.logo span{color:#60a5fa}
+.home-link{color:#e2e8f0;text-decoration:none;font-size:14px}
+.home-link:hover{color:#fff;text-decoration:underline}
+.container{width:min(1120px,94%);margin:32px auto}
+.intro{text-align:center;margin-bottom:25px}
+.intro h1{font-size:30px;margin:0 0 8px;color:#202b3c}
+.intro p{color:#526174;margin:0 auto;max-width:780px}
+.card,.info{background:#fff;border-radius:12px;padding:25px;margin-bottom:22px;box-shadow:0 3px 14px rgba(15,23,42,.07)}
+.card h2,.info h2{color:#1769e0;font-size:21px;margin:0 0 15px}
+.card h3,.info h3{font-size:17px;margin:18px 0 8px;color:#202b3c}
+label{display:block;font-weight:bold;font-size:14px;margin-bottom:6px;color:#202b3c}
+input,select{width:100%;padding:11px 12px;border:1px solid #cbd5e1;border-radius:7px;font-size:15px;color:#202b3c;background:#fff;font-family:inherit}
+input:focus,select:focus{outline:2px solid #bfdbfe;border-color:#1769e0}
+.hint{font-size:12px;color:#64748b;margin:6px 0 0}
+.btn-primary{display:inline-flex;align-items:center;justify-content:center;border:0;padding:11px 20px;border-radius:7px;cursor:pointer;font-size:15px;font-weight:bold;background:#1769e0;color:#fff;text-decoration:none;transition:background .15s ease}
+.btn-primary:hover{background:#1055bd}
+.btn-primary:disabled,.btn-primary.disabled{background:#94a3b8;cursor:not-allowed;pointer-events:none}
+
+/* Periodic Table */
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.legend-item{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#334155;background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:3px 9px}
+.legend-swatch{width:11px;height:11px;border-radius:3px;border:1px solid rgba(15,23,42,.15);flex-shrink:0}
+.periodic-scroll{width:100%;overflow-x:auto;padding-bottom:6px;-webkit-overflow-scrolling:touch}
+.periodic-grid{display:grid;grid-template-columns:repeat(18,minmax(48px,1fr));gap:4px;min-width:920px}
+.formula-tools-row{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(320px,1fr);gap:14px;align-items:stretch;margin:14px 0 2px}
+.bracket-toolbar{display:flex;align-items:center;align-content:center;flex-wrap:wrap;gap:9px;margin:0;padding:14px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;min-width:0}
+.bracket-toolbar-label{font-size:14px;font-weight:bold;color:#202b3c}
+.bracket-btn{min-width:48px;padding:8px 13px;border:1px solid #93c5fd;border-radius:6px;background:#eff6ff;color:#1d4ed8;font-size:16px;font-weight:bold;cursor:pointer;font-family:inherit}
+.bracket-btn:hover,.bracket-btn:focus-visible{background:#dbeafe;border-color:#1769e0;outline:2px solid #bfdbfe;outline-offset:1px}
+.bracket-toolbar-hint{flex-basis:100%;font-size:12px;color:#64748b}
+.group-multiplier-tools{display:flex;align-items:end;align-content:center;flex-wrap:wrap;gap:9px;margin:0;padding:14px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;min-width:0}
+.group-multiplier-field{width:100px}
+.group-multiplier-field label{font-size:14px;margin-bottom:6px}
+.group-multiplier-field input{padding:11px 12px;font-size:15px}
+.group-multiplier-btn{padding:11px 16px;border:0;border-radius:7px;background:#1769e0;color:#fff;font-size:15px;font-weight:bold;cursor:pointer;font-family:inherit;min-height:43px}
+.group-multiplier-btn:hover,.group-multiplier-btn:focus-visible{background:#1055bd;outline:2px solid #bfdbfe;outline-offset:2px}
+.group-multiplier-hint{flex-basis:100%;font-size:12px;color:#64748b}
+@media(max-width:760px){.formula-tools-row{grid-template-columns:1fr}.group-multiplier-tools{align-items:end}}
+.faq-list details{padding:13px 0;border-bottom:1px solid #e2e8f0}
+.faq-list details:last-child{border-bottom:0}
+.faq-list summary{font-weight:bold;color:#202b3c;cursor:pointer}
+.faq-list details p{margin:8px 0 0;color:#526174}
+.el-cell{display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:4px 2px;border:1px solid rgba(15,23,42,.12);border-radius:6px;cursor:pointer;background:#f8fafc;color:#202b3c;min-height:54px;text-align:center;transition:transform .1s ease,box-shadow .15s ease,border-color .15s ease;font-family:inherit}
+.el-cell:hover{transform:translateY(-1px);box-shadow:0 2px 6px rgba(15,23,42,.12);border-color:#1769e0;z-index:2}
+.el-cell:focus-visible{outline:2px solid #1769e0;outline-offset:1px;z-index:2}
+.el-cell.selected{border:2px solid #1769e0;box-shadow:0 0 0 3px rgba(23,105,224,.22);z-index:3}
+.el-num{font-size:10px;line-height:1;color:#475569;align-self:flex-start;padding-left:3px}
+.el-sym{font-size:15px;font-weight:bold;line-height:1.15;color:#0f172a}
+.el-name{font-size:9px;line-height:1.1;color:#334155;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 2px}
+.series-marker{display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px dashed #cbd5e1;border-radius:6px;background:#f8fafc;color:#64748b;font-size:10px;line-height:1.2;text-align:center;min-height:54px;padding:2px}
+.series-label{display:flex;align-items:center;justify-content:flex-end;padding-right:8px;font-size:11px;font-weight:bold;color:#475569}
+.series-spacer{grid-column:1 / -1;height:8px}
+
+/* Category colors (subtle, accessible contrast) */
+.cat-alkali-metal{background:#fee2e2}
+.cat-alkaline-earth{background:#ffedd5}
+.cat-transition-metal{background:#fef3c7}
+.cat-post-transition{background:#e0f2fe}
+.cat-metalloid{background:#ccfbf1}
+.cat-nonmetal{background:#dcfce7}
+.cat-halogen{background:#e0e7ff}
+.cat-noble-gas{background:#f3e8ff}
+.cat-lanthanide{background:#fce7f3}
+.cat-actinide{background:#fae8ff}
+
+/* Element Info & Controls Grid */
+.element-workspace{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px;padding-top:20px;border-top:1px solid #e2e8f0}
+.info-panel{background:#f8fafc;border:1px solid #e2e8f0;border-radius:9px;padding:18px}
+.info-panel h3{margin:0 0 12px;font-size:17px;color:#1769e0}
+.el-detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.el-detail-item{background:#fff;border:1px solid #e2e8f0;border-radius:7px;padding:10px 12px}
+.el-detail-item small{display:block;font-size:11px;color:#64748b;text-transform:uppercase;letter-spacing:.03em;margin-bottom:2px}
+.el-detail-item strong{font-size:14px;color:#202b3c;word-break:break-word}
+.el-detail-item.wide{grid-column:1 / -1}
+.el-uncertainty{display:none;margin-top:10px;padding:8px 11px;border-radius:6px;background:#fffbeb;border:1px solid #fde68a;color:#92400e;font-size:12px}
+
+.controls-panel{background:#f8fafc;border:1px solid #e2e8f0;border-radius:9px;padding:18px}
+.controls-panel h3{margin:0 0 12px;font-size:17px;color:#1769e0}
+.selected-banner{background:#eff6ff;border:1px solid #bfdbfe;color:#1d4ed8;border-radius:7px;padding:10px 12px;font-size:14px;font-weight:bold;margin-bottom:14px}
+.control-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.custom-charge-wrap{margin-bottom:14px;display:none}
+.custom-charge-wrap.visible{display:block}
+.control-error{display:none;margin-top:10px;padding:9px 12px;border-radius:7px;background:#fef2f2;color:#b91c1c;font-size:13px;border:1px solid #fecaca}
+
+/* Live Formula Preview & Summary */
+.formula-preview-box{background:#eff6ff;border:1px solid #bfdbfe;border-radius:9px;padding:18px;margin-bottom:16px}
+.formula-preview-box label{color:#1d4ed8;margin-bottom:8px}
+.formula-input{font-size:26px;font-weight:bold;color:#1d4ed8;background:#fff;border:1px solid #93c5fd;padding:12px 14px;letter-spacing:.02em}
+.formula-error{display:none;margin-top:12px;padding:11px 13px;border-radius:7px;background:#fef2f2;color:#b91c1c;font-size:14px;border:1px solid #fecaca}
+
+.summary-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.summary-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:12px 14px}
+.summary-box small{display:block;font-size:12px;color:#64748b;margin-bottom:3px}
+.summary-box strong{font-size:18px;color:#202b3c;overflow-wrap:anywhere}
+
+/* Breakdown Table */
+.table-wrap{width:100%;overflow-x:auto;margin-top:10px}
+table{width:100%;border-collapse:collapse;min-width:540px}
+th,td{padding:10px 12px;border-bottom:1px solid #e2e8f0;text-align:right;font-size:14px}
+th{background:#f1f5f9;color:#334155}
+th:first-child,td:first-child{text-align:left}
+.empty-state{padding:18px;text-align:center;color:#64748b;background:#f8fafc;border:1px dashed #cbd5e1;border-radius:8px;font-size:14px}
+
+/* Web Search Section */
+.web-search-box{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:9px;padding:16px 18px}
+.web-search-info p{margin:0;font-size:14px;color:#475569}
+.web-search-query{font-family:monospace;font-size:13px;color:#1d4ed8;background:#eff6ff;padding:2px 7px;border-radius:4px;border:1px solid #bfdbfe}
+
+/* Info & Scientific Note */
+.info p{color:#475569;font-size:14px;margin:6px 0 12px}
+.info ul{color:#475569;font-size:14px;margin:6px 0 14px;padding-left:20px}
+.info li{margin-bottom:5px}
+.scientific-note{background:#fffbeb;border-left:4px solid #d97706;padding:14px 16px;border-radius:0 8px 8px 0;margin-top:16px}
+.scientific-note strong{display:block;color:#92400e;margin-bottom:4px;font-size:15px}
+.scientific-note p{margin:0 0 8px;color:#78350f;font-size:14px}
+.scientific-note ul{margin:0;color:#78350f}
+
+footer{background:#202b3c;color:#fff;text-align:center;padding:28px 15px;margin-top:45px}
+footer p{color:#d1d8e2;font-size:14px}
+footer a{color:#dce4f0;text-decoration:none;margin:0 8px;font-size:14px}
+footer a:hover{text-decoration:underline}
+
+@media(max-width:860px){
+  .element-workspace{grid-template-columns:1fr}
+  .summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+  .container{margin:22px auto}
+  .intro h1{font-size:25px}
+  .card,.info{padding:18px}
+  .control-row{grid-template-columns:1fr}
+  .formula-input{font-size:22px}
+  .summary-grid{grid-template-columns:1fr 1fr}
+  .web-search-box{flex-direction:column;align-items:stretch}
+}
+</style>
+</head>
+<body>
+<header>
+  <a href="index.html" class="logo">Calc<span>Convert</span></a>
+  <a href="index.html" class="home-link">Back to Home</a>
+</header>
+
+<main class="container">
+  <section class="intro">
+    <h1>Interactive Chemical Formula Builder</h1>
+    <p>Select elements from the periodic table to add them immediately, set atom quantities and ionic charges, or type and edit chemical formulas directly with live element breakdown.</p>
+  </section>
+
+  <section class="card" aria-labelledby="periodic-heading">
+    <h2 id="periodic-heading">1. Interactive Periodic Table (All 118 Elements)</h2>
+    <div class="legend" aria-label="Element categories">
+      <span class="legend-item"><span class="legend-swatch cat-alkali-metal"></span>Alkali Metals</span>
+      <span class="legend-item"><span class="legend-swatch cat-alkaline-earth"></span>Alkaline Earth Metals</span>
+      <span class="legend-item"><span class="legend-swatch cat-transition-metal"></span>Transition Metals</span>
+      <span class="legend-item"><span class="legend-swatch cat-post-transition"></span>Post-Transition Metals</span>
+      <span class="legend-item"><span class="legend-swatch cat-metalloid"></span>Metalloids</span>
+      <span class="legend-item"><span class="legend-swatch cat-nonmetal"></span>Nonmetals</span>
+      <span class="legend-item"><span class="legend-swatch cat-halogen"></span>Halogens</span>
+      <span class="legend-item"><span class="legend-swatch cat-noble-gas"></span>Noble Gases</span>
+      <span class="legend-item"><span class="legend-swatch cat-lanthanide"></span>Lanthanides</span>
+      <span class="legend-item"><span class="legend-swatch cat-actinide"></span>Actinides</span>
+    </div>
+
+    <div class="periodic-scroll" role="region" aria-label="Periodic table of elements">
+      <div class="periodic-grid" id="periodicGrid"></div>
+    </div>
+
+    <div class="formula-tools-row">
+      <div class="bracket-toolbar" role="group" aria-label="Insert formula brackets">
+        <span class="bracket-toolbar-label">Insert brackets:</span>
+        <button type="button" class="bracket-btn" data-open="(" data-close=")" aria-label="Insert round brackets">( )</button>
+        <button type="button" class="bracket-btn" data-open="[" data-close="]" aria-label="Insert square brackets">[ ]</button>
+        <button type="button" class="bracket-btn" data-open="{" data-close="}" aria-label="Insert curly brackets">{ }</button>
+        <span class="bracket-toolbar-hint">Click to insert a pair at the formula cursor; selected text will be wrapped.</span>
+      </div>
+      <div class="group-multiplier-tools" role="group" aria-label="Set bracket group multiplier">
+        <div class="group-multiplier-field">
+          <label for="groupMultiplierInput">Group multiplier</label>
+          <input id="groupMultiplierInput" type="number" min="1" step="1" value="2" inputmode="numeric">
+        </div>
+        <button type="button" class="group-multiplier-btn" id="applyGroupMultiplierBtn">Apply to selected group</button>
+        <span class="group-multiplier-hint">Place the cursor inside a bracket group, enter its multiplier, then apply.</span>
+        <div class="control-error" id="groupMultiplierError" role="alert"></div>
+      </div>
+    </div>
+
+    <div class="element-workspace">
+      <div class="info-panel" aria-live="polite">
+        <h3>Element Information</h3>
+        <div class="el-detail-grid">
+          <div class="el-detail-item">
+            <small>Element</small>
+            <strong id="infoName">Hydrogen</strong>
+          </div>
+          <div class="el-detail-item">
+            <small>Symbol</small>
+            <strong id="infoSymbol">H</strong>
+          </div>
+          <div class="el-detail-item">
+            <small>Atomic Number</small>
+            <strong id="infoNumber">1</strong>
+          </div>
+          <div class="el-detail-item">
+            <small>Atomic Mass</small>
+            <strong id="infoMass">1.008 u</strong>
+          </div>
+          <div class="el-detail-item">
+            <small>Element Category</small>
+            <strong id="infoCategory">Nonmetal</strong>
+          </div>
+          <div class="el-detail-item">
+            <small>Shell Distribution</small>
+            <strong id="infoShells">1</strong>
+          </div>
+          <div class="el-detail-item wide">
+            <small>Electron Configuration (Ground State)</small>
+            <strong id="infoConfig">1s¹</strong>
+          </div>
+          <div class="el-detail-item">
+            <small>Common Valency</small>
+            <strong id="infoValency">1</strong>
+          </div>
+          <div class="el-detail-item">
+            <small>Common Oxidation States</small>
+            <strong id="infoOxidation">-1, +1</strong>
+          </div>
+        </div>
+        <div class="el-uncertainty" id="infoUncertainty"></div>
+      </div>
+
+      <div class="controls-panel">
+        <h3>Update Element Quantity &amp; Charge</h3>
+        <div class="selected-banner" id="selectedBanner">Selected Element: H – Hydrogen</div>
+        <div class="control-row">
+          <div>
+            <label for="atomQuantity">Number of Atoms</label>
+            <input id="atomQuantity" type="number" min="1" step="1" value="1" inputmode="numeric">
+          </div>
+          <div>
+            <label for="ionicCharge">Ionic Charge (per atom)</label>
+            <select id="ionicCharge">
+              <option value="0" selected>0 (Neutral)</option>
+              <option value="1">+1</option>
+              <option value="2">+2</option>
+              <option value="3">+3</option>
+              <option value="4">+4</option>
+              <option value="5">+5</option>
+              <option value="6">+6</option>
+              <option value="-1">-1</option>
+              <option value="-2">-2</option>
+              <option value="-3">-3</option>
+              <option value="-4">-4</option>
+              <option value="-5">-5</option>
+              <option value="-6">-6</option>
+              <option value="custom">Custom...</option>
+            </select>
+          </div>
+        </div>
+        <div class="custom-charge-wrap" id="customChargeWrap">
+          <label for="customChargeInput">Custom Ionic Charge (whole number, e.g. -7 or +7)</label>
+          <input id="customChargeInput" type="number" step="1" value="0" inputmode="numeric">
+        </div>
+        <button type="button" class="btn-primary" id="addElementBtn">Update Element in Formula</button>
+        <div class="control-error" id="controlError" role="alert"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="preview-heading">
+    <h2 id="preview-heading">2. Live Formula Preview &amp; Element Breakdown</h2>
+    <div class="formula-preview-box">
+      <label for="formulaInput">Chemical Formula (editable with keyboard)</label>
+      <input id="formulaInput" class="formula-input" type="text" placeholder="e.g. H₂O, Ca(OH)₂, Al₂(SO₄)₃, K₄[Fe(CN)₆]" autocomplete="off" spellcheck="false">
+      <p class="hint">Click elements above to add them immediately, or type and edit directly using Backspace, Delete, parentheses ( ), square brackets [ ], curly brackets { }, and numbers or Unicode subscripts.</p>
+      <div class="formula-error" id="formulaError" role="alert"></div>
+    </div>
+
+    <div class="summary-grid" aria-live="polite">
+      <div class="summary-box">
+        <small>Formula</small>
+        <strong id="summaryFormula">—</strong>
+      </div>
+      <div class="summary-box">
+        <small>Different Elements</small>
+        <strong id="summaryElements">0</strong>
+      </div>
+      <div class="summary-box">
+        <small>Total Atoms</small>
+        <strong id="summaryAtoms">0</strong>
+      </div>
+      <div class="summary-box">
+        <small>Overall Charge</small>
+        <strong id="summaryCharge">0</strong>
+      </div>
+    </div>
+
+    <h3>Element Breakdown</h3>
+    <div class="table-wrap" id="tableWrap" style="display:none">
+      <table>
+        <thead>
+          <tr>
+            <th>Element</th>
+            <th>Atoms</th>
+            <th>Atomic Mass (u)</th>
+            <th>Ionic Charge</th>
+            <th>Charge Contribution</th>
+          </tr>
+        </thead>
+        <tbody id="breakdownBody"></tbody>
+      </table>
+    </div>
+    <div class="empty-state" id="emptyBreakdown">Click any element in the periodic table or enter a valid chemical formula above to view the element breakdown.</div>
+  </section>
+
+  <section class="card" aria-labelledby="search-heading">
+    <h2 id="search-heading">3. Search this compound on Web</h2>
+    <div class="web-search-box">
+      <div class="web-search-info">
+        <p>Search Google in a new tab for the current formula: <span class="web-search-query" id="webSearchPreview">Enter a formula first</span></p>
+      </div>
+      <a id="webSearchBtn" class="btn-primary disabled" href="https://www.google.com/" target="_blank" rel="noopener noreferrer" aria-disabled="true">Search this compound on Web</a>
+    </div>
+  </section>
+
+  <section class="info">
+    <h2>How to Use the Formula Builder</h2>
+    <p>Click any element in the periodic table to view its atomic details, electron configuration, shell distribution, valency, and oxidation states—and to add it immediately to the formula with quantity 1 and neutral charge. To change an element's atom count or ionic charge, adjust the controls and click <strong>Update Element in Formula</strong>.</p>
+    <h3>Understanding the Concepts</h3>
+    <ul>
+      <li><strong>Periodic Table:</strong> Organizes all 118 recognized chemical elements by increasing atomic number into groups and periods with shared chemical characteristics.</li>
+      <li><strong>Element Symbol:</strong> A one- or two-letter abbreviation (such as H for Hydrogen or Na for Sodium) that uniquely identifies an element.</li>
+      <li><strong>Atom Quantities:</strong> Subscripts after an element symbol or bracketed group show how many atoms of that element or group appear in the formula. When the count is 1, no subscript is shown.</li>
+      <li><strong>Ionic Charges:</strong> User-selected positive or negative charges per atom (such as Na⁺, Ca²⁺, Cl⁻, or O²⁻). Each element's charge contribution equals <em>atom quantity × selected charge per atom</em>.</li>
+      <li><strong>Overall Ionic Charge:</strong> The sum of all element charge contributions. When the net charge is non-zero, it is shown as a superscript at the end of the formula; when zero, no charge suffix is displayed.</li>
+      <li><strong>Direct Keyboard Editing:</strong> You can type or edit any formula directly in the preview box—including grouped and nested formulas using ( ), [ ], and { } such as Ca(OH)₂, Al₂(SO₄)₃, and K₄[Fe(CN)₆]—using Backspace, Delete, standard digits, or Unicode subscripts.</li>
+    </ul>
+
+    <h3>Frequently Asked Questions</h3>
+    <div class="faq-list">
+      <details><summary>How do I add an element to a chemical formula?</summary><p>Click an element in the periodic table. If it is not already in the formula, it is inserted at the formula cursor (or at the end if no cursor position is available). The live preview and element breakdown update automatically. Clicking an element that is already present selects it without adding a duplicate.</p></details>
+      <details><summary>How do I create a formula using parentheses, square brackets, or curly brackets?</summary><p>Place the cursor in the formula field and click the matching bracket button: ( ), [ ], or { }. The opening and closing brackets are inserted together, and the cursor is placed between them. You can then click elements in the periodic table or type their symbols inside the brackets. Groups can be nested, for example K₄[Fe(CN)₆].</p></details>
+      <details><summary>What is the difference between an element subscript and a group multiplier?</summary><p>An element subscript applies only to the element immediately before it: HO₂ means one hydrogen atom and two oxygen atoms. A number after a closing bracket multiplies every atom inside that group: (HO)₂ means two H atoms and two O atoms. To apply a group multiplier with this tool, place the formula cursor inside the relevant group, enter the multiplier in the Group multiplier field, and click Apply to selected group.</p></details>
+      <details><summary>How do I make Ca(HO)₂ instead of Ca(HO₂)?</summary><p>Build or type Ca(HO), place the cursor between H and O or elsewhere inside the parentheses, enter 2 in Group multiplier, and click Apply to selected group. The tool adds the subscript after the closing parenthesis, producing Ca(HO)₂. Do not use the Number of Atoms control for this operation; that control changes the selected element's total atom count.</p></details>
+      <details><summary>Why does the formula show an error while I am still typing?</summary><p>The formula is validated as you type. A temporarily incomplete expression—such as an opening bracket without its closing bracket—may show an error until you finish it. Your text is kept; the tool does not silently replace or discard an incomplete formula. Complete the matching bracket and check that every element symbol is valid.</p></details>
+      <details><summary>How are atom totals and molar-mass-related values calculated?</summary><p>The breakdown counts each element after applying all group multipliers. For example, in Al₂(SO₄)₃ the totals are Al = 2, S = 3, and O = 12. The total atom count is the sum of these element counts. Atomic masses shown are standard element values used for educational reference; the displayed breakdown is not a substitute for laboratory measurement.</p></details>
+      <details><summary>How does the ionic charge calculation work?</summary><p>The selected charge is treated as a user-entered charge per atom for that element. Its contribution is calculated as element atom count multiplied by the selected charge. The overall charge is the sum of the contributions. These selections are educational inputs and are not automatically inferred from chemical bonding rules.</p></details>
+      <details><summary>Does a valid formula mean that the compound exists?</summary><p>No. The tool checks formula syntax and counts atoms, but it does not verify chemical stability, bonding, synthesis, experimental evidence, or whether a compound can exist under particular conditions. A syntactically valid formula and a balanced charge do not prove that a real compound exists.</p></details>
+      <details><summary>Which elements are supported?</summary><p>The periodic table includes all 118 elements currently recognized by IUPAC. Some properties for very heavy or short-lived elements are predicted or uncertain and are labelled accordingly in the element information panel.</p></details>
+      <details><summary>Can I edit the formula manually?</summary><p>Yes. You can type directly in the formula field, move the cursor, select text, and use standard keyboard editing. The tool attempts to preserve the formula text and bracket structure when updating an element. For a group multiplier, use the separate Group multiplier control so the number is placed after the closing bracket rather than after the last element.</p></details>
+    </div>
+
+    <div class="scientific-note">
+      <strong>Important Scientific Note</strong>
+      <p>This tool helps users construct chemical formulas using the periodic table. However, a syntactically valid formula does not necessarily represent a real, stable, or experimentally verified chemical compound.</p>
+      <ul>
+        <li>The tool recognizes the 118 currently recognized elements.</li>
+        <li>Formula syntax validation does not establish chemical existence.</li>
+        <li>Charge balance alone does not prove that a compound exists.</li>
+        <li>User-selected ionic charges are educational inputs, not verified predictions of chemical behaviour.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="logo" style="color:white">CalcConvert</div>
+  <p>Free Online Calculators &amp; Converters for Everyone</p>
+  <div style="margin:20px 0;line-height:2.5">
+    <a href="about-us.html">About Us</a>
+    <a href="contact-us.html">Contact Us</a>
+    <a href="privacy-policy.html">Privacy Policy</a>
+    <a href="disclaimer.html">Disclaimer</a>
+    <a href="terms-and-conditions.html">Terms &amp; Conditions</a>
+  </div>
+  <p>&copy; 2026 CalcConvert. All rights reserved.</p>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  const CATEGORY_LABELS = {
+    'alkali-metal': 'Alkali Metal',
+    'alkaline-earth': 'Alkaline Earth Metal',
+    'transition-metal': 'Transition Metal',
+    'post-transition': 'Post-Transition Metal',
+    'metalloid': 'Metalloid',
+    'nonmetal': 'Nonmetal',
+    'halogen': 'Halogen',
+    'noble-gas': 'Noble Gas',
+    'lanthanide': 'Lanthanide',
+    'actinide': 'Actinide'
+  };
+
+  // All 118 recognized elements:
+  // [number, symbol, name, mass, category, gridRow, gridCol, electronConfig, shells, valency, oxidationStates, uncertaintyNote]
+  const ELEMENTS = [
+    [1,'H','Hydrogen',1.008,'nonmetal',1,1,'1s¹','1','1','-1, +1',''],
+    [2,'He','Helium',4.0026,'noble-gas',1,18,'1s²','2','0','0',''],
+
+    [3,'Li','Lithium',6.94,'alkali-metal',2,1,'[He] 2s¹','2, 1','1','+1',''],
+    [4,'Be','Beryllium',9.0122,'alkaline-earth',2,2,'[He] 2s²','2, 2','2','+2',''],
+    [5,'B','Boron',10.81,'metalloid',2,13,'[He] 2s² 2p¹','2, 3','3','+3',''],
+    [6,'C','Carbon',12.011,'nonmetal',2,14,'[He] 2s² 2p²','2, 4','4','-4 to +4',''],
+    [7,'N','Nitrogen',14.007,'nonmetal',2,15,'[He] 2s² 2p³','2, 5','3, 5','-3, +3, +5',''],
+    [8,'O','Oxygen',15.999,'nonmetal',2,16,'[He] 2s² 2p⁴','2, 6','2','-2, -1',''],
+    [9,'F','Fluorine',18.998,'halogen',2,17,'[He] 2s² 2p⁵','2, 7','1','-1',''],
+    [10,'Ne','Neon',20.180,'noble-gas',2,18,'[He] 2s² 2p⁶','2, 8','0','0',''],
+
+    [11,'Na','Sodium',22.98977,'alkali-metal',3,1,'[Ne] 3s¹','2, 8, 1','1','+1',''],
+    [12,'Mg','Magnesium',24.305,'alkaline-earth',3,2,'[Ne] 3s²','2, 8, 2','2','+2',''],
+    [13,'Al','Aluminium',26.982,'post-transition',3,13,'[Ne] 3s² 3p¹','2, 8, 3','3','+3',''],
+    [14,'Si','Silicon',28.085,'metalloid',3,14,'[Ne] 3s² 3p²','2, 8, 4','4','-4, +4',''],
+    [15,'P','Phosphorus',30.974,'nonmetal',3,15,'[Ne] 3s² 3p³','2, 8, 5','3, 5','-3, +3, +5',''],
+    [16,'S','Sulfur',32.06,'nonmetal',3,16,'[Ne] 3s² 3p⁴','2, 8, 6','2, 4, 6','-2, +4, +6',''],
+    [17,'Cl','Chlorine',35.45,'halogen',3,17,'[Ne] 3s² 3p⁵','2, 8, 7','1, 3, 5, 7','-1, +1, +3, +5, +7',''],
+    [18,'Ar','Argon',39.948,'noble-gas',3,18,'[Ne] 3s² 3p⁶','2, 8, 8','0','0',''],
+
+    [19,'K','Potassium',39.098,'alkali-metal',4,1,'[Ar] 4s¹','2, 8, 8, 1','1','+1',''],
+    [20,'Ca','Calcium',40.078,'alkaline-earth',4,2,'[Ar] 4s²','2, 8, 8, 2','2','+2',''],
+    [21,'Sc','Scandium',44.956,'transition-metal',4,3,'[Ar] 3d¹ 4s²','2, 8, 9, 2','3','+3',''],
+    [22,'Ti','Titanium',47.867,'transition-metal',4,4,'[Ar] 3d² 4s²','2, 8, 10, 2','4','+2, +3, +4',''],
+    [23,'V','Vanadium',50.942,'transition-metal',4,5,'[Ar] 3d³ 4s²','2, 8, 11, 2','2, 3, 4, 5','+2, +3, +4, +5',''],
+    [24,'Cr','Chromium',51.996,'transition-metal',4,6,'[Ar] 3d⁵ 4s¹','2, 8, 13, 1','2, 3, 6','+2, +3, +6',''],
+    [25,'Mn','Manganese',54.938,'transition-metal',4,7,'[Ar] 3d⁵ 4s²','2, 8, 13, 2','2, 4, 7','+2, +4, +7',''],
+    [26,'Fe','Iron',55.845,'transition-metal',4,8,'[Ar] 3d⁶ 4s²','2, 8, 14, 2','2, 3','+2, +3',''],
+    [27,'Co','Cobalt',58.933,'transition-metal',4,9,'[Ar] 3d⁷ 4s²','2, 8, 15, 2','2, 3','+2, +3',''],
+    [28,'Ni','Nickel',58.693,'transition-metal',4,10,'[Ar] 3d⁸ 4s²','2, 8, 16, 2','2','+2, +3',''],
+    [29,'Cu','Copper',63.546,'transition-metal',4,11,'[Ar] 3d¹⁰ 4s¹','2, 8, 18, 1','1, 2','+1, +2',''],
+    [30,'Zn','Zinc',65.38,'transition-metal',4,12,'[Ar] 3d¹⁰ 4s²','2, 8, 18, 2','2','+2',''],
+    [31,'Ga','Gallium',69.723,'post-transition',4,13,'[Ar] 3d¹⁰ 4s² 4p¹','2, 8, 18, 3','3','+3',''],
+    [32,'Ge','Germanium',72.630,'metalloid',4,14,'[Ar] 3d¹⁰ 4s² 4p²','2, 8, 18, 4','4','-4, +2, +4',''],
+    [33,'As','Arsenic',74.922,'metalloid',4,15,'[Ar] 3d¹⁰ 4s² 4p³','2, 8, 18, 5','3, 5','-3, +3, +5',''],
+    [34,'Se','Selenium',78.971,'nonmetal',4,16,'[Ar] 3d¹⁰ 4s² 4p⁴','2, 8, 18, 6','2, 4, 6','-2, +4, +6',''],
+    [35,'Br','Bromine',79.904,'halogen',4,17,'[Ar] 3d¹⁰ 4s² 4p⁵','2, 8, 18, 7','1, 3, 5','-1, +1, +3, +5',''],
+    [36,'Kr','Krypton',83.798,'noble-gas',4,18,'[Ar] 3d¹⁰ 4s² 4p⁶','2, 8, 18, 8','0, 2','0, +2',''],
+
+    [37,'Rb','Rubidium',85.468,'alkali-metal',5,1,'[Kr] 5s¹','2, 8, 18, 8, 1','1','+1',''],
+    [38,'Sr','Strontium',87.62,'alkaline-earth',5,2,'[Kr] 5s²','2, 8, 18, 8, 2','2','+2',''],
+    [39,'Y','Yttrium',88.906,'transition-metal',5,3,'[Kr] 4d¹ 5s²','2, 8, 18, 9, 2','3','+3',''],
+    [40,'Zr','Zirconium',91.224,'transition-metal',5,4,'[Kr] 4d² 5s²','2, 8, 18, 10, 2','4','+4',''],
+    [41,'Nb','Niobium',92.906,'transition-metal',5,5,'[Kr] 4d⁴ 5s¹','2, 8, 18, 12, 1','5','+5',''],
+    [42,'Mo','Molybdenum',95.95,'transition-metal',5,6,'[Kr] 4d⁵ 5s¹','2, 8, 18, 13, 1','4, 6','+4, +6',''],
+    [43,'Tc','Technetium',98,'transition-metal',5,7,'[Kr] 4d⁵ 5s²','2, 8, 18, 13, 2','4, 7','+4, +7',''],
+    [44,'Ru','Ruthenium',101.07,'transition-metal',5,8,'[Kr] 4d⁷ 5s¹','2, 8, 18, 15, 1','3, 4, 8','+3, +4, +8',''],
+    [45,'Rh','Rhodium',102.906,'transition-metal',5,9,'[Kr] 4d⁸ 5s¹','2, 8, 18, 16, 1','3','+1, +3',''],
+    [46,'Pd','Palladium',106.42,'transition-metal',5,10,'[Kr] 4d¹⁰','2, 8, 18, 18','2, 4','+2, +4',''],
+    [47,'Ag','Silver',107.868,'transition-metal',5,11,'[Kr] 4d¹⁰ 5s¹','2, 8, 18, 18, 1','1','+1',''],
+    [48,'Cd','Cadmium',112.414,'transition-metal',5,12,'[Kr] 4d¹⁰ 5s²','2, 8, 18, 18, 2','2','+2',''],
+    [49,'In','Indium',114.818,'post-transition',5,13,'[Kr] 4d¹⁰ 5s² 5p¹','2, 8, 18, 18, 3','3','+3',''],
+    [50,'Sn','Tin',118.710,'post-transition',5,14,'[Kr] 4d¹⁰ 5s² 5p²','2, 8, 18, 18, 4','2, 4','+2, +4',''],
+    [51,'Sb','Antimony',121.760,'metalloid',5,15,'[Kr] 4d¹⁰ 5s² 5p³','2, 8, 18, 18, 5','3, 5','-3, +3, +5',''],
+    [52,'Te','Tellurium',127.60,'metalloid',5,16,'[Kr] 4d¹⁰ 5s² 5p⁴','2, 8, 18, 18, 6','2, 4, 6','-2, +4, +6',''],
+    [53,'I','Iodine',126.904,'halogen',5,17,'[Kr] 4d¹⁰ 5s² 5p⁵','2, 8, 18, 18, 7','1, 5, 7','-1, +1, +5, +7',''],
+    [54,'Xe','Xenon',131.293,'noble-gas',5,18,'[Kr] 4d¹⁰ 5s² 5p⁶','2, 8, 18, 18, 8','0, 2, 4, 6','0, +2, +4, +6',''],
+
+    [55,'Cs','Caesium',132.905,'alkali-metal',6,1,'[Xe] 6s¹','2, 8, 18, 18, 8, 1','1','+1',''],
+    [56,'Ba','Barium',137.327,'alkaline-earth',6,2,'[Xe] 6s²','2, 8, 18, 18, 8, 2','2','+2',''],
+    [57,'La','Lanthanum',138.905,'lanthanide',9,4,'[Xe] 5d¹ 6s²','2, 8, 18, 18, 9, 2','3','+3',''],
+    [58,'Ce','Cerium',140.116,'lanthanide',9,5,'[Xe] 4f¹ 5d¹ 6s²','2, 8, 18, 19, 9, 2','3, 4','+3, +4',''],
+    [59,'Pr','Praseodymium',140.908,'lanthanide',9,6,'[Xe] 4f³ 6s²','2, 8, 18, 21, 8, 2','3','+3',''],
+    [60,'Nd','Neodymium',144.242,'lanthanide',9,7,'[Xe] 4f⁴ 6s²','2, 8, 18, 22, 8, 2','3','+3',''],
+    [61,'Pm','Promethium',145,'lanthanide',9,8,'[Xe] 4f⁵ 6s²','2, 8, 18, 23, 8, 2','3','+3',''],
+    [62,'Sm','Samarium',150.36,'lanthanide',9,9,'[Xe] 4f⁶ 6s²','2, 8, 18, 24, 8, 2','2, 3','+2, +3',''],
+    [63,'Eu','Europium',151.964,'lanthanide',9,10,'[Xe] 4f⁷ 6s²','2, 8, 18, 25, 8, 2','2, 3','+2, +3',''],
+    [64,'Gd','Gadolinium',157.25,'lanthanide',9,11,'[Xe] 4f⁷ 5d¹ 6s²','2, 8, 18, 25, 9, 2','3','+3',''],
+    [65,'Tb','Terbium',158.925,'lanthanide',9,12,'[Xe] 4f⁹ 6s²','2, 8, 18, 27, 8, 2','3','+3',''],
+    [66,'Dy','Dysprosium',162.500,'lanthanide',9,13,'[Xe] 4f¹⁰ 6s²','2, 8, 18, 28, 8, 2','3','+3',''],
+    [67,'Ho','Holmium',164.930,'lanthanide',9,14,'[Xe] 4f¹¹ 6s²','2, 8, 18, 29, 8, 2','3','+3',''],
+    [68,'Er','Erbium',167.259,'lanthanide',9,15,'[Xe] 4f¹² 6s²','2, 8, 18, 30, 8, 2','3','+3',''],
+    [69,'Tm','Thulium',168.934,'lanthanide',9,16,'[Xe] 4f¹³ 6s²','2, 8, 18, 31, 8, 2','3','+3',''],
+    [70,'Yb','Ytterbium',173.045,'lanthanide',9,17,'[Xe] 4f¹⁴ 6s²','2, 8, 18, 32, 8, 2','2, 3','+2, +3',''],
+    [71,'Lu','Lutetium',174.967,'lanthanide',9,18,'[Xe] 4f¹⁴ 5d¹ 6s²','2, 8, 18, 32, 9, 2','3','+3',''],
+    [72,'Hf','Hafnium',178.49,'transition-metal',6,4,'[Xe] 4f¹⁴ 5d² 6s²','2, 8, 18, 32, 10, 2','4','+4',''],
+    [73,'Ta','Tantalum',180.948,'transition-metal',6,5,'[Xe] 4f¹⁴ 5d³ 6s²','2, 8, 18, 32, 11, 2','5','+5',''],
+    [74,'W','Tungsten',183.84,'transition-metal',6,6,'[Xe] 4f¹⁴ 5d⁴ 6s²','2, 8, 18, 32, 12, 2','6','+4, +6',''],
+    [75,'Re','Rhenium',186.207,'transition-metal',6,7,'[Xe] 4f¹⁴ 5d⁵ 6s²','2, 8, 18, 32, 13, 2','4, 7','+4, +7',''],
+    [76,'Os','Osmium',190.23,'transition-metal',6,8,'[Xe] 4f¹⁴ 5d⁶ 6s²','2, 8, 18, 32, 14, 2','4, 8','+4, +8',''],
+    [77,'Ir','Iridium',192.217,'transition-metal',6,9,'[Xe] 4f¹⁴ 5d⁷ 6s²','2, 8, 18, 32, 15, 2','3, 4','+3, +4',''],
+    [78,'Pt','Platinum',195.084,'transition-metal',6,10,'[Xe] 4f¹⁴ 5d⁹ 6s¹','2, 8, 18, 32, 17, 1','2, 4','+2, +4',''],
+    [79,'Au','Gold',196.967,'transition-metal',6,11,'[Xe] 4f¹⁴ 5d¹⁰ 6s¹','2, 8, 18, 32, 18, 1','1, 3','+1, +3',''],
+    [80,'Hg','Mercury',200.592,'transition-metal',6,12,'[Xe] 4f¹⁴ 5d¹⁰ 6s²','2, 8, 18, 32, 18, 2','1, 2','+1, +2',''],
+    [81,'Tl','Thallium',204.38,'post-transition',6,13,'[Xe] 4f¹⁴ 5d¹⁰ 6s² 6p¹','2, 8, 18, 32, 18, 3','1, 3','+1, +3',''],
+    [82,'Pb','Lead',207.2,'post-transition',6,14,'[Xe] 4f¹⁴ 5d¹⁰ 6s² 6p²','2, 8, 18, 32, 18, 4','2, 4','+2, +4',''],
+    [83,'Bi','Bismuth',208.980,'post-transition',6,15,'[Xe] 4f¹⁴ 5d¹⁰ 6s² 6p³','2, 8, 18, 32, 18, 5','3, 5','+3, +5',''],
+    [84,'Po','Polonium',209,'post-transition',6,16,'[Xe] 4f¹⁴ 5d¹⁰ 6s² 6p⁴','2, 8, 18, 32, 18, 6','2, 4','+2, +4',''],
+    [85,'At','Astatine',210,'halogen',6,17,'[Xe] 4f¹⁴ 5d¹⁰ 6s² 6p⁵','2, 8, 18, 32, 18, 7','1','-1, +1',''],
+    [86,'Rn','Radon',222,'noble-gas',6,18,'[Xe] 4f¹⁴ 5d¹⁰ 6s² 6p⁶','2, 8, 18, 32, 18, 8','0, 2','0, +2',''],
+
+    [87,'Fr','Francium',223,'alkali-metal',7,1,'[Rn] 7s¹','2, 8, 18, 32, 18, 8, 1','1','+1',''],
+    [88,'Ra','Radium',226,'alkaline-earth',7,2,'[Rn] 7s²','2, 8, 18, 32, 18, 8, 2','2','+2',''],
+    [89,'Ac','Actinium',227,'actinide',10,4,'[Rn] 6d¹ 7s²','2, 8, 18, 32, 18, 9, 2','3','+3',''],
+    [90,'Th','Thorium',232.038,'actinide',10,5,'[Rn] 6d² 7s²','2, 8, 18, 32, 18, 10, 2','4','+4',''],
+    [91,'Pa','Protactinium',231.036,'actinide',10,6,'[Rn] 5f² 6d¹ 7s²','2, 8, 18, 32, 20, 9, 2','5','+4, +5',''],
+    [92,'U','Uranium',238.029,'actinide',10,7,'[Rn] 5f³ 6d¹ 7s²','2, 8, 18, 32, 21, 9, 2','4, 6','+4, +6',''],
+    [93,'Np','Neptunium',237,'actinide',10,8,'[Rn] 5f⁴ 6d¹ 7s²','2, 8, 18, 32, 22, 9, 2','3, 4, 5, 6','+3, +4, +5, +6',''],
+    [94,'Pu','Plutonium',244,'actinide',10,9,'[Rn] 5f⁶ 7s²','2, 8, 18, 32, 24, 8, 2','3, 4, 5, 6','+3, +4, +5, +6',''],
+    [95,'Am','Americium',243,'actinide',10,10,'[Rn] 5f⁷ 7s²','2, 8, 18, 32, 25, 8, 2','3, 4','+3, +4',''],
+    [96,'Cm','Curium',247,'actinide',10,11,'[Rn] 5f⁷ 6d¹ 7s²','2, 8, 18, 32, 25, 9, 2','3','+3',''],
+    [97,'Bk','Berkelium',247,'actinide',10,12,'[Rn] 5f⁹ 7s²','2, 8, 18, 32, 27, 8, 2','3, 4','+3, +4',''],
+    [98,'Cf','Californium',251,'actinide',10,13,'[Rn] 5f¹⁰ 7s²','2, 8, 18, 32, 28, 8, 2','3','+3',''],
+    [99,'Es','Einsteinium',252,'actinide',10,14,'[Rn] 5f¹¹ 7s²','2, 8, 18, 32, 29, 8, 2','3','+3',''],
+    [100,'Fm','Fermium',257,'actinide',10,15,'[Rn] 5f¹² 7s²','2, 8, 18, 32, 30, 8, 2','3','+3',''],
+    [101,'Md','Mendelevium',258,'actinide',10,16,'[Rn] 5f¹³ 7s²','2, 8, 18, 32, 31, 8, 2','2, 3','+2, +3',''],
+    [102,'No','Nobelium',259,'actinide',10,17,'[Rn] 5f¹⁴ 7s²','2, 8, 18, 32, 32, 8, 2','2, 3','+2, +3',''],
+    [103,'Lr','Lawrencium',266,'actinide',10,18,'[Rn] 5f¹⁴ 7s² 7p¹ (uncertain)','2, 8, 18, 32, 32, 8, 3','3','+3','Note: Ground-state 7p¹ vs. 6d¹ configuration is experimentally uncertain.'],
+    [104,'Rf','Rutherfordium',267,'transition-metal',7,4,'[Rn] 5f¹⁴ 6d² 7s² (predicted)','2, 8, 18, 32, 32, 10, 2','4 (predicted)','+4','Note: Superheavy element; electron configuration and valency are predicted.'],
+    [105,'Db','Dubnium',268,'transition-metal',7,5,'[Rn] 5f¹⁴ 6d³ 7s² (predicted)','2, 8, 18, 32, 32, 11, 2','5 (predicted)','+5','Note: Superheavy element; electron configuration and valency are predicted.'],
+    [106,'Sg','Seaborgium',269,'transition-metal',7,6,'[Rn] 5f¹⁴ 6d⁴ 7s² (predicted)','2, 8, 18, 32, 32, 12, 2','6 (predicted)','+6','Note: Superheavy element; electron configuration and valency are predicted.'],
+    [107,'Bh','Bohrium',270,'transition-metal',7,7,'[Rn] 5f¹⁴ 6d⁵ 7s² (predicted)','2, 8, 18, 32, 32, 13, 2','7 (predicted)','+7','Note: Superheavy element; electron configuration and valency are predicted.'],
+    [108,'Hs','Hassium',277,'transition-metal',7,8,'[Rn] 5f¹⁴ 6d⁶ 7s² (predicted)','2, 8, 18, 32, 32, 14, 2','8 (predicted)','+8','Note: Superheavy element; electron configuration and valency are predicted.'],
+    [109,'Mt','Meitnerium',278,'transition-metal',7,9,'[Rn] 5f¹⁴ 6d⁷ 7s² (predicted)','2, 8, 18, 32, 32, 15, 2','3 (predicted)','+1, +3 (predicted)','Note: Superheavy element; configuration, valency, and oxidation states are predicted.'],
+    [110,'Ds','Darmstadtium',281,'transition-metal',7,10,'[Rn] 5f¹⁴ 6d⁸ 7s² (predicted)','2, 8, 18, 32, 32, 16, 2','2, 4 (predicted)','+2, +4 (predicted)','Note: Superheavy element; configuration, valency, and oxidation states are predicted.'],
+    [111,'Rg','Roentgenium',282,'transition-metal',7,11,'[Rn] 5f¹⁴ 6d⁹ 7s² (predicted)','2, 8, 18, 32, 32, 17, 2','3 (predicted)','+1, +3 (predicted)','Note: Superheavy element; configuration, valency, and oxidation states are predicted.'],
+    [112,'Cn','Copernicium',285,'transition-metal',7,12,'[Rn] 5f¹⁴ 6d¹⁰ 7s² (predicted)','2, 8, 18, 32, 32, 18, 2','2 (predicted)','+2 (predicted)','Note: Superheavy element; configuration, valency, and oxidation states are predicted.'],
+    [113,'Nh','Nihonium',286,'post-transition',7,13,'[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p¹ (predicted)','2, 8, 18, 32, 32, 18, 3','1, 3 (predicted)','+1, +3 (predicted)','Note: Superheavy element; configuration, valency, and oxidation states are predicted.'],
+    [114,'Fl','Flerovium',289,'post-transition',7,14,'[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p² (predicted)','2, 8, 18, 32, 32, 18, 4','2 (predicted)','+2 (predicted)','Note: Superheavy element; configuration, valency, and oxidation states are predicted.'],
+    [115,'Mc','Moscovium',290,'post-transition',7,15,'[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p³ (predicted)','2, 8, 18, 32, 32, 18, 5','1, 3 (predicted)','+1, +3 (predicted)','Note: Superheavy element; configuration, valency, and oxidation states are predicted.'],
+    [116,'Lv','Livermorium',293,'post-transition',7,16,'[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p⁴ (predicted)','2, 8, 18, 32, 32, 18, 6','2 (predicted)','+2 (predicted)','Note: Superheavy element; configuration, valency, and oxidation states are predicted.'],
+    [117,'Ts','Tennessine',294,'halogen',7,17,'[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p⁵ (predicted)','2, 8, 18, 32, 32, 18, 7','1 (predicted)','-1, +1 (predicted)','Note: Superheavy element; configuration, valency, and oxidation states are predicted.'],
+    [118,'Og','Oganesson',294,'noble-gas',7,18,'[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p⁶ (predicted)','2, 8, 18, 32, 32, 18, 8','0, 2 (predicted)','0, +2 (predicted)','Note: Superheavy element; configuration, valency, and oxidation states are predicted.']
+  ];
+
+  const ELEMENT_MAP = Object.create(null);
+  ELEMENTS.forEach(function (item) {
+    ELEMENT_MAP[item[1]] = {
+      number: item[0],
+      symbol: item[1],
+      name: item[2],
+      mass: item[3],
+      category: item[4],
+      row: item[5],
+      col: item[6],
+      config: item[7],
+      shells: item[8],
+      valency: item[9],
+      oxidation: item[10],
+      uncertainty: item[11]
+    };
+  });
+
+  const SUB_TO_ASCII = { '₀':'0','₁':'1','₂':'2','₃':'3','₄':'4','₅':'5','₆':'6','₇':'7','₈':'8','₉':'9' };
+  const ASCII_TO_SUB = { '0':'₀','1':'₁','2':'₂','3':'₃','4':'₄','5':'₅','6':'₆','7':'₇','8':'₈','9':'₉' };
+  const SUP_TO_ASCII = { '⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','⁺':'+','⁻':'-' };
+  const ASCII_TO_SUP = { '0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','+':'⁺','-':'⁻' };
+
+  function toSubscript(num) {
+    return String(num).replace(/[0-9]/g, function (d) { return ASCII_TO_SUB[d]; });
+  }
+
+  function toSuperscriptCharge(charge) {
+    if (!charge) return '';
+    const abs = Math.abs(charge);
+    const sign = charge > 0 ? '⁺' : '⁻';
+    const mag = abs === 1 ? '' : String(abs).replace(/[0-9]/g, function (d) { return ASCII_TO_SUP[d]; });
+    return mag + sign;
+  }
+
+  function formatSigned(val) {
+    if (val > 0) return '+' + val;
+    return String(val);
+  }
+
+  function normalizeSubscripts(str) {
+    return str.replace(/[₀-₉]/g, function (ch) { return SUB_TO_ASCII[ch]; });
+  }
+
+  function normalizeSuperscripts(str) {
+    return str.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻]/g, function (ch) { return SUP_TO_ASCII[ch]; });
+  }
+
+  function parseChargeString(str) {
+    if (!str) return null;
+    if (str === '+') return 1;
+    if (str === '-') return -1;
+    let m = str.match(/^(\d+)([+-])$/);
+    if (m) {
+      const n = Number(m[1]);
+      if (!Number.isSafeInteger(n) || n === 0) return null;
+      return m[2] === '+' ? n : -n;
+    }
+    m = str.match(/^([+-])(\d+)$/);
+    if (m) {
+      const n = Number(m[2]);
+      if (!Number.isSafeInteger(n) || n === 0) return null;
+      return m[1] === '+' ? n : -n;
+    }
+    return null;
+  }
+
+  // Parse rawInput into a structured AST with exact character spans so manual edits/groups are preserved.
+  function parseFormula(rawInput) {
+    const trimmedRight = rawInput.replace(/\s+$/, '');
+    const leadingSpaces = rawInput.length - rawInput.replace(/^\s+/, '').length;
+    const trimmed = trimmedRight.slice(leadingSpaces);
+
+    if (!trimmed) {
+      return {
+        empty: true,
+        counts: {},
+        order: [],
+        charge: null,
+        formatted: '',
+        asciiSearch: '',
+        bodyRaw: '',
+        chargeRaw: '',
+        ast: []
+      };
+    }
+
+    let bodyRaw = trimmed;
+    let chargeRaw = '';
+    let explicitCharge = null;
+
+    const supMatch = bodyRaw.match(/([⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻]+)$/);
+    if (supMatch) {
+      const supStr = normalizeSuperscripts(supMatch[1]);
+      const parsedSup = parseChargeString(supStr);
+      if (parsedSup === null) {
+        throw new Error('Invalid superscript ionic charge near "' + supMatch[1] + '".');
+      }
+      explicitCharge = parsedSup;
+      chargeRaw = supMatch[1];
+      bodyRaw = bodyRaw.slice(0, bodyRaw.length - supMatch[1].length).replace(/\s+$/, '');
+    } else {
+      const caretMatch = bodyRaw.match(/\^([+-]?\d*[+-]?)$/);
+      if (caretMatch) {
+        const parsedCaret = parseChargeString(caretMatch[1]);
+        if (parsedCaret === null) {
+          throw new Error('Invalid ionic charge after "^". Use formats like ^2+, ^2-, ^+, or ^-.');
+        }
+        explicitCharge = parsedCaret;
+        chargeRaw = caretMatch[0];
+        bodyRaw = bodyRaw.slice(0, bodyRaw.length - caretMatch[0].length).replace(/\s+$/, '');
+      } else if (/[+-]$/.test(bodyRaw)) {
+        const sign = bodyRaw.slice(-1);
+        explicitCharge = sign === '+' ? 1 : -1;
+        chargeRaw = sign;
+        bodyRaw = bodyRaw.slice(0, -1).replace(/\s+$/, '');
+      }
+    }
+
+    if (!bodyRaw) {
+      throw new Error('Please enter at least one element symbol before the ionic charge.');
+    }
+
+    const normalizedCheck = normalizeSubscripts(bodyRaw).replace(/\s+/g, '');
+    if (/[^A-Za-z0-9()[\]{}]/.test(normalizedCheck)) {
+      throw new Error('Unsupported character found. Use element symbols, numbers, ( ), [ ], { }, or trailing ionic charge.');
+    }
+
+    let i = 0;
+    const len = bodyRaw.length;
+    const order = [];
+    const bracketCloseMap = { '(': ')', '[': ']', '{': '}' };
+
+    function skipSpaces() {
+      while (i < len && /\s/.test(bodyRaw[i])) i++;
+    }
+
+    function readNumber() {
+      const start = i;
+      let digits = '';
+      while (i < len && /[0-9₀-₉]/.test(bodyRaw[i])) {
+        digits += normalizeSubscripts(bodyRaw[i]);
+        i++;
+      }
+      if (start === i) return 1;
+      const n = Number(digits);
+      if (!Number.isSafeInteger(n) || n < 1) {
+        throw new Error('Atom quantities must be positive whole numbers greater than zero.');
+      }
+      return n;
+    }
+
+    function parseGroup(expectedClose) {
+      const counts = Object.create(null);
+      const nodes = [];
+      let found = false;
+
+      while (i < len) {
+        skipSpaces();
+        if (i >= len) break;
+        const ch = bodyRaw[i];
+
+        if (ch === ')' || ch === ']' || ch === '}') {
+          if (!expectedClose) {
+            throw new Error('Unexpected closing bracket "' + ch + '".');
+          }
+          if (ch !== expectedClose) {
+            throw new Error('Mismatched brackets: expected "' + expectedClose + '" but found "' + ch + '".');
+          }
+          i++;
+          return { counts: counts, nodes: nodes, found: found };
+        }
+
+        if (ch === '(' || ch === '[' || ch === '{') {
+          const groupStart = i;
+          const close = bracketCloseMap[ch];
+          i++;
+          const inner = parseGroup(close);
+          if (!inner.found) {
+            throw new Error('Empty brackets "' + ch + close + '" are not valid in a chemical formula.');
+          }
+          const closePos = i - 1;
+          const mult = readNumber();
+          const groupEnd = i;
+          Object.keys(inner.counts).forEach(function (sym) {
+            counts[sym] = (counts[sym] || 0) + inner.counts[sym] * mult;
+          });
+          nodes.push({
+            type: 'group',
+            open: ch,
+            close: close,
+            children: inner.nodes,
+            count: mult,
+            start: groupStart,
+            closePos: closePos,
+            end: groupEnd
+          });
+          found = true;
+          continue;
+        }
+
+        if (/[0-9₀-₉]/.test(ch)) {
+          throw new Error('Numbers must follow an element symbol or closing bracket.');
+        }
+
+        if (/[a-z]/.test(ch)) {
+          throw new Error('Element symbols must start with a capital letter. Check "' + ch + '".');
+        }
+
+        if (/[A-Z]/.test(ch)) {
+          const elStart = i;
+          let sym = ch;
+          i++;
+          if (i < len && /[a-z]/.test(bodyRaw[i])) {
+            sym += bodyRaw[i++];
+          }
+          if (!Object.prototype.hasOwnProperty.call(ELEMENT_MAP, sym)) {
+            throw new Error('Unknown element symbol "' + sym + '". Check spelling and capitalization.');
+          }
+          const amt = readNumber();
+          const elEnd = i;
+          if (order.indexOf(sym) === -1) order.push(sym);
+          counts[sym] = (counts[sym] || 0) + amt;
+          nodes.push({
+            type: 'element',
+            symbol: sym,
+            count: amt,
+            start: elStart,
+            end: elEnd
+          });
+          found = true;
+          continue;
+        }
+
+        throw new Error('Invalid syntax near "' + bodyRaw.slice(i) + '".');
+      }
+
+      if (expectedClose) {
+        throw new Error('Missing closing bracket "' + expectedClose + '".');
+      }
+
+      return { counts: counts, nodes: nodes, found: found };
+    }
+
+    const parsed = parseGroup(null);
+    if (i < len || !parsed.found) {
+      throw new Error('Please enter a complete chemical formula.');
+    }
+
+    const asciiCharge = explicitCharge ? ' ' + formatSigned(explicitCharge) : '';
+    const asciiSearch = normalizedCheck + asciiCharge;
+
+    return {
+      empty: false,
+      counts: parsed.counts,
+      order: order,
+      charge: explicitCharge,
+      formatted: trimmed,
+      asciiSearch: asciiSearch,
+      bodyRaw: bodyRaw,
+      chargeRaw: chargeRaw,
+      ast: parsed.nodes
+    };
+  }
+
+  // Collect every occurrence and its effective multiplier from enclosing groups.
+  // The weight tells us how much one local atom contributes to the formula total.
+  function findSymbolOccurrences(nodes, symbol, insideGroup, results, multiplier) {
+    const inheritedMultiplier = multiplier || 1;
+    nodes.forEach(function (node) {
+      if (node.type === 'element') {
+        if (node.symbol === symbol) {
+          results.push({ node: node, insideGroup: insideGroup, weight: inheritedMultiplier });
+        }
+      } else if (node.type === 'group') {
+        findSymbolOccurrences(node.children, symbol, true, results, inheritedMultiplier * node.count);
+      }
+    });
+  }
+
+  // Assign a requested total atom count across existing occurrences without flattening
+  // or changing any brackets/group multipliers. Existing counts are preferred.
+  function allocateOccurrenceCounts(occurrences, targetTotal) {
+    if (!occurrences.length || !Number.isSafeInteger(targetTotal) || targetTotal < occurrences.length) return null;
+    const weights = occurrences.map(function (occ) { return occ.weight; });
+    const minimum = weights.reduce(function (sum, weight) { return sum + weight; }, 0);
+    if (targetTotal < minimum) return null;
+
+    // Fast path: change just one occurrence, leaving every other occurrence untouched.
+    const current = occurrences.map(function (occ) { return occ.node.count; });
+    const currentTotal = occurrences.reduce(function (sum, occ) { return sum + occ.weight * occ.node.count; }, 0);
+    const delta = targetTotal - currentTotal;
+    if (delta === 0) return current;
+    for (let i = 0; i < occurrences.length; i++) {
+      if (delta % weights[i] === 0) {
+        const candidate = current[i] + delta / weights[i];
+        if (candidate >= 1 && Number.isSafeInteger(candidate)) {
+          const result = current.slice();
+          result[i] = candidate;
+          return result;
+        }
+      }
+    }
+
+    // Bounded exact search for cases requiring more than one occurrence to change.
+    // A safety ceiling prevents an unusually large input from freezing the page.
+    if (targetTotal > 100000) return null;
+    const suffixMinimum = new Array(weights.length + 1).fill(0);
+    for (let i = weights.length - 1; i >= 0; i--) {
+      suffixMinimum[i] = suffixMinimum[i + 1] + weights[i];
+    }
+    const memo = new Map();
+    let visited = 0;
+    function solve(index, remaining) {
+      if (index === weights.length) return remaining === 0 ? [] : null;
+      if (remaining < suffixMinimum[index]) return null;
+      const key = index + ':' + remaining;
+      if (memo.has(key)) return memo.get(key);
+      visited++;
+      if (visited > 100000) return null;
+
+      const weight = weights[index];
+      const maxCount = Math.floor((remaining - suffixMinimum[index + 1]) / weight);
+      if (maxCount < 1) return null;
+      const preferred = current[index];
+      const candidates = [];
+      for (let q = 1; q <= maxCount; q++) candidates.push(q);
+      candidates.sort(function (a, b) {
+        return Math.abs(a - preferred) - Math.abs(b - preferred);
+      });
+      for (let j = 0; j < candidates.length; j++) {
+        const q = candidates[j];
+        const rest = solve(index + 1, remaining - weight * q);
+        if (rest !== null) return [q].concat(rest);
+      }
+      memo.set(key, null);
+      return null;
+    }
+    return solve(0, targetTotal);
+  }
+
+  // Application state
+  let selectedSymbol = 'H';
+  // Map of symbol -> selected charge per atom
+  let chargeSelections = Object.create(null);
+
+  // DOM references
+  const periodicGrid = document.getElementById('periodicGrid');
+  const infoName = document.getElementById('infoName');
+  const infoSymbol = document.getElementById('infoSymbol');
+  const infoNumber = document.getElementById('infoNumber');
+  const infoMass = document.getElementById('infoMass');
+  const infoCategory = document.getElementById('infoCategory');
+  const infoConfig = document.getElementById('infoConfig');
+  const infoShells = document.getElementById('infoShells');
+  const infoValency = document.getElementById('infoValency');
+  const infoOxidation = document.getElementById('infoOxidation');
+  const infoUncertainty = document.getElementById('infoUncertainty');
+  const selectedBanner = document.getElementById('selectedBanner');
+  const atomQuantityInput = document.getElementById('atomQuantity');
+  const ionicChargeSelect = document.getElementById('ionicCharge');
+  const customChargeWrap = document.getElementById('customChargeWrap');
+  const customChargeInput = document.getElementById('customChargeInput');
+  const addElementBtn = document.getElementById('addElementBtn');
+  const controlError = document.getElementById('controlError');
+  const formulaInput = document.getElementById('formulaInput');
+  const groupMultiplierInput = document.getElementById('groupMultiplierInput');
+  const applyGroupMultiplierBtn = document.getElementById('applyGroupMultiplierBtn');
+  const groupMultiplierError = document.getElementById('groupMultiplierError');
+  const formulaError = document.getElementById('formulaError');
+  const summaryFormula = document.getElementById('summaryFormula');
+  const summaryElements = document.getElementById('summaryElements');
+  const summaryAtoms = document.getElementById('summaryAtoms');
+  const summaryCharge = document.getElementById('summaryCharge');
+  const tableWrap = document.getElementById('tableWrap');
+  const breakdownBody = document.getElementById('breakdownBody');
+  const emptyBreakdown = document.getElementById('emptyBreakdown');
+  const webSearchPreview = document.getElementById('webSearchPreview');
+  const webSearchBtn = document.getElementById('webSearchBtn');
+
+  function renderPeriodicTable() {
+    const frag = document.createDocumentFragment();
+
+    const lanthMarker = document.createElement('div');
+    lanthMarker.className = 'series-marker';
+    lanthMarker.style.gridRow = '6';
+    lanthMarker.style.gridColumn = '3';
+    lanthMarker.textContent = '57–71\nLa–Lu';
+    frag.appendChild(lanthMarker);
+
+    const actMarker = document.createElement('div');
+    actMarker.className = 'series-marker';
+    actMarker.style.gridRow = '7';
+    actMarker.style.gridColumn = '3';
+    actMarker.textContent = '89–103\nAc–Lr';
+    frag.appendChild(actMarker);
+
+    const spacer = document.createElement('div');
+    spacer.className = 'series-spacer';
+    spacer.style.gridRow = '8';
+    frag.appendChild(spacer);
+
+    const lanthLabel = document.createElement('div');
+    lanthLabel.className = 'series-label';
+    lanthLabel.style.gridRow = '9';
+    lanthLabel.style.gridColumn = '1 / span 3';
+    lanthLabel.textContent = 'Lanthanides';
+    frag.appendChild(lanthLabel);
+
+    const actLabel = document.createElement('div');
+    actLabel.className = 'series-label';
+    actLabel.style.gridRow = '10';
+    actLabel.style.gridColumn = '1 / span 3';
+    actLabel.textContent = 'Actinides';
+    frag.appendChild(actLabel);
+
+    ELEMENTS.forEach(function (item) {
+      const el = ELEMENT_MAP[item[1]];
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'el-cell cat-' + el.category;
+      btn.style.gridRow = String(el.row);
+      btn.style.gridColumn = String(el.col);
+      btn.dataset.symbol = el.symbol;
+      btn.setAttribute('aria-label', el.name + ' (' + el.symbol + '), atomic number ' + el.number);
+
+      const numSpan = document.createElement('span');
+      numSpan.className = 'el-num';
+      numSpan.textContent = String(el.number);
+
+      const symSpan = document.createElement('span');
+      symSpan.className = 'el-sym';
+      symSpan.textContent = el.symbol;
+
+      const nameSpan = document.createElement('span');
+      nameSpan.className = 'el-name';
+      nameSpan.textContent = el.name;
+
+      btn.appendChild(numSpan);
+      btn.appendChild(symSpan);
+      btn.appendChild(nameSpan);
+
+      btn.addEventListener('click', function () {
+        handlePeriodicElementClick(el.symbol);
+      });
+
+      frag.appendChild(btn);
+    });
+
+    periodicGrid.appendChild(frag);
+  }
+
+  function setChargeControlValue(chargeVal) {
+    const str = String(chargeVal);
+    const standardValues = ['0','1','2','3','4','5','6','-1','-2','-3','-4','-5','-6'];
+    if (standardValues.indexOf(str) !== -1) {
+      ionicChargeSelect.value = str;
+      customChargeWrap.classList.remove('visible');
+    } else {
+      ionicChargeSelect.value = 'custom';
+      customChargeInput.value = str;
+      customChargeWrap.classList.add('visible');
+    }
+  }
+
+  function updateElementInfoPanel(symbol) {
+    const el = ELEMENT_MAP[symbol];
+    if (!el) return;
+    selectedSymbol = symbol;
+
+    const cells = periodicGrid.querySelectorAll('.el-cell');
+    cells.forEach(function (cell) {
+      if (cell.dataset.symbol === symbol) {
+        cell.classList.add('selected');
+      } else {
+        cell.classList.remove('selected');
+      }
+    });
+
+    infoName.textContent = el.name;
+    infoSymbol.textContent = el.symbol;
+    infoNumber.textContent = String(el.number);
+    infoMass.textContent = el.mass + ' u';
+    infoCategory.textContent = CATEGORY_LABELS[el.category] || el.category;
+    infoConfig.textContent = el.config;
+    infoShells.textContent = el.shells;
+    infoValency.textContent = el.valency;
+    infoOxidation.textContent = el.oxidation;
+
+    if (el.uncertainty) {
+      infoUncertainty.textContent = el.uncertainty;
+      infoUncertainty.style.display = 'block';
+    } else {
+      infoUncertainty.textContent = '';
+      infoUncertainty.style.display = 'none';
+    }
+
+    selectedBanner.textContent = 'Selected Element: ' + el.symbol + ' – ' + el.name;
+  }
+
+  function computeChargeSuffix(parsed, hasPerElementCharges, totalCharge) {
+    if (hasPerElementCharges) {
+      return totalCharge !== 0 ? toSuperscriptCharge(totalCharge) : '';
+    }
+    if (parsed.charge !== null) {
+      return toSuperscriptCharge(parsed.charge);
+    }
+    return '';
+  }
+
+  function getChargeSummaryForCounts(counts, parsedCharge) {
+    let totalCharge = 0;
+    let hasPerElementCharges = false;
+    Object.keys(counts).forEach(function (sym) {
+      const c = Object.prototype.hasOwnProperty.call(chargeSelections, sym) ? chargeSelections[sym] : 0;
+      if (c !== 0) hasPerElementCharges = true;
+      totalCharge += counts[sym] * c;
+    });
+    return { totalCharge: totalCharge, hasPerElementCharges: hasPerElementCharges, parsedCharge: parsedCharge };
+  }
+
+  // Remember the formula caret even after focus moves to a periodic-table cell or bracket button.
+  let rememberedFormulaCaret = 0;
+  let formulaHasCaret = false;
+  function rememberFormulaCaret() {
+    if (formulaInput.selectionStart != null) {
+      rememberedFormulaCaret = formulaInput.selectionStart;
+      formulaHasCaret = true;
+    }
+  }
+
+  // Clicking an element inserts it at the last formula caret. This is essential when
+  // the caret is inside a newly inserted bracket pair such as Ca(|).
+  function handlePeriodicElementClick(symbol) {
+    controlError.style.display = 'none';
+    updateElementInfoPanel(symbol);
+
+    const raw = formulaInput.value;
+    let parsed = null;
+    let validBeforeInsert = true;
+    try { parsed = parseFormula(raw); }
+    catch (err) { validBeforeInsert = false; }
+
+    if (validBeforeInsert && !parsed.empty && Object.prototype.hasOwnProperty.call(parsed.counts, symbol)) {
+      atomQuantityInput.value = String(parsed.counts[symbol]);
+      setChargeControlValue(Object.prototype.hasOwnProperty.call(chargeSelections, symbol) ? chargeSelections[symbol] : 0);
+      return;
+    }
+
+    chargeSelections[symbol] = 0;
+    atomQuantityInput.value = '1';
+    setChargeControlValue(0);
+
+    // Insert before a trailing ionic-charge suffix, and at the remembered caret where possible.
+    const bodyEnd = raw.search(/[⁺⁻]+$/) >= 0 ? raw.search(/[⁺⁻]+$/) : raw.length;
+    let pos = formulaHasCaret ? Math.min(rememberedFormulaCaret, bodyEnd) : bodyEnd;
+    if (pos < 0) pos = bodyEnd;
+    const updated = raw.slice(0, pos) + symbol + raw.slice(pos);
+    formulaInput.value = updated;
+    rememberedFormulaCaret = pos + symbol.length;
+    formulaHasCaret = true;
+
+    try {
+      const nextParsed = parseFormula(updated);
+      renderBreakdown(nextParsed);
+      formulaError.style.display = 'none';
+    } catch (err) {
+      // Keep the user's in-progress text; do not discard it just because the group is unfinished.
+      formulaError.textContent = err.message;
+      formulaError.style.display = 'block';
+    }
+  }
+
+  function getSelectedCharge() {
+    if (ionicChargeSelect.value === 'custom') {
+      const raw = customChargeInput.value.trim();
+      if (!raw || !/^[+-]?\d+$/.test(raw)) {
+        throw new Error('Custom ionic charge must be a whole number (for example -2, 0, or +3).');
+      }
+      const n = Number(raw);
+      if (!Number.isSafeInteger(n)) {
+        throw new Error('Custom ionic charge is out of range.');
+      }
+      return n;
+    }
+    return Number(ionicChargeSelect.value);
+  }
+
+  function updateWebSearch(asciiQuery) {
+    if (!asciiQuery) {
+      webSearchPreview.textContent = 'Enter a formula first';
+      webSearchBtn.href = 'https://www.google.com/';
+      webSearchBtn.classList.add('disabled');
+      webSearchBtn.setAttribute('aria-disabled', 'true');
+      return;
+    }
+    const query = asciiQuery + ' chemical compound';
+    webSearchPreview.textContent = query;
+    webSearchBtn.href = 'https://www.google.com/search?q=' + encodeURIComponent(query);
+    webSearchBtn.classList.remove('disabled');
+    webSearchBtn.setAttribute('aria-disabled', 'false');
+  }
+
+  function renderBreakdown(parsed) {
+    formulaError.style.display = 'none';
+
+    if (parsed.empty) {
+      summaryFormula.textContent = '—';
+      summaryElements.textContent = '0';
+      summaryAtoms.textContent = '0';
+      summaryCharge.textContent = '0';
+      tableWrap.style.display = 'none';
+      emptyBreakdown.style.display = 'block';
+      breakdownBody.textContent = '';
+      updateWebSearch('');
+      return;
+    }
+
+    const symbols = parsed.order;
+    let totalAtoms = 0;
+    let totalCharge = 0;
+    let hasPerElementCharges = false;
+
+    const frag = document.createDocumentFragment();
+    symbols.forEach(function (sym) {
+      const el = ELEMENT_MAP[sym];
+      const count = parsed.counts[sym];
+      const chargePerAtom = Object.prototype.hasOwnProperty.call(chargeSelections, sym) ? chargeSelections[sym] : 0;
+      if (chargePerAtom !== 0) hasPerElementCharges = true;
+      const contribution = count * chargePerAtom;
+      totalAtoms += count;
+      totalCharge += contribution;
+
+      const tr = document.createElement('tr');
+
+      const tdEl = document.createElement('td');
+      tdEl.textContent = el.symbol + ' (' + el.name + ')';
+
+      const tdCount = document.createElement('td');
+      tdCount.textContent = String(count);
+
+      const tdMass = document.createElement('td');
+      tdMass.textContent = String(el.mass);
+
+      const tdCharge = document.createElement('td');
+      tdCharge.textContent = formatSigned(chargePerAtom);
+
+      const tdContrib = document.createElement('td');
+      tdContrib.textContent = formatSigned(contribution);
+
+      tr.appendChild(tdEl);
+      tr.appendChild(tdCount);
+      tr.appendChild(tdMass);
+      tr.appendChild(tdCharge);
+      tr.appendChild(tdContrib);
+      frag.appendChild(tr);
+    });
+
+    const effectiveNetCharge = (parsed.charge !== null && !hasPerElementCharges) ? parsed.charge : totalCharge;
+
+    breakdownBody.textContent = '';
+    breakdownBody.appendChild(frag);
+    tableWrap.style.display = 'block';
+    emptyBreakdown.style.display = 'none';
+
+    summaryFormula.textContent = parsed.formatted;
+    summaryElements.textContent = String(symbols.length);
+    summaryAtoms.textContent = String(totalAtoms);
+    summaryCharge.textContent = formatSigned(effectiveNetCharge);
+
+    updateWebSearch(parsed.asciiSearch);
+  }
+
+  function handleFormulaInput() {
+    controlError.style.display = 'none';
+    const raw = formulaInput.value;
+    try {
+      const parsed = parseFormula(raw);
+      if (parsed.empty) {
+        chargeSelections = Object.create(null);
+      } else {
+        Object.keys(chargeSelections).forEach(function (sym) {
+          if (!Object.prototype.hasOwnProperty.call(parsed.counts, sym)) {
+            delete chargeSelections[sym];
+          }
+        });
+        if (Object.prototype.hasOwnProperty.call(parsed.counts, selectedSymbol)) {
+          atomQuantityInput.value = String(parsed.counts[selectedSymbol]);
+        }
+      }
+      renderBreakdown(parsed);
+    } catch (err) {
+      formulaError.textContent = err.message;
+      formulaError.style.display = 'block';
+      summaryFormula.textContent = '—';
+      summaryElements.textContent = '0';
+      summaryAtoms.textContent = '0';
+      summaryCharge.textContent = '0';
+      tableWrap.style.display = 'none';
+      emptyBreakdown.style.display = 'none';
+      updateWebSearch('');
+    }
+  }
+
+  ionicChargeSelect.addEventListener('change', function () {
+    if (ionicChargeSelect.value === 'custom') {
+      customChargeWrap.classList.add('visible');
+      customChargeInput.focus();
+    } else {
+      customChargeWrap.classList.remove('visible');
+    }
+  });
+
+  // Safe AST-preserving update: never blindly rebuilds or overwrites unrelated manually edited formula text.
+  addElementBtn.addEventListener('click', function () {
+    controlError.style.display = 'none';
+    const qtyRaw = atomQuantityInput.value.trim();
+    if (!qtyRaw || !/^\d+$/.test(qtyRaw) || Number(qtyRaw) < 1) {
+      controlError.textContent = 'Number of atoms must be a positive whole number (1 or greater).';
+      controlError.style.display = 'block';
+      return;
+    }
+    const qty = Number(qtyRaw);
+    let charge;
+    try {
+      charge = getSelectedCharge();
+    } catch (err) {
+      controlError.textContent = err.message;
+      controlError.style.display = 'block';
+      return;
+    }
+
+    const raw = formulaInput.value;
+    let parsed;
+    try {
+      parsed = parseFormula(raw);
+    } catch (err) {
+      controlError.textContent = 'Cannot update because the current formula is invalid or incomplete. Please fix the formula in the preview first.';
+      controlError.style.display = 'block';
+      return;
+    }
+
+    const token = selectedSymbol + (qty > 1 ? toSubscript(qty) : '');
+
+    if (parsed.empty) {
+      chargeSelections[selectedSymbol] = charge;
+      formulaInput.value = token + (charge !== 0 ? toSuperscriptCharge(charge) : '');
+      renderBreakdown(parseFormula(formulaInput.value));
+      return;
+    }
+
+    const occurrences = [];
+    findSymbolOccurrences(parsed.ast, selectedSymbol, false, occurrences, 1);
+
+    let updatedBody = parsed.bodyRaw;
+    if (occurrences.length === 0) {
+      updatedBody += token;
+    } else {
+      const allocated = allocateOccurrenceCounts(occurrences, qty);
+      if (allocated === null) {
+        controlError.textContent = 'The requested total of ' + qty + ' ' + selectedSymbol + ' atom(s) cannot be represented while keeping the existing brackets and group multipliers unchanged. Your formula has not been modified. Edit the formula preview manually if you want to change the group structure.';
+        controlError.style.display = 'block';
+        return;
+      }
+      // Replace only the selected element tokens, from right to left, so all other
+      // manually typed characters, element order, and bracket structure stay intact.
+      const replacements = occurrences.map(function (occ, index) {
+        return { start: occ.node.start, end: occ.node.end, text: selectedSymbol + (allocated[index] > 1 ? toSubscript(allocated[index]) : '') };
+      }).sort(function (a, b) { return b.start - a.start; });
+      replacements.forEach(function (replacement) {
+        updatedBody = updatedBody.slice(0, replacement.start) + replacement.text + updatedBody.slice(replacement.end);
+      });
+    }
+
+    chargeSelections[selectedSymbol] = charge;
+    const updatedCounts = Object.assign({}, parsed.counts);
+    updatedCounts[selectedSymbol] = qty;
+    const chargeInfo = getChargeSummaryForCounts(updatedCounts, parsed.charge);
+    const suffix = computeChargeSuffix(parsed, chargeInfo.hasPerElementCharges, chargeInfo.totalCharge);
+
+    formulaInput.value = updatedBody + suffix;
+    renderBreakdown(parseFormula(formulaInput.value));
+  });
+
+  // Apply a multiplier to the innermost bracket group containing the formula cursor.
+  applyGroupMultiplierBtn.addEventListener('click', function () {
+    groupMultiplierError.style.display = 'none';
+    const rawMultiplier = groupMultiplierInput.value.trim();
+    if (!/^\d+$/.test(rawMultiplier) || Number(rawMultiplier) < 1 || !Number.isSafeInteger(Number(rawMultiplier))) {
+      groupMultiplierError.textContent = 'Enter a positive whole-number group multiplier (1 or greater).';
+      groupMultiplierError.style.display = 'block';
+      return;
+    }
+    const multiplier = Number(rawMultiplier);
+    const raw = formulaInput.value;
+    let parsed;
+    try { parsed = parseFormula(raw); }
+    catch (err) {
+      groupMultiplierError.textContent = 'Please complete and correct the formula before applying a group multiplier.';
+      groupMultiplierError.style.display = 'block';
+      return;
+    }
+    if (parsed.empty) {
+      groupMultiplierError.textContent = 'Enter a formula and place the cursor inside a bracket group first.';
+      groupMultiplierError.style.display = 'block';
+      return;
+    }
+    const caret = formulaInput.selectionStart == null ? (formulaHasCaret ? rememberedFormulaCaret : raw.length) : formulaInput.selectionStart;
+    const groups = [];
+    function collectGroups(nodes) {
+      nodes.forEach(function (node) {
+        if (node.type === 'group') {
+          if (caret > node.start && caret <= node.closePos) groups.push(node);
+          collectGroups(node.children);
+        }
+      });
+    }
+    collectGroups(parsed.ast);
+    if (!groups.length) {
+      groupMultiplierError.textContent = 'Place the cursor inside the brackets of the group you want to multiply, then try again.';
+      groupMultiplierError.style.display = 'block';
+      return;
+    }
+    // The smallest enclosing group is the innermost one at the cursor.
+    groups.sort(function (a, b) { return (a.end - a.start) - (b.end - b.start); });
+    const group = groups[0];
+    let body = parsed.bodyRaw;
+    const closeIndex = group.closePos;
+    let numberStart = closeIndex + 1;
+    while (numberStart < body.length && /\s/.test(body[numberStart])) numberStart++;
+    let numberEnd = numberStart;
+    while (numberEnd < body.length && /[0-9₀-₉]/.test(body[numberEnd])) numberEnd++;
+    const replacement = multiplier > 1 ? toSubscript(multiplier) : '';
+    body = body.slice(0, closeIndex + 1) + replacement + body.slice(numberEnd);
+    const suffix = parsed.chargeRaw || '';
+    formulaInput.value = body + suffix;
+    const newCaret = closeIndex + 1 + replacement.length;
+    formulaInput.focus();
+    formulaInput.setSelectionRange(newCaret, newCaret);
+    rememberedFormulaCaret = newCaret;
+    formulaHasCaret = true;
+    handleFormulaInput();
+  });
+
+  // Keep track of the last cursor/selection position while the formula field is active.
+  ['click', 'keyup', 'select', 'input'].forEach(function (eventName) {
+    formulaInput.addEventListener(eventName, rememberFormulaCaret);
+  });
+
+  // Bracket buttons insert matching pairs and leave the caret between them.
+  document.querySelectorAll('.bracket-btn').forEach(function (button) {
+    button.addEventListener('click', function () {
+      const open = button.getAttribute('data-open');
+      const close = button.getAttribute('data-close');
+      const start = formulaInput.selectionStart == null ? (formulaHasCaret ? rememberedFormulaCaret : formulaInput.value.length) : formulaInput.selectionStart;
+      const end = formulaInput.selectionEnd == null ? start : formulaInput.selectionEnd;
+      const selectedText = formulaInput.value.slice(start, end);
+      const insertion = open + selectedText + close;
+
+      formulaInput.focus();
+      formulaInput.setRangeText(insertion, start, end, 'end');
+      const caret = selectedText.length > 0 ? start + insertion.length : start + open.length;
+      formulaInput.setSelectionRange(caret, caret);
+      rememberedFormulaCaret = caret;
+      formulaHasCaret = true;
+      handleFormulaInput();
+    });
+  });
+
+  formulaInput.addEventListener('input', handleFormulaInput);
+
+  webSearchBtn.addEventListener('click', function (e) {
+    if (webSearchBtn.classList.contains('disabled')) {
+      e.preventDefault();
+    }
+  });
+
+  // Initialize periodic table and info panel (formula preview starts empty until user clicks or types)
+  renderPeriodicTable();
+  updateElementInfoPanel('H');
+})();
+</script>
+</body>
+</html>
