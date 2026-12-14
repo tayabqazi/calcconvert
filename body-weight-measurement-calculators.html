@@ -1,0 +1,1295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%231769e0%27/%3E%3Ctext x=%2732%27 y=%2744%27 font-family=%27Arial,sans-serif%27 font-size=%2740%27 font-weight=%27700%27 text-anchor=%27middle%27 fill=%27white%27%3EC%3C/text%3E%3C/svg%3E">
+<meta name="description" content="Calculate BMI, ideal body weight, estimated body fat percentage, waist-to-height ratio and waist-to-hip ratio with free online health calculators.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://calcconvert.calcconvert.workers.dev/body-weight-measurement-calculators.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Body Weight &amp; Measurement Calculators | CalcConvert">
+<meta property="og:description" content="Calculate BMI, ideal body weight, estimated body fat percentage, waist-to-height ratio and waist-to-hip ratio with free online health calculators.">
+<meta property="og:url" content="https://calcconvert.calcconvert.workers.dev/body-weight-measurement-calculators.html">
+<meta property="og:site_name" content="CalcConvert">
+<title>Body Weight &amp; Measurement Calculators | CalcConvert</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f7fb;color:#202b3c;line-height:1.6}
+header{background:#202b3c;padding:17px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.logo{font-size:23px;font-weight:bold;color:#fff;text-decoration:none}
+.logo span{color:#60a5fa}
+.container{width:min(1120px,94%);margin:32px auto}
+.intro{text-align:center;margin-bottom:25px}
+.intro h1{font-size:30px;margin:0 0 8px;color:#202b3c}
+.intro p{color:#526174;margin:0 auto;max-width:780px}
+.card,.info{background:#fff;border-radius:12px;padding:25px;margin-bottom:22px;box-shadow:0 3px 14px rgba(15,23,42,.07)}
+.card h2,.info h2{color:#1769e0;font-size:21px;margin:0 0 15px}
+.card h3,.info h3{font-size:17px;margin:18px 0 8px;color:#202b3c}
+label{display:block;font-weight:bold;font-size:14px;margin-bottom:6px;color:#202b3c}
+input,select{width:100%;padding:11px 12px;border:1px solid #cbd5e1;border-radius:7px;font-size:15px;color:#202b3c;background:#fff;font-family:inherit}
+input:focus,select:focus{outline:2px solid #bfdbfe;border-color:#1769e0}
+.hint{font-size:12px;color:#64748b;margin:6px 0 0}
+.btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;padding:11px 20px;border-radius:7px;cursor:pointer;font-size:15px;font-weight:bold;background:#1769e0;color:#fff;text-decoration:none;transition:background .15s ease;font-family:inherit}
+.btn-primary:hover{background:#1055bd}
+.btn-primary:focus-visible,.btn-secondary:focus-visible,.calc-tab:focus-visible,.faq-list summary:focus-visible{outline:2px solid #1769e0;outline-offset:2px}
+.btn-secondary{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid #cbd5e1;padding:11px 20px;border-radius:7px;cursor:pointer;font-size:15px;font-weight:bold;background:#f8fafc;color:#202b3c;text-decoration:none;transition:background .15s ease,border-color .15s ease;font-family:inherit}
+.btn-secondary:hover{background:#e2e8f0;border-color:#94a3b8}
+.back-home-btn{padding:9px 16px;font-size:14px}
+
+/* 5 Selectable Calculator Boxes */
+.calc-selector-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:22px}
+.calc-tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:14px 10px;border:1px solid #cbd5e1;border-radius:9px;background:#f8fafc;color:#202b3c;cursor:pointer;text-align:center;font-family:inherit;font-size:13px;font-weight:bold;line-height:1.3;transition:transform .1s ease,box-shadow .15s ease,border-color .15s ease,background .15s ease}
+.calc-tab:hover{transform:translateY(-1px);box-shadow:0 2px 8px rgba(15,23,42,.1);border-color:#1769e0}
+.calc-tab.active{background:#eff6ff;border:2px solid #1769e0;color:#1d4ed8;box-shadow:0 0 0 3px rgba(23,105,224,.15)}
+.calc-tab svg{width:24px;height:24px;flex-shrink:0;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+
+/* Calculator Workspace */
+.calc-panel{display:none;border-top:1px solid #e2e8f0;padding-top:20px}
+.calc-panel.active{display:block}
+.calc-panel-header{margin-bottom:16px}
+.calc-panel-header h3{margin:0 0 4px;font-size:19px;color:#1769e0}
+.calc-panel-header p{margin:0;font-size:14px;color:#526174}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.form-group{display:flex;flex-direction:column}
+.form-group.full{grid-column:1 / -1}
+.input-row{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:stretch}
+.input-split{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.unit-select{width:auto;min-width:96px}
+.calc-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.calc-actions .btn-primary,.calc-actions .btn-secondary{min-width:130px}
+
+/* Error & Results */
+.control-error{display:none;margin-top:14px;padding:10px 14px;border-radius:7px;background:#fef2f2;color:#b91c1c;font-size:14px;border:1px solid #fecaca}
+.results-panel{display:none;margin-top:20px;background:#f8fafc;border:1px solid #bfdbfe;border-radius:10px;padding:20px}
+.results-panel.visible{display:block}
+.results-header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #e2e8f0}
+.results-title{font-size:16px;font-weight:bold;color:#1769e0;margin:0}
+.status-badge{display:inline-flex;align-items:center;padding:4px 11px;border-radius:14px;font-size:13px;font-weight:bold;border:1px solid transparent}
+.badge-info{background:#eff6ff;color:#1d4ed8;border-color:#bfdbfe}
+.badge-healthy{background:#dcfce7;color:#166534;border-color:#bbf7d0}
+.badge-caution{background:#fef3c7;color:#92400e;border-color:#fde68a}
+.badge-high{background:#fee2e2;color:#991b1b;border-color:#fecaca}
+.badge-low{background:#e0f2fe;color:#075985;border-color:#bae6fd}
+
+.metrics-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.metric-box{background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:12px 14px}
+.metric-box small{display:block;font-size:11px;color:#64748b;text-transform:uppercase;letter-spacing:.03em;margin-bottom:4px}
+.metric-box strong{display:block;font-size:20px;color:#202b3c;line-height:1.25}
+.metric-box .sub-val{display:block;font-size:12px;color:#526174;margin-top:3px}
+
+/* Visual Range Indicator */
+.range-visual{background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:14px;margin-bottom:14px}
+.range-label-row{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#526174;margin-bottom:8px;font-weight:bold}
+.range-bar-wrap{position:relative;padding-top:8px;padding-bottom:4px}
+.range-bar{display:flex;height:12px;border-radius:999px;overflow:hidden;border:1px solid rgba(15,23,42,.1)}
+.range-seg{height:100%}
+.seg-low{background:#7dd3fc}
+.seg-healthy{background:#4ade80}
+.seg-caution{background:#fbbf24}
+.seg-high{background:#f87171}
+.seg-veryhigh{background:#dc2626}
+.seg-neutral{background:#bfdbfe}
+.range-marker{position:absolute;top:2px;transform:translateX(-50%);width:16px;height:22px;display:flex;flex-direction:column;align-items:center;pointer-events:none}
+.range-marker-pin{width:14px;height:14px;border-radius:50%;background:#1769e0;border:2px solid #fff;box-shadow:0 1px 4px rgba(15,23,42,.35)}
+.range-ticks{display:flex;justify-content:space-between;font-size:11px;color:#64748b;margin-top:6px}
+
+.result-explanation{background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:13px 15px;font-size:14px;color:#475569}
+.result-explanation p{margin:0 0 8px}
+.result-explanation p:last-child{margin-bottom:0}
+.result-note{margin-top:12px;background:#fffbeb;border-left:4px solid #d97706;padding:10px 14px;border-radius:0 7px 7px 0;font-size:13px;color:#78350f}
+
+/* Info, FAQ & Disclaimer */
+.info p{color:#475569;font-size:14px;margin:6px 0 12px}
+.info ul{color:#475569;font-size:14px;margin:6px 0 14px;padding-left:20px}
+.info li{margin-bottom:5px}
+.faq-group-title{font-size:16px;color:#1769e0;margin:20px 0 6px;padding-bottom:4px;border-bottom:1px solid #e2e8f0}
+.faq-list details{padding:12px 0;border-bottom:1px solid #e2e8f0}
+.faq-list details:last-child{border-bottom:0}
+.faq-list summary{font-weight:bold;color:#202b3c;cursor:pointer;font-size:15px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.faq-list summary::-webkit-details-marker{display:none}
+.faq-list summary::after{content:'+';font-size:18px;font-weight:bold;color:#1769e0;flex-shrink:0}
+.faq-list details[open] summary::after{content:'\2212'}
+.faq-list details p{margin:8px 0 0;color:#526174;font-size:14px}
+.scientific-note{background:#fffbeb;border-left:4px solid #d97706;padding:14px 16px;border-radius:0 8px 8px 0;margin-top:16px}
+.scientific-note strong{display:block;color:#92400e;margin-bottom:4px;font-size:15px}
+.scientific-note p{margin:0;color:#78350f;font-size:14px}
+
+footer{background:#202b3c;color:#fff;text-align:center;padding:28px 15px;margin-top:45px}
+footer p{color:#d1d8e2;font-size:14px}
+footer a{color:#dce4f0;text-decoration:none;margin:0 8px;font-size:14px}
+footer a:hover{text-decoration:underline}
+
+@media(max-width:920px){
+  .calc-selector-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .metrics-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:640px){
+  .container{margin:22px auto}
+  .intro h1{font-size:25px}
+  .card,.info{padding:18px}
+  .calc-selector-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .calc-selector-grid .calc-tab:last-child{grid-column:1 / -1}
+  .form-grid{grid-template-columns:1fr}
+  .metrics-grid{grid-template-columns:1fr}
+  .calc-actions .btn-primary,.calc-actions .btn-secondary{flex:1 1 120px}
+}
+</style>
+</head>
+<body>
+<header>
+  <a href="https://calcconvert.calcconvert.workers.dev/" class="logo">Calc<span>Convert</span></a>
+  <a href="https://calcconvert.calcconvert.workers.dev/" class="btn-primary back-home-btn">&larr; Back to Home</a>
+</header>
+
+<main class="container">
+  <section class="intro">
+    <h1>Body Weight &amp; Measurement Calculators</h1>
+    <p>Use these five free health and fitness calculators to estimate Body Mass Index (BMI), ideal body weight ranges, estimated body fat percentage using the US Navy method, waist-to-height ratio, and waist-to-hip ratio in metric or imperial units.</p>
+  </section>
+
+  <section class="card" aria-labelledby="calculators-heading">
+    <h2 id="calculators-heading">Select a Body Weight &amp; Measurement Calculator</h2>
+
+    <div class="calc-selector-grid" role="tablist" aria-label="Body weight and measurement calculators">
+      <button type="button" class="calc-tab active" data-calc="bmi" role="tab" aria-selected="true" aria-controls="panel-bmi">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 9a4 4 0 0 1 8 0"/><path d="M12 9l2-2"/><path d="M8 15h8"/></svg>
+        <span>BMI Calculator</span>
+      </button>
+      <button type="button" class="calc-tab" data-calc="ideal" role="tab" aria-selected="false" aria-controls="panel-ideal">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M6 7l-2 6h4l-2-6z"/><path d="M18 7l-2 6h4l-2-6z"/><path d="M8 21h8"/></svg>
+        <span>Ideal Weight Calculator</span>
+      </button>
+      <button type="button" class="calc-tab" data-calc="bodyfat" role="tab" aria-selected="false" aria-controls="panel-bodyfat">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v4"/><path d="M12 12l4-3"/><circle cx="12" cy="12" r="1.5"/></svg>
+        <span>Body Fat Percentage Calculator</span>
+      </button>
+      <button type="button" class="calc-tab" data-calc="whtr" role="tab" aria-selected="false" aria-controls="panel-whtr">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 6v4"/><path d="M11 6v3"/><path d="M15 6v4"/><path d="M19 6v3"/></svg>
+        <span>Waist-to-Height Ratio Calculator</span>
+      </button>
+      <button type="button" class="calc-tab" data-calc="whr" role="tab" aria-selected="false" aria-controls="panel-whr">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4c0 3 2 4 2 7s-2 5-2 9"/><path d="M16 4c0 3-2 4-2 7s2 5 2 9"/><path d="M7 11h10"/><path d="M6 16h12"/></svg>
+        <span>Waist-to-Hip Ratio Calculator</span>
+      </button>
+    </div>
+
+    <!-- Calculator 1: BMI Calculator -->
+    <div id="panel-bmi" class="calc-panel active" role="tabpanel">
+      <div class="calc-panel-header">
+        <h3>BMI Calculator (Body Mass Index)</h3>
+        <p>Calculate Body Mass Index using Weight (kg) / Height (m)&sup2; with metric or imperial inputs.</p>
+      </div>
+      <form id="form-bmi" novalidate>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="bmi-gender">Gender</label>
+            <select id="bmi-gender">
+              <option value="male">Male</option>
+              <option value="female">Female</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="bmi-age">Age (years)</label>
+            <input id="bmi-age" type="number" min="2" max="120" step="1" placeholder="e.g. 28" inputmode="numeric">
+            <p class="hint">Standard adult BMI categories apply only to adults aged 20 and older.</p>
+          </div>
+          <div class="form-group">
+            <label for="bmi-height-unit">Height</label>
+            <div class="input-row">
+              <div id="bmi-height-cm-wrap">
+                <input id="bmi-height-cm" type="number" min="50" max="275" step="any" placeholder="e.g. 175" aria-label="Height in centimeters">
+              </div>
+              <div id="bmi-height-ftin-wrap" class="input-split" style="display:none">
+                <input id="bmi-height-ft" type="number" min="1" max="8" step="1" placeholder="ft (e.g. 5)" aria-label="Height in feet">
+                <input id="bmi-height-in" type="number" min="0" max="11.99" step="any" placeholder="in (e.g. 9)" aria-label="Height in inches">
+              </div>
+              <select id="bmi-height-unit" class="unit-select" aria-label="Height unit">
+                <option value="cm">cm</option>
+                <option value="ftin">ft / in</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="bmi-weight">Weight</label>
+            <div class="input-row">
+              <input id="bmi-weight" type="number" min="5" max="500" step="any" placeholder="e.g. 70">
+              <select id="bmi-weight-unit" class="unit-select" aria-label="Weight unit">
+                <option value="kg">kg</option>
+                <option value="lbs">lbs</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="calc-actions">
+          <button type="submit" class="btn-primary">Calculate</button>
+          <button type="button" class="btn-secondary" data-reset="bmi">Reset</button>
+        </div>
+        <div id="bmi-error" class="control-error" role="alert"></div>
+      </form>
+      <div id="bmi-results" class="results-panel" aria-live="polite"></div>
+    </div>
+
+    <!-- Calculator 2: Ideal Weight Calculator -->
+    <div id="panel-ideal" class="calc-panel" role="tabpanel">
+      <div class="calc-panel-header">
+        <h3>Ideal Weight Calculator</h3>
+        <p>Estimate ideal body weight in kg and lbs using the Devine formula alongside a healthy weight range based on BMI 18.5&ndash;24.9.</p>
+      </div>
+      <form id="form-ideal" novalidate>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="ideal-gender">Gender</label>
+            <select id="ideal-gender">
+              <option value="male">Male</option>
+              <option value="female">Female</option>
+            </select>
+          </div>
+          <div class="form-group full">
+            <label for="ideal-height-unit">Height</label>
+            <div class="input-row">
+              <div id="ideal-height-cm-wrap">
+                <input id="ideal-height-cm" type="number" min="50" max="275" step="any" placeholder="e.g. 175" aria-label="Height in centimeters">
+              </div>
+              <div id="ideal-height-ftin-wrap" class="input-split" style="display:none">
+                <input id="ideal-height-ft" type="number" min="1" max="8" step="1" placeholder="ft (e.g. 5)" aria-label="Height in feet">
+                <input id="ideal-height-in" type="number" min="0" max="11.99" step="any" placeholder="in (e.g. 9)" aria-label="Height in inches">
+              </div>
+              <select id="ideal-height-unit" class="unit-select" aria-label="Height unit">
+                <option value="cm">cm</option>
+                <option value="ftin">ft / in</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="calc-actions">
+          <button type="submit" class="btn-primary">Calculate</button>
+          <button type="button" class="btn-secondary" data-reset="ideal">Reset</button>
+        </div>
+        <div id="ideal-error" class="control-error" role="alert"></div>
+      </form>
+      <div id="ideal-results" class="results-panel" aria-live="polite"></div>
+    </div>
+
+    <!-- Calculator 3: Body Fat Percentage Calculator -->
+    <div id="panel-bodyfat" class="calc-panel" role="tabpanel">
+      <div class="calc-panel-header">
+        <h3>Body Fat Percentage Calculator (US Navy Method)</h3>
+        <p>Estimate body fat percentage, fat mass, and lean body mass from body circumferences using the US Navy equations.</p>
+      </div>
+      <form id="form-bodyfat" novalidate>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="bf-gender">Gender</label>
+            <select id="bf-gender">
+              <option value="male">Male</option>
+              <option value="female">Female</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="bf-unit">Measurement System</label>
+            <select id="bf-unit">
+              <option value="metric">Metric (cm, kg)</option>
+              <option value="imperial">Imperial (in / ft-in, lbs)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="bf-age">Age (whole years)</label>
+            <input id="bf-age" type="number" min="18" max="120" step="1" placeholder="e.g. 30" inputmode="numeric">
+            <p class="hint">Adult estimate. Original US Navy equation study age ranges: men 18–56; women 18–44. Results outside those study ranges are extrapolations.</p>
+          </div>
+          <div class="form-group">
+            <label for="bf-weight">Weight (<span class="bf-wt-unit">kg</span>)</label>
+            <input id="bf-weight" type="number" min="1" max="500" step="any" placeholder="e.g. 75">
+          </div>
+          <div class="form-group">
+            <label for="bf-height-cm">Height (<span class="bf-ht-unit">cm</span>)</label>
+            <div id="bf-height-cm-wrap">
+              <input id="bf-height-cm" type="number" min="100" max="275" step="any" placeholder="e.g. 178">
+            </div>
+            <div id="bf-height-ftin-wrap" class="input-split" style="display:none">
+              <input id="bf-height-ft" type="number" min="3" max="8" step="1" placeholder="ft (e.g. 5)" aria-label="Height in feet">
+              <input id="bf-height-in" type="number" min="0" max="11.99" step="any" placeholder="in (e.g. 10)" aria-label="Height in inches">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="bf-neck">Neck Circumference (<span class="bf-len-unit">cm</span>)</label>
+            <input id="bf-neck" type="number" min="1" max="150" step="any" placeholder="e.g. 38">
+            <p class="hint">Both men and women: measure neck circumference just below the larynx (Adam&rsquo;s apple), sloping slightly downward to the front.</p>
+          </div>
+          <div class="form-group">
+            <label for="bf-waist">Waist / Abdomen Circumference (<span class="bf-len-unit">cm</span>)</label>
+            <input id="bf-waist" type="number" min="1" max="300" step="any" placeholder="e.g. 86">
+            <p class="hint" id="bf-waist-hint">Men: measure abdomen horizontally at the level of the navel. Women: measure at the natural waist (the minimum/narrowest abdominal circumference), not automatically at the navel. Keep the tape horizontal and do not pull the abdomen in.</p>
+          </div>
+          <div class="form-group" id="bf-hip-group" style="display:none">
+            <label for="bf-hip">Hip Circumference (<span class="bf-len-unit">cm</span>)</label>
+            <input id="bf-hip" type="number" min="1" max="300" step="any" placeholder="e.g. 96">
+            <p class="hint">Women only: measure horizontally around the maximum circumference of the buttocks (the widest point), with the tape level.</p>
+          </div>
+        </div>
+        <div class="calc-actions">
+          <button type="submit" class="btn-primary">Calculate</button>
+          <button type="button" class="btn-secondary" data-reset="bodyfat">Reset</button>
+        </div>
+        <div id="bodyfat-error" class="control-error" role="alert"></div>
+      </form>
+      <div id="bodyfat-results" class="results-panel" aria-live="polite"></div>
+    </div>
+
+    <!-- Calculator 4: Waist-to-Height Ratio Calculator -->
+    <div id="panel-whtr" class="calc-panel" role="tabpanel">
+      <div class="calc-panel-header">
+        <h3>Waist-to-Height Ratio Calculator</h3>
+        <p>Divide waist circumference by height (using the same unit) as a general screening indicator for central body fat distribution.</p>
+      </div>
+      <form id="form-whtr" novalidate>
+        <div class="form-grid">
+          <div class="form-group full">
+            <label for="whtr-unit">Measurement Unit</label>
+            <select id="whtr-unit">
+              <option value="cm">Centimeters (cm)</option>
+              <option value="in">Inches (in)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="whtr-waist">Waist Circumference (<span class="whtr-unit-label">cm</span>)</label>
+            <input id="whtr-waist" type="number" min="1" max="300" step="any" placeholder="e.g. 82">
+            <p class="hint">Measure midway between the bottom of the lowest rib and the top of the hip bone (iliac crest), with the tape horizontal and after a normal breath out.</p>
+          </div>
+          <div class="form-group">
+            <label for="whtr-height">Height (<span class="whtr-unit-label">cm</span>)</label>
+            <input id="whtr-height" type="number" min="1" max="300" step="any" placeholder="e.g. 175">
+          </div>
+        </div>
+        <div class="calc-actions">
+          <button type="submit" class="btn-primary">Calculate</button>
+          <button type="button" class="btn-secondary" data-reset="whtr">Reset</button>
+        </div>
+        <div id="whtr-error" class="control-error" role="alert"></div>
+      </form>
+      <div id="whtr-results" class="results-panel" aria-live="polite"></div>
+    </div>
+
+    <!-- Calculator 5: Waist-to-Hip Ratio Calculator -->
+    <div id="panel-whr" class="calc-panel" role="tabpanel">
+      <div class="calc-panel-header">
+        <h3>Waist-to-Hip Ratio Calculator</h3>
+        <p>Compare waist and hip circumferences (Waist &divide; Hip). The displayed WHO reference thresholds are general adult screening values, not child cutoffs or a diagnosis.</p>
+      </div>
+      <form id="form-whr" novalidate>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="whr-gender">Gender</label>
+            <select id="whr-gender">
+              <option value="male">Male</option>
+              <option value="female">Female</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="whr-unit">Measurement Unit</label>
+            <select id="whr-unit">
+              <option value="cm">Centimeters (cm)</option>
+              <option value="in">Inches (in)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="whr-waist">Waist Circumference (<span class="whr-unit-label">cm</span>)</label>
+            <input id="whr-waist" type="number" min="1" max="300" step="any" placeholder="e.g. 84">
+            <p class="hint">Measure midway between the bottom of the lowest rib and the top of the hip bone (iliac crest), with the tape horizontal and after a normal breath out.</p>
+          </div>
+          <div class="form-group">
+            <label for="whr-hip">Hip Circumference (<span class="whr-unit-label">cm</span>)</label>
+            <input id="whr-hip" type="number" min="1" max="300" step="any" placeholder="e.g. 98">
+            <p class="hint">Measure horizontally around the widest part of the buttocks, keeping the tape level.</p>
+          </div>
+        </div>
+        <div class="calc-actions">
+          <button type="submit" class="btn-primary">Calculate</button>
+          <button type="button" class="btn-secondary" data-reset="whr">Reset</button>
+        </div>
+        <div id="whr-error" class="control-error" role="alert"></div>
+      </form>
+      <div id="whr-results" class="results-panel" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="info" aria-labelledby="guide-heading">
+    <h2 id="guide-heading">Understanding Your Body Weight &amp; Measurement Results</h2>
+    <p>Each calculator above focuses on a different aspect of body size or body composition. Using more than one measurement helps give broader context, because no single ratio captures muscle mass, bone structure, or overall health on its own.</p>
+    <h3>Formulas &amp; Reference Thresholds</h3>
+    <ul>
+      <li><strong>Body Mass Index (BMI):</strong> Calculated as Weight (kg) &divide; Height (m)&sup2;. Standard adult categories (for ages 20+) range from Underweight (&lt;18.5) through Normal weight (18.5&ndash;24.9), Overweight (25.0&ndash;29.9), and Obesity Classes I&ndash;III (&ge;30.0). Users under 20 require age- and sex-specific BMI-for-age percentiles.</li>
+      <li><strong>Ideal Body Weight:</strong> Uses the Devine height-based formula alongside the healthy weight range derived from BMI 18.5&ndash;24.9. Formulas offer general statistical estimates rather than medically prescribed targets.</li>
+      <li><strong>US Navy Body Fat Percentage:</strong> The Hodgdon–Beckett (1984) equations estimate body fat from height and circumferences using base-10 logarithms. Men: neck and abdomen at navel level. Women: neck, natural waist (minimum abdominal circumference), and hips at the widest buttock level. The original study included men aged 18–56 and women aged 18–44; estimates outside those ranges are extrapolations.</li>
+      <li><strong>Waist-to-Height Ratio:</strong> Calculated as Waist &divide; Height in identical units. Values from 0.40 to 0.49 fall in a generally healthy range, while 0.50 or above is a general screening indicator of increased central fat-related risk—not a medical diagnosis.</li>
+      <li><strong>Waist-to-Hip Ratio:</strong> Calculated as Waist &divide; Hip in identical units. General WHO screening reference thresholds for lower risk are below 0.90 for men and below 0.85 for women, and are not a medical diagnosis.</li>
+    </ul>
+  </section>
+
+  <section class="info" aria-labelledby="faq-heading">
+    <h2 id="faq-heading">Frequently Asked Questions</h2>
+
+    <h3 class="faq-group-title">General Questions</h3>
+    <div class="faq-list">
+      <details>
+        <summary>1. Are these health calculators free to use?</summary>
+        <p>Yes. All five body weight and measurement calculators on CalcConvert are completely free to use with no limits or fees.</p>
+      </details>
+      <details>
+        <summary>2. Are the results medically accurate?</summary>
+        <p>These calculators use standard mathematical formulas to provide general educational estimates and screening indicators. They are not clinical measurements or medical diagnoses, and individual health should always be evaluated with a qualified healthcare professional.</p>
+      </details>
+      <details>
+        <summary>3. Do I need to create an account to use these calculators?</summary>
+        <p>No. You can switch between all five calculators and run calculations immediately in your browser without registering or signing in.</p>
+      </details>
+      <details>
+        <summary>4. Can I use these calculators on my mobile phone?</summary>
+        <p>Yes. The page layout, selector boxes, input fields, and result panels adapt automatically for desktop, tablet, and mobile screens.</p>
+      </details>
+    </div>
+
+    <h3 class="faq-group-title">BMI Calculator</h3>
+    <div class="faq-list">
+      <details>
+        <summary>5. What is BMI and how is it calculated?</summary>
+        <p>Body Mass Index (BMI) is a height-to-weight ratio calculated as Weight (kg) &divide; Height (m)&sup2;. If you enter feet/inches or pounds, the calculator converts them to meters and kilograms before computing BMI.</p>
+      </details>
+      <details>
+        <summary>6. What are the standard adult BMI categories?</summary>
+        <p>For adults aged 20 and older, standard categories are: Underweight (below 18.5), Normal weight (18.5&ndash;24.9), Overweight (25.0&ndash;29.9), Obesity Class I (30.0&ndash;34.9), Obesity Class II (35.0&ndash;39.9), and Obesity Class III (40.0 and above).</p>
+      </details>
+      <details>
+        <summary>7. Why is BMI interpreted differently for people under 20?</summary>
+        <p>Children and adolescents are still growing, and healthy body composition changes with age and biological sex. Because adult cutoffs do not apply to youths, this calculator shows the BMI number without assigning adult categories when the entered age is under 20, noting that age- and sex-specific BMI-for-age percentiles are required.</p>
+      </details>
+      <details>
+        <summary>8. Does BMI distinguish between muscle and body fat?</summary>
+        <p>No. BMI is based solely on total body weight and height, so it cannot tell the difference between lean muscle mass and body fat. Muscular individuals may have a higher BMI without having excess body fat.</p>
+      </details>
+    </div>
+
+    <h3 class="faq-group-title">Ideal Weight Calculator</h3>
+    <div class="faq-list">
+      <details>
+        <summary>9. How is ideal body weight calculated?</summary>
+        <p>This calculator computes an estimate using the Devine formula based on sex and height, and also displays the healthy weight range corresponding to a BMI of 18.5 to 24.9 in both kilograms and pounds.</p>
+      </details>
+      <details>
+        <summary>10. What is the Devine formula?</summary>
+        <p>The Devine (1974) formula estimates adult weight from height in inches: 50.0 + 2.3 &times; (height in inches &minus; 60) kg for men, and 45.5 + 2.3 &times; (height in inches &minus; 60) kg for women.</p>
+      </details>
+      <details>
+        <summary>11. Is the calculated ideal weight a medically exact target?</summary>
+        <p>No. The Devine formula is a general statistical estimate, not an exact or medically prescribed target weight. Frame size, muscle mass, age, and overall health all influence what weight is appropriate for an individual.</p>
+      </details>
+      <details>
+        <summary>12. Why is a healthy weight range more useful than a single number?</summary>
+        <p>Healthy bodies vary naturally in bone structure and muscle mass. Looking at a range—such as the weight span corresponding to BMI 18.5&ndash;24.9—reflects normal individual variation better than a single rigid number.</p>
+      </details>
+    </div>
+
+    <h3 class="faq-group-title">Body Fat Percentage Calculator</h3>
+    <div class="faq-list">
+      <details>
+        <summary>13. How does the US Navy body fat method work?</summary>
+        <p>It estimates body density from height and body circumference measurements (neck and abdomen for men; neck, abdomen, and hip for women) using base-10 logarithmic equations, then converts body density into an estimated body fat percentage.</p>
+      </details>
+      <details>
+        <summary>14. Where should men and women measure their waist?</summary>
+        <p>For the Hodgdon–Beckett (1984) US Navy body-fat equations, men measure abdomen circumference horizontally at navel level. Women measure their natural waist at the minimum/narrowest abdominal circumference—not automatically at the navel. In both cases, keep the tape level and do not pull the abdomen in.</p>
+      </details>
+      <details>
+        <summary>15. Where should women measure their hip circumference?</summary>
+        <p>Women should measure horizontally around the maximum circumference of the buttocks (the widest point), while standing relaxed and keeping the tape level.</p>
+      </details>
+      <details>
+        <summary>16. How accurate is the US Navy body fat calculator?</summary>
+        <p>It provides a practical circumference-based estimate rather than a direct measurement. The original Hodgdon–Beckett study included men aged 18–56 and women aged 18–44. Applying the equations outside those age ranges is an extrapolation; tape technique and individual fat distribution also affect the estimate.</p>
+      </details>
+      <details>
+        <summary>17. What is the difference between body fat mass and lean body mass?</summary>
+        <p>Estimated fat mass is the portion of your total body weight attributed to fat tissue (Total Weight &times; Estimated Body Fat %), while estimated lean body mass is the remainder (muscle, bone, organs, and water).</p>
+      </details>
+      <details>
+        <summary>18. Is the US Navy method as accurate as a DEXA scan?</summary>
+        <p>No. A DEXA scan or other clinical body composition assessment measures tissue density directly, whereas the US Navy equation estimates body fat from external circumferences and can differ noticeably from clinical scans.</p>
+      </details>
+    </div>
+
+    <h3 class="faq-group-title">Waist-to-Height Ratio</h3>
+    <div class="faq-list">
+      <details>
+        <summary>19. What is waist-to-height ratio?</summary>
+        <p>Waist-to-height ratio (WHtR) is your waist circumference divided by your height using the same unit (both in centimeters or both in inches). It is used as a simple screening indicator for central body fat relative to stature.</p>
+      </details>
+      <details>
+        <summary>20. Why is keeping waist circumference below half of height commonly recommended?</summary>
+        <p>A ratio below 0.50 (waist less than half of height) is commonly used as a general screening benchmark. NICE guidance supports waist-to-height ratio assessment from age 5 onward; it should not be used for children under 5. The result is a screening indicator, not a diagnosis, and children still need age-appropriate interpretation.</p>
+      </details>
+    </div>
+
+    <h3 class="faq-group-title">Waist-to-Hip Ratio</h3>
+    <div class="faq-list">
+      <details>
+        <summary>21. What is waist-to-hip ratio?</summary>
+        <p>Waist-to-hip ratio (WHR) is your waist circumference divided by your hip circumference in the same unit, indicating how body fat is distributed between your midsection and hips.</p>
+      </details>
+      <details>
+        <summary>22. How do I measure my waist and hips correctly?</summary>
+        <p>For consistent WHR measurement, measure the waist midway between the bottom of the lowest rib and the top of the hip bone (iliac crest). Measure the hips around the maximum circumference of the buttocks. Stand relaxed, keep the tape horizontal, and breathe out normally without pulling in your stomach. Use the same landmarks each time.</p>
+      </details>
+      <details>
+        <summary>23. Are waist-to-hip ratio reference thresholds the same for men and women?</summary>
+        <p>No. The commonly cited WHO adult screening reference thresholds are below 0.90 for men and below 0.85 for women. These adult cutoffs should not be applied to children. They are screening guidelines, not a medical diagnosis.</p>
+      </details>
+    </div>
+
+    <div class="scientific-note" role="note" aria-label="Health Disclaimer">
+      <strong>Health Disclaimer</strong>
+      <p>These calculators provide general estimates for educational and informational purposes only. They are not a substitute for professional medical advice, diagnosis or treatment. Individual health assessments should consider factors beyond these measurements.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="logo" style="color:white">CalcConvert</div>
+  <p>Free Online Calculators &amp; Converters for Everyone</p>
+  <div style="margin:20px 0;line-height:2.5">
+    <a href="https://calcconvert.calcconvert.workers.dev/">Home</a>
+    <a href="about-us.html">About Us</a>
+    <a href="contact-us.html">Contact Us</a>
+    <a href="privacy-policy.html">Privacy Policy</a>
+    <a href="terms-and-conditions.html">Terms &amp; Conditions</a>
+  </div>
+  <p>&copy; 2026 CalcConvert. All rights reserved.</p>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  var KG_PER_LB = 0.45359237;
+  var CM_PER_IN = 2.54;
+
+  function roundTo(val, decimals) {
+    var factor = Math.pow(10, decimals);
+    return Math.round((val + Number.EPSILON) * factor) / factor;
+  }
+
+  function kgToLbs(kg) {
+    return kg / KG_PER_LB;
+  }
+
+  function lbsToKg(lbs) {
+    return lbs * KG_PER_LB;
+  }
+
+  function parsePositiveNumber(raw, label) {
+    if (raw === null || raw === undefined || String(raw).trim() === '') {
+      return { ok: false, error: 'Please enter a value for ' + label + '.' };
+    }
+    var num = Number(raw);
+    if (!Number.isFinite(num) || num <= 0) {
+      return { ok: false, error: label + ' must be a valid number greater than zero.' };
+    }
+    return { ok: true, value: num };
+  }
+
+  function readHeightCm(unitEl, cmEl, ftEl, inEl) {
+    if (unitEl.value === 'cm') {
+      var res = parsePositiveNumber(cmEl.value, 'Height (cm)');
+      if (!res.ok) return res;
+      if (res.value < 50 || res.value > 275) {
+        return { ok: false, error: 'Please enter a realistic height between 50 cm and 275 cm.' };
+      }
+      return { ok: true, cm: res.value };
+    }
+    var ftRaw = ftEl.value.trim();
+    var inRaw = inEl.value.trim();
+    if (ftRaw === '' && inRaw === '') {
+      return { ok: false, error: 'Please enter your height in feet and inches.' };
+    }
+    var ft = ftRaw === '' ? 0 : Number(ftRaw);
+    var inches = inRaw === '' ? 0 : Number(inRaw);
+    if (!Number.isFinite(ft) || !Number.isFinite(inches) || ft < 0 || inches < 0) {
+      return { ok: false, error: 'Feet and inches must be non-negative numbers.' };
+    }
+    if (inches >= 12) {
+      return { ok: false, error: 'Inches must be less than 12 when entering feet and inches.' };
+    }
+    var totalInches = ft * 12 + inches;
+    if (totalInches <= 0) {
+      return { ok: false, error: 'Total height must be greater than zero.' };
+    }
+    var cm = totalInches * CM_PER_IN;
+    if (cm < 50 || cm > 275) {
+      return { ok: false, error: 'Please enter a realistic height between 20 inches and 108 inches.' };
+    }
+    return { ok: true, cm: cm };
+  }
+
+  function showError(el, msg) {
+    el.textContent = msg;
+    el.style.display = 'block';
+  }
+
+  function clearError(el) {
+    el.textContent = '';
+    el.style.display = 'none';
+  }
+
+  function hideResults(el) {
+    el.innerHTML = '';
+    el.classList.remove('visible');
+  }
+
+  function clampPercent(val, min, max) {
+    if (val <= min) return 0;
+    if (val >= max) return 100;
+    return ((val - min) / (max - min)) * 100;
+  }
+
+  // Tab Switching
+  var tabs = document.querySelectorAll('.calc-tab');
+  var panels = document.querySelectorAll('.calc-panel');
+
+  tabs.forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      var target = tab.getAttribute('data-calc');
+      tabs.forEach(function (t) {
+        var isActive = t.getAttribute('data-calc') === target;
+        t.classList.toggle('active', isActive);
+        t.setAttribute('aria-selected', isActive ? 'true' : 'false');
+      });
+      panels.forEach(function (p) {
+        p.classList.toggle('active', p.id === 'panel-' + target);
+      });
+    });
+  });
+
+  // Height unit toggles for BMI & Ideal Weight
+  function bindHeightToggle(selectId, cmWrapId, ftinWrapId) {
+    var sel = document.getElementById(selectId);
+    var cmWrap = document.getElementById(cmWrapId);
+    var ftinWrap = document.getElementById(ftinWrapId);
+    sel.addEventListener('change', function () {
+      var isCm = sel.value === 'cm';
+      cmWrap.style.display = isCm ? 'block' : 'none';
+      ftinWrap.style.display = isCm ? 'none' : 'grid';
+    });
+  }
+
+  bindHeightToggle('bmi-height-unit', 'bmi-height-cm-wrap', 'bmi-height-ftin-wrap');
+  bindHeightToggle('ideal-height-unit', 'ideal-height-cm-wrap', 'ideal-height-ftin-wrap');
+
+  document.getElementById('bmi-weight-unit').addEventListener('change', function () {
+    document.getElementById('bmi-weight').placeholder = this.value === 'kg' ? 'e.g. 70' : 'e.g. 154';
+  });
+
+  // Body Fat gender & unit toggles
+  var bfGender = document.getElementById('bf-gender');
+  var bfUnit = document.getElementById('bf-unit');
+  var bfHipGroup = document.getElementById('bf-hip-group');
+
+  function updateBfVisibility() {
+    bfHipGroup.style.display = bfGender.value === 'female' ? 'flex' : 'none';
+  }
+
+  function updateBfUnits() {
+    var metric = bfUnit.value === 'metric';
+    document.querySelectorAll('.bf-wt-unit').forEach(function (s) { s.textContent = metric ? 'kg' : 'lbs'; });
+    document.querySelectorAll('.bf-ht-unit').forEach(function (s) { s.textContent = metric ? 'cm' : 'ft / in'; });
+    document.querySelectorAll('.bf-len-unit').forEach(function (s) { s.textContent = metric ? 'cm' : 'in'; });
+
+    document.getElementById('bf-height-cm-wrap').style.display = metric ? 'block' : 'none';
+    document.getElementById('bf-height-ftin-wrap').style.display = metric ? 'none' : 'grid';
+
+    document.getElementById('bf-weight').placeholder = metric ? 'e.g. 75' : 'e.g. 165';
+    document.getElementById('bf-neck').placeholder = metric ? 'e.g. 38' : 'e.g. 15';
+    document.getElementById('bf-waist').placeholder = metric ? 'e.g. 86' : 'e.g. 34';
+    document.getElementById('bf-hip').placeholder = metric ? 'e.g. 96' : 'e.g. 38';
+  }
+
+  bfGender.addEventListener('change', updateBfVisibility);
+  bfUnit.addEventListener('change', updateBfUnits);
+
+  // WHtR & WHR unit label sync
+  document.getElementById('whtr-unit').addEventListener('change', function () {
+    var unit = this.value;
+    document.querySelectorAll('.whtr-unit-label').forEach(function (el) { el.textContent = unit; });
+    document.getElementById('whtr-waist').placeholder = unit === 'cm' ? 'e.g. 82' : 'e.g. 32';
+    document.getElementById('whtr-height').placeholder = unit === 'cm' ? 'e.g. 175' : 'e.g. 69';
+  });
+
+  document.getElementById('whr-unit').addEventListener('change', function () {
+    var unit = this.value;
+    document.querySelectorAll('.whr-unit-label').forEach(function (el) { el.textContent = unit; });
+    document.getElementById('whr-waist').placeholder = unit === 'cm' ? 'e.g. 84' : 'e.g. 33';
+    document.getElementById('whr-hip').placeholder = unit === 'cm' ? 'e.g. 98' : 'e.g. 38.5';
+  });
+
+  // ============================================================================
+  // 1. BMI CALCULATOR
+  // ============================================================================
+  document.getElementById('form-bmi').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var errEl = document.getElementById('bmi-error');
+    var resEl = document.getElementById('bmi-results');
+    clearError(errEl);
+
+    var ageRes = parsePositiveNumber(document.getElementById('bmi-age').value, 'Age');
+    if (!ageRes.ok) { hideResults(resEl); showError(errEl, ageRes.error); return; }
+    if (!Number.isInteger(ageRes.value) || ageRes.value < 2 || ageRes.value > 120) {
+      hideResults(resEl);
+      showError(errEl, 'Please enter a whole-number age between 2 and 120 years.');
+      return;
+    }
+
+    var heightRes = readHeightCm(
+      document.getElementById('bmi-height-unit'),
+      document.getElementById('bmi-height-cm'),
+      document.getElementById('bmi-height-ft'),
+      document.getElementById('bmi-height-in')
+    );
+    if (!heightRes.ok) { hideResults(resEl); showError(errEl, heightRes.error); return; }
+
+    var wtRes = parsePositiveNumber(document.getElementById('bmi-weight').value, 'Weight');
+    if (!wtRes.ok) { hideResults(resEl); showError(errEl, wtRes.error); return; }
+
+    var wtUnit = document.getElementById('bmi-weight-unit').value;
+    var weightKg = wtUnit === 'kg' ? wtRes.value : lbsToKg(wtRes.value);
+    if (weightKg < 5 || weightKg > 500) {
+      hideResults(resEl);
+      showError(errEl, 'Please enter a realistic weight between 5 kg and 500 kg (11 lbs to 1,100 lbs).');
+      return;
+    }
+
+    var heightM = heightRes.cm / 100;
+    var bmi = weightKg / (heightM * heightM);
+    if (!Number.isFinite(bmi) || bmi < 5 || bmi > 100) {
+      hideResults(resEl);
+      showError(errEl, 'The entered height and weight produced an implausible BMI. Please verify your inputs.');
+      return;
+    }
+    var bmiRounded = roundTo(bmi, 1);
+
+    if (ageRes.value < 20) {
+      resEl.innerHTML =
+        '<div class="results-header">' +
+          '<h4 class="results-title">BMI Calculation Results</h4>' +
+          '<span class="status-badge badge-info">Under 20 &mdash; Percentile Assessment Required</span>' +
+        '</div>' +
+        '<div class="metrics-grid">' +
+          '<div class="metric-box"><small>Body Mass Index</small><strong>' + bmiRounded.toFixed(1) + '</strong><span class="sub-val">kg/m&sup2;</span></div>' +
+          '<div class="metric-box"><small>Age Group</small><strong>Under 20 Years</strong><span class="sub-val">Age entered: ' + Math.round(ageRes.value) + '</span></div>' +
+          '<div class="metric-box"><small>Category Status</small><strong>Not Assigned</strong><span class="sub-val">Adult cutoffs do not apply</span></div>' +
+        '</div>' +
+        '<div class="result-note">' +
+          '<strong>Important Note for Users Under 20:</strong> Standard adult BMI categories are not intended for children or adolescents. Because healthy body composition changes during growth, individuals under 20 require an age- and sex-specific BMI-for-age percentile assessment (such as CDC or WHO growth charts) with a healthcare provider.' +
+        '</div>';
+      resEl.classList.add('visible');
+      return;
+    }
+
+    var category = '';
+    var badgeClass = 'badge-healthy';
+    var explanation = '';
+    if (bmi < 18.5) {
+      category = 'Underweight';
+      badgeClass = 'badge-low';
+      explanation = 'A BMI below 18.5 falls in the underweight range for adults, which may reflect low body weight relative to height.';
+    } else if (bmi < 25) {
+      category = 'Normal weight';
+      badgeClass = 'badge-healthy';
+      explanation = 'A BMI between 18.5 and 24.9 falls in the normal weight range for most adults.';
+    } else if (bmi < 30) {
+      category = 'Overweight';
+      badgeClass = 'badge-caution';
+      explanation = 'A BMI between 25.0 and 29.9 falls in the overweight range for adults. Because BMI does not distinguish muscle from fat, athletes may also fall here.';
+    } else if (bmi < 35) {
+      category = 'Obesity Class I';
+      badgeClass = 'badge-high';
+      explanation = 'A BMI between 30.0 and 34.9 falls in Obesity Class I according to standard adult BMI thresholds.';
+    } else if (bmi < 40) {
+      category = 'Obesity Class II';
+      badgeClass = 'badge-high';
+      explanation = 'A BMI between 35.0 and 39.9 falls in Obesity Class II according to standard adult BMI thresholds.';
+    } else {
+      category = 'Obesity Class III';
+      badgeClass = 'badge-high';
+      explanation = 'A BMI of 40.0 or higher falls in Obesity Class III according to standard adult BMI thresholds.';
+    }
+
+    var minHealthyKg = 18.5 * heightM * heightM;
+    var maxHealthyKg = 24.9 * heightM * heightM;
+    var markerPos = clampPercent(bmi, 14, 44);
+
+    resEl.innerHTML =
+      '<div class="results-header">' +
+        '<h4 class="results-title">BMI Calculation Results</h4>' +
+        '<span class="status-badge ' + badgeClass + '">' + category + '</span>' +
+      '</div>' +
+      '<div class="metrics-grid">' +
+        '<div class="metric-box"><small>Body Mass Index</small><strong>' + bmiRounded.toFixed(1) + '</strong><span class="sub-val">kg/m&sup2;</span></div>' +
+        '<div class="metric-box"><small>Adult BMI Category</small><strong>' + category + '</strong><span class="sub-val">Standard Adult Scale (20+)</span></div>' +
+        '<div class="metric-box"><small>Healthy Weight Range</small><strong>' + roundTo(minHealthyKg, 1).toFixed(1) + ' &ndash; ' + roundTo(maxHealthyKg, 1).toFixed(1) + ' kg</strong><span class="sub-val">' + roundTo(kgToLbs(minHealthyKg), 1).toFixed(1) + ' &ndash; ' + roundTo(kgToLbs(maxHealthyKg), 1).toFixed(1) + ' lbs (BMI 18.5&ndash;24.9)</span></div>' +
+      '</div>' +
+      '<div class="range-visual">' +
+        '<div class="range-label-row"><span>Adult BMI Range Indicator (14 &ndash; 44)</span><span>Your BMI: ' + bmiRounded.toFixed(1) + '</span></div>' +
+        '<div class="range-bar-wrap">' +
+          '<div class="range-bar">' +
+            '<div class="range-seg seg-low" style="width:15%" title="Underweight (&lt;18.5)"></div>' +
+            '<div class="range-seg seg-healthy" style="width:21.67%" title="Normal weight (18.5-24.9)"></div>' +
+            '<div class="range-seg seg-caution" style="width:16.67%" title="Overweight (25-29.9)"></div>' +
+            '<div class="range-seg seg-high" style="width:33.33%" title="Obesity Class I-II (30-39.9)"></div>' +
+            '<div class="range-seg seg-veryhigh" style="width:13.33%" title="Obesity Class III (40+)"></div>' +
+          '</div>' +
+          '<div class="range-marker" style="left:' + markerPos + '%"><div class="range-marker-pin"></div></div>' +
+        '</div>' +
+        '<div class="range-ticks"><span>14</span><span>18.5</span><span>25</span><span>30</span><span>40</span><span>44+</span></div>' +
+      '</div>' +
+      '<div class="result-explanation">' +
+        '<p>' + explanation + '</p>' +
+        '<p>Standard adult BMI categories are intended for adults aged 20 and older and are not intended for children or adolescents.</p>' +
+      '</div>';
+    resEl.classList.add('visible');
+  });
+
+  // ============================================================================
+  // 2. IDEAL WEIGHT CALCULATOR
+  // ============================================================================
+  document.getElementById('form-ideal').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var errEl = document.getElementById('ideal-error');
+    var resEl = document.getElementById('ideal-results');
+    clearError(errEl);
+
+    var heightRes = readHeightCm(
+      document.getElementById('ideal-height-unit'),
+      document.getElementById('ideal-height-cm'),
+      document.getElementById('ideal-height-ft'),
+      document.getElementById('ideal-height-in')
+    );
+    if (!heightRes.ok) { hideResults(resEl); showError(errEl, heightRes.error); return; }
+
+    var gender = document.getElementById('ideal-gender').value;
+    var heightIn = heightRes.cm / CM_PER_IN;
+    var heightM = heightRes.cm / 100;
+
+    // Devine (1974) formula
+    var baseKg = gender === 'male' ? 50.0 : 45.5;
+    var idealKg = baseKg + 2.3 * (heightIn - 60);
+    if (idealKg <= 0) {
+      hideResults(resEl);
+      showError(errEl, 'Height is below the valid range for adult ideal weight estimation formulas.');
+      return;
+    }
+
+    var idealLbs = kgToLbs(idealKg);
+    var minHealthyKg = 18.5 * heightM * heightM;
+    var maxHealthyKg = 24.9 * heightM * heightM;
+    var minHealthyLbs = kgToLbs(minHealthyKg);
+    var maxHealthyLbs = kgToLbs(maxHealthyKg);
+
+    var spanLow = minHealthyKg * 0.85;
+    var spanHigh = maxHealthyKg * 1.15;
+    var spanWidth = spanHigh - spanLow;
+    var lowSegmentWidth = ((minHealthyKg - spanLow) / spanWidth) * 100;
+    var healthySegmentWidth = ((maxHealthyKg - minHealthyKg) / spanWidth) * 100;
+    var highSegmentWidth = ((spanHigh - maxHealthyKg) / spanWidth) * 100;
+    var markerPos = clampPercent(idealKg, spanLow, spanHigh);
+    var shortHeightNote = heightIn < 60
+      ? '<p>Note: The Devine formula was originally developed for heights of 5 feet (152.4 cm) and above, so estimates for shorter heights should be interpreted alongside the BMI 18.5&ndash;24.9 range.</p>'
+      : '';
+
+    resEl.innerHTML =
+      '<div class="results-header">' +
+        '<h4 class="results-title">Ideal Weight Estimation Results</h4>' +
+        '<span class="status-badge badge-info">Devine Estimate &amp; BMI Range</span>' +
+      '</div>' +
+      '<div class="metrics-grid">' +
+        '<div class="metric-box"><small>Estimated Ideal Weight</small><strong>' + roundTo(idealKg, 1).toFixed(1) + ' kg</strong><span class="sub-val">' + roundTo(idealLbs, 1).toFixed(1) + ' lbs (Devine formula)</span></div>' +
+        '<div class="metric-box"><small>Healthy Weight Range (kg)</small><strong>' + roundTo(minHealthyKg, 1).toFixed(1) + ' &ndash; ' + roundTo(maxHealthyKg, 1).toFixed(1) + ' kg</strong><span class="sub-val">Based on BMI 18.5&ndash;24.9</span></div>' +
+        '<div class="metric-box"><small>Healthy Weight Range (lbs)</small><strong>' + roundTo(minHealthyLbs, 1).toFixed(1) + ' &ndash; ' + roundTo(maxHealthyLbs, 1).toFixed(1) + ' lbs</strong><span class="sub-val">Based on BMI 18.5&ndash;24.9</span></div>' +
+      '</div>' +
+      '<div class="range-visual">' +
+        '<div class="range-label-row"><span>Healthy BMI Weight Range vs. Devine Estimate</span><span>Estimate: ' + roundTo(idealKg, 1).toFixed(1) + ' kg</span></div>' +
+        '<div class="range-bar-wrap">' +
+          '<div class="range-bar">' +
+            '<div class="range-seg seg-low" style="width:' + lowSegmentWidth + '%"></div>' +
+            '<div class="range-seg seg-healthy" style="width:' + healthySegmentWidth + '%"></div>' +
+            '<div class="range-seg seg-caution" style="width:' + highSegmentWidth + '%"></div>' +
+          '</div>' +
+          '<div class="range-marker" style="left:' + markerPos + '%"><div class="range-marker-pin"></div></div>' +
+        '</div>' +
+        '<div class="range-ticks"><span>&lt; ' + roundTo(minHealthyKg, 1).toFixed(1) + ' kg</span><span>Healthy: ' + roundTo(minHealthyKg, 1).toFixed(1) + '&ndash;' + roundTo(maxHealthyKg, 1).toFixed(1) + ' kg</span><span>&gt; ' + roundTo(maxHealthyKg, 1).toFixed(1) + ' kg</span></div>' +
+      '</div>' +
+      '<div class="result-explanation">' +
+        '<p>The Devine formula provides a general statistical estimate, not an exact or medically prescribed target weight. Individual factors—such as muscle mass, bone density, frame size, and age—can shift what is healthiest for a specific person.</p>' +
+        shortHeightNote +
+      '</div>';
+    resEl.classList.add('visible');
+  });
+
+  // ============================================================================
+  // 3. BODY FAT PERCENTAGE CALCULATOR (US NAVY METHOD)
+  // ============================================================================
+  document.getElementById('form-bodyfat').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var errEl = document.getElementById('bodyfat-error');
+    var resEl = document.getElementById('bodyfat-results');
+    clearError(errEl);
+
+    var gender = bfGender.value;
+    var isMetric = bfUnit.value === 'metric';
+
+    var ageRes = parsePositiveNumber(document.getElementById('bf-age').value, 'Age');
+    if (!ageRes.ok) { hideResults(resEl); showError(errEl, ageRes.error); return; }
+    if (!Number.isInteger(ageRes.value) || ageRes.value < 18 || ageRes.value > 120) {
+      hideResults(resEl);
+      showError(errEl, 'Please enter a whole-number age between 18 and 120 years for adult US Navy body fat estimation.');
+      return;
+    }
+
+    var wtRes = parsePositiveNumber(document.getElementById('bf-weight').value, 'Weight');
+    if (!wtRes.ok) { hideResults(resEl); showError(errEl, wtRes.error); return; }
+    var weightKg = isMetric ? wtRes.value : lbsToKg(wtRes.value);
+    var weightLbs = isMetric ? kgToLbs(wtRes.value) : wtRes.value;
+    if (weightKg < 20 || weightKg > 450) {
+      hideResults(resEl);
+      showError(errEl, 'Please enter a realistic adult weight between 20 kg and 450 kg (44 lbs to 990 lbs).');
+      return;
+    }
+
+    var heightCm;
+    if (isMetric) {
+      var htRes = parsePositiveNumber(document.getElementById('bf-height-cm').value, 'Height (cm)');
+      if (!htRes.ok) { hideResults(resEl); showError(errEl, htRes.error); return; }
+      heightCm = htRes.value;
+    } else {
+      var htFtin = readHeightCm({ value: 'ftin' }, null, document.getElementById('bf-height-ft'), document.getElementById('bf-height-in'));
+      if (!htFtin.ok) { hideResults(resEl); showError(errEl, htFtin.error); return; }
+      heightCm = htFtin.cm;
+    }
+    if (heightCm < 100 || heightCm > 275) {
+      hideResults(resEl);
+      showError(errEl, 'Please enter a realistic height between 100 cm and 275 cm.');
+      return;
+    }
+
+    var neckRes = parsePositiveNumber(document.getElementById('bf-neck').value, 'Neck circumference');
+    if (!neckRes.ok) { hideResults(resEl); showError(errEl, neckRes.error); return; }
+    var waistRes = parsePositiveNumber(document.getElementById('bf-waist').value, 'Waist / abdomen circumference');
+    if (!waistRes.ok) { hideResults(resEl); showError(errEl, waistRes.error); return; }
+
+    var neckCm = isMetric ? neckRes.value : neckRes.value * CM_PER_IN;
+    var waistCm = isMetric ? waistRes.value : waistRes.value * CM_PER_IN;
+    if (neckCm < 20 || neckCm > 80) {
+      hideResults(resEl);
+      showError(errEl, 'Please enter a realistic neck circumference between 20 cm and 80 cm (8 in to 31 in).');
+      return;
+    }
+    if (waistCm < 40 || waistCm > 250) {
+      hideResults(resEl);
+      showError(errEl, 'Please enter a realistic waist/abdomen circumference between 40 cm and 250 cm (16 in to 98 in).');
+      return;
+    }
+
+    var hipCm = 0;
+    if (gender === 'female') {
+      var hipRes = parsePositiveNumber(document.getElementById('bf-hip').value, 'Hip circumference');
+      if (!hipRes.ok) { hideResults(resEl); showError(errEl, hipRes.error); return; }
+      hipCm = isMetric ? hipRes.value : hipRes.value * CM_PER_IN;
+      if (hipCm < 50 || hipCm > 250) {
+        hideResults(resEl);
+        showError(errEl, 'Please enter a realistic hip circumference between 50 cm and 250 cm (20 in to 98 in).');
+        return;
+      }
+    }
+
+    // US Navy Hodgdon & Beckett (1984) equations in cm using log10
+    var bfp;
+    if (gender === 'male') {
+      var diffMale = waistCm - neckCm;
+      if (diffMale <= 0) {
+        hideResults(resEl);
+        showError(errEl, 'Abdomen circumference must be greater than neck circumference for the US Navy calculation.');
+        return;
+      }
+      var densityMale = 1.0324 - 0.19077 * Math.log10(diffMale) + 0.15456 * Math.log10(heightCm);
+      if (!Number.isFinite(densityMale) || densityMale <= 0) {
+        hideResults(resEl);
+        showError(errEl, 'Measurements produced an invalid calculation. Please check your entered values.');
+        return;
+      }
+      bfp = 495 / densityMale - 450;
+    } else {
+      var diffFemale = waistCm + hipCm - neckCm;
+      if (diffFemale <= 0) {
+        hideResults(resEl);
+        showError(errEl, 'Combined abdomen and hip circumference must be greater than neck circumference.');
+        return;
+      }
+      var densityFemale = 1.29579 - 0.35004 * Math.log10(diffFemale) + 0.22100 * Math.log10(heightCm);
+      if (!Number.isFinite(densityFemale) || densityFemale <= 0) {
+        hideResults(resEl);
+        showError(errEl, 'Measurements produced an invalid calculation. Please check your entered values.');
+        return;
+      }
+      bfp = 495 / densityFemale - 450;
+    }
+
+    if (!Number.isFinite(bfp) || bfp < 2 || bfp > 70) {
+      hideResults(resEl);
+      showError(errEl, 'The entered circumferences produced an implausible result (' + (Number.isFinite(bfp) ? roundTo(bfp, 1) + '%' : 'invalid') + '). Please verify your measurements and units.');
+      return;
+    }
+
+    var bfpRounded = roundTo(bfp, 1);
+    var fatMassKg = weightKg * (bfp / 100);
+    var leanMassKg = weightKg - fatMassKg;
+    var fatMassLbs = weightLbs * (bfp / 100);
+    var leanMassLbs = weightLbs - fatMassLbs;
+
+    var markerPos = clampPercent(bfp, 2, 50);
+    var studyAgeRangeNote = (gender === 'male' && ageRes.value > 56) || (gender === 'female' && ageRes.value > 44)
+      ? '<div class="result-note"><strong>Age-range limitation:</strong> The original US Navy equation study included men aged 18–56 and women aged 18–44. Your age is outside the corresponding study range, so this result is an extrapolation and may be less reliable.</div>'
+      : '';
+
+    resEl.innerHTML =
+      '<div class="results-header">' +
+        '<h4 class="results-title">Estimated Body Fat Percentage (US Navy Method)</h4>' +
+        '<span class="status-badge badge-info">US Navy Estimate</span>' +
+      '</div>' +
+      '<div class="metrics-grid">' +
+        '<div class="metric-box"><small>Estimated Body Fat Percentage (US Navy Method)</small><strong>' + bfpRounded.toFixed(1) + '%</strong><span class="sub-val">' + (gender === 'male' ? 'Male' : 'Female') + ', age ' + Math.round(ageRes.value) + '</span></div>' +
+        '<div class="metric-box"><small>Estimated Fat Mass</small><strong>' + roundTo(fatMassKg, 1).toFixed(1) + ' kg</strong><span class="sub-val">' + roundTo(fatMassLbs, 1).toFixed(1) + ' lbs</span></div>' +
+        '<div class="metric-box"><small>Estimated Lean Body Mass</small><strong>' + roundTo(leanMassKg, 1).toFixed(1) + ' kg</strong><span class="sub-val">' + roundTo(leanMassLbs, 1).toFixed(1) + ' lbs</span></div>' +
+      '</div>' +
+      '<div class="range-visual">' +
+        '<div class="range-label-row"><span>Estimated Body Fat Scale (2% &ndash; 50%)</span><span>Estimate: ' + bfpRounded.toFixed(1) + '%</span></div>' +
+        '<div class="range-bar-wrap">' +
+          '<div class="range-bar">' +
+            '<div class="range-seg seg-neutral" style="width:100%"></div>' +
+          '</div>' +
+          '<div class="range-marker" style="left:' + markerPos + '%"><div class="range-marker-pin"></div></div>' +
+        '</div>' +
+        '<div class="range-ticks"><span>2%</span><span>15%</span><span>25%</span><span>35%</span><span>50%+</span></div>' +
+      '</div>' +
+      '<div class="result-explanation">' +
+        '<p>This figure is an estimation based on body circumference measurements using the US Navy equations, not an exact clinical measurement. Interpretation of body fat percentage varies by age, sex, and the reference standard used.</p>' +
+        '<p>Individual results may differ from DEXA scans, hydrostatic weighing, or other clinical body composition assessments due to differences in body shape and fat distribution.</p>' +
+      '</div>' +
+      studyAgeRangeNote;
+    resEl.classList.add('visible');
+  });
+
+  // ============================================================================
+  // 4. WAIST-TO-HEIGHT RATIO CALCULATOR
+  // ============================================================================
+  document.getElementById('form-whtr').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var errEl = document.getElementById('whtr-error');
+    var resEl = document.getElementById('whtr-results');
+    clearError(errEl);
+
+    var unit = document.getElementById('whtr-unit').value;
+    var waistRes = parsePositiveNumber(document.getElementById('whtr-waist').value, 'Waist circumference');
+    if (!waistRes.ok) { hideResults(resEl); showError(errEl, waistRes.error); return; }
+
+    var heightRes = parsePositiveNumber(document.getElementById('whtr-height').value, 'Height');
+    if (!heightRes.ok) { hideResults(resEl); showError(errEl, heightRes.error); return; }
+
+    var waistCm = unit === 'cm' ? waistRes.value : waistRes.value * CM_PER_IN;
+    var heightCm = unit === 'cm' ? heightRes.value : heightRes.value * CM_PER_IN;
+    if (waistCm < 30 || waistCm > 250) {
+      hideResults(resEl);
+      showError(errEl, 'Please enter a realistic waist circumference between 30 cm and 250 cm (12 in to 98 in).');
+      return;
+    }
+    if (heightCm < 50 || heightCm > 275) {
+      hideResults(resEl);
+      showError(errEl, 'Please enter a realistic height between 50 cm and 275 cm (20 in to 108 in).');
+      return;
+    }
+
+    var ratio = waistRes.value / heightRes.value;
+    if (!Number.isFinite(ratio) || ratio <= 0 || ratio > 1.5) {
+      hideResults(resEl);
+      showError(errEl, 'Please verify that both waist and height are realistic and entered in the same unit.');
+      return;
+    }
+
+    var ratioRounded = roundTo(ratio, 2);
+    var label = '';
+    var badge = 'badge-healthy';
+    var explanation = '';
+    if (ratio < 0.40) {
+      label = 'Very low';
+      badge = 'badge-low';
+      explanation = 'A waist-to-height ratio below 0.40 is lower than the typical adult healthy screening range.';
+    } else if (ratio < 0.50) {
+      label = 'Generally healthy range';
+      badge = 'badge-healthy';
+      explanation = 'A waist-to-height ratio between 0.40 and 0.49 falls within the generally healthy screening range.';
+    } else if (ratio < 0.60) {
+      label = 'Increased health risk';
+      badge = 'badge-caution';
+      explanation = 'A waist-to-height ratio between 0.50 and 0.59 suggests central fat may be elevated relative to height.';
+    } else {
+      label = 'Higher health risk';
+      badge = 'badge-high';
+      explanation = 'A waist-to-height ratio of 0.60 or above indicates higher central fat relative to height in general screening guidelines.';
+    }
+
+    var markerPos = clampPercent(ratio, 0.30, 0.70);
+
+    resEl.innerHTML =
+      '<div class="results-header">' +
+        '<h4 class="results-title">Waist-to-Height Ratio Results</h4>' +
+        '<span class="status-badge ' + badge + '">' + label + '</span>' +
+      '</div>' +
+      '<div class="metrics-grid">' +
+        '<div class="metric-box"><small>Waist-to-Height Ratio</small><strong>' + ratioRounded.toFixed(2) + '</strong><span class="sub-val">Waist &divide; Height</span></div>' +
+        '<div class="metric-box"><small>Screening Indicator</small><strong>' + label + '</strong><span class="sub-val">General Reference Range</span></div>' +
+        '<div class="metric-box"><small>Half-Height Reference</small><strong>' + roundTo(heightRes.value * 0.5, 1).toFixed(1) + ' ' + unit + '</strong><span class="sub-val">0.50 &times; your height</span></div>' +
+      '</div>' +
+      '<div class="range-visual">' +
+        '<div class="range-label-row"><span>Waist-to-Height Ratio Scale (0.30 &ndash; 0.70)</span><span>Ratio: ' + ratioRounded.toFixed(2) + '</span></div>' +
+        '<div class="range-bar-wrap">' +
+          '<div class="range-bar">' +
+            '<div class="range-seg seg-low" style="width:25%"></div>' +
+            '<div class="range-seg seg-healthy" style="width:25%"></div>' +
+            '<div class="range-seg seg-caution" style="width:25%"></div>' +
+            '<div class="range-seg seg-high" style="width:25%"></div>' +
+          '</div>' +
+          '<div class="range-marker" style="left:' + markerPos + '%"><div class="range-marker-pin"></div></div>' +
+        '</div>' +
+        '<div class="range-ticks"><span>0.30</span><span>0.40</span><span>0.50</span><span>0.60</span><span>0.70</span></div>' +
+      '</div>' +
+      '<div class="result-explanation"><p>' + explanation + ' This ratio is a general screening indicator, not a medical diagnosis.</p></div>';
+    resEl.classList.add('visible');
+  });
+
+  // ============================================================================
+  // 5. WAIST-TO-HIP RATIO CALCULATOR
+  // ============================================================================
+  document.getElementById('form-whr').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var errEl = document.getElementById('whr-error');
+    var resEl = document.getElementById('whr-results');
+    clearError(errEl);
+
+    var gender = document.getElementById('whr-gender').value;
+    var unit = document.getElementById('whr-unit').value;
+    var waistRes = parsePositiveNumber(document.getElementById('whr-waist').value, 'Waist circumference');
+    if (!waistRes.ok) { hideResults(resEl); showError(errEl, waistRes.error); return; }
+
+    var hipRes = parsePositiveNumber(document.getElementById('whr-hip').value, 'Hip circumference');
+    if (!hipRes.ok) { hideResults(resEl); showError(errEl, hipRes.error); return; }
+
+    var waistCm = unit === 'cm' ? waistRes.value : waistRes.value * CM_PER_IN;
+    var hipCm = unit === 'cm' ? hipRes.value : hipRes.value * CM_PER_IN;
+    if (waistCm < 30 || waistCm > 250) {
+      hideResults(resEl);
+      showError(errEl, 'Please enter a realistic waist circumference between 30 cm and 250 cm (12 in to 98 in).');
+      return;
+    }
+    if (hipCm < 50 || hipCm > 250) {
+      hideResults(resEl);
+      showError(errEl, 'Please enter a realistic hip circumference between 50 cm and 250 cm (20 in to 98 in).');
+      return;
+    }
+
+    var ratio = waistRes.value / hipRes.value;
+    if (!Number.isFinite(ratio) || ratio <= 0 || ratio > 2.0) {
+      hideResults(resEl);
+      showError(errEl, 'Please verify that both waist and hip measurements are realistic and entered in the same unit.');
+      return;
+    }
+
+    var ratioRounded = roundTo(ratio, 2);
+    var threshold = gender === 'male' ? 0.90 : 0.85;
+    var isLower = ratio < threshold;
+    var label = isLower ? 'Generally lower risk' : 'May indicate increased risk';
+    var badge = isLower ? 'badge-healthy' : 'badge-caution';
+    var explanation = gender === 'male'
+      ? (isLower
+          ? 'For men, a waist-to-hip ratio below 0.90 falls below the WHO general screening threshold.'
+          : 'For men, a waist-to-hip ratio of 0.90 or above meets or exceeds the WHO general screening threshold.')
+      : (isLower
+          ? 'For women, a waist-to-hip ratio below 0.85 falls below the WHO general screening threshold.'
+          : 'For women, a waist-to-hip ratio of 0.85 or above meets or exceeds the WHO general screening threshold.');
+
+    var markerPos = clampPercent(ratio, 0.65, 1.15);
+
+    resEl.innerHTML =
+      '<div class="results-header">' +
+        '<h4 class="results-title">Waist-to-Hip Ratio Results</h4>' +
+        '<span class="status-badge ' + badge + '">' + label + '</span>' +
+      '</div>' +
+      '<div class="metrics-grid">' +
+        '<div class="metric-box"><small>Waist-to-Hip Ratio</small><strong>' + ratioRounded.toFixed(2) + '</strong><span class="sub-val">Waist &divide; Hip</span></div>' +
+        '<div class="metric-box"><small>Screening Indicator</small><strong>' + label + '</strong><span class="sub-val">' + (gender === 'male' ? 'Men' : 'Women') + ' Reference</span></div>' +
+        '<div class="metric-box"><small>WHO Reference Threshold</small><strong>&lt; ' + threshold.toFixed(2) + '</strong><span class="sub-val">Lower-risk screening guideline</span></div>' +
+      '</div>' +
+      '<div class="range-visual">' +
+        '<div class="range-label-row"><span>Waist-to-Hip Ratio Indicator (0.65 &ndash; 1.15)</span><span>Ratio: ' + ratioRounded.toFixed(2) + '</span></div>' +
+        '<div class="range-bar-wrap">' +
+          '<div class="range-bar">' +
+            '<div class="range-seg seg-healthy" style="width:' + (gender === 'male' ? '50%' : '40%') + '"></div>' +
+            '<div class="range-seg seg-caution" style="width:' + (gender === 'male' ? '50%' : '60%') + '"></div>' +
+          '</div>' +
+          '<div class="range-marker" style="left:' + markerPos + '%"><div class="range-marker-pin"></div></div>' +
+        '</div>' +
+        '<div class="range-ticks"><span>0.65</span><span>Threshold (' + threshold.toFixed(2) + ')</span><span>1.15</span></div>' +
+      '</div>' +
+      '<div class="result-explanation"><p>' + explanation + ' Screening thresholds are general reference indicators and not a medical diagnosis.</p></div>';
+    resEl.classList.add('visible');
+  });
+
+  // ============================================================================
+  // RESET BUTTONS
+  // ============================================================================
+  document.querySelectorAll('[data-reset]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var key = btn.getAttribute('data-reset');
+      var form = document.getElementById('form-' + key);
+      var errEl = document.getElementById(key + '-error');
+      var resEl = document.getElementById(key + '-results');
+      form.reset();
+      clearError(errEl);
+      hideResults(resEl);
+
+      if (key === 'bmi') {
+        document.getElementById('bmi-height-cm-wrap').style.display = 'block';
+        document.getElementById('bmi-height-ftin-wrap').style.display = 'none';
+        document.getElementById('bmi-weight').placeholder = 'e.g. 70';
+      } else if (key === 'ideal') {
+        document.getElementById('ideal-height-cm-wrap').style.display = 'block';
+        document.getElementById('ideal-height-ftin-wrap').style.display = 'none';
+      } else if (key === 'bodyfat') {
+        updateBfVisibility();
+        updateBfUnits();
+      } else if (key === 'whtr') {
+        document.querySelectorAll('.whtr-unit-label').forEach(function (el) { el.textContent = 'cm'; });
+        document.getElementById('whtr-waist').placeholder = 'e.g. 82';
+        document.getElementById('whtr-height').placeholder = 'e.g. 175';
+      } else if (key === 'whr') {
+        document.querySelectorAll('.whr-unit-label').forEach(function (el) { el.textContent = 'cm'; });
+        document.getElementById('whr-waist').placeholder = 'e.g. 84';
+        document.getElementById('whr-hip').placeholder = 'e.g. 98';
+      }
+    });
+  });
+
+  // Initialize dynamic states
+  updateBfVisibility();
+  updateBfUnits();
+})();
+</script>
+</body>
+</html>
