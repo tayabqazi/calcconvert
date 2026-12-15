@@ -3,14 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%231769e0%27/%3E%3Ctext x=%2732%27 y=%2744%27 font-family=%27Arial,sans-serif%27 font-size=%2740%27 font-weight=%27700%27 text-anchor=%27middle%27 fill=%27white%27%3EC%3C/text%3E%3C/svg%3E">
-<meta name="description" content="Build chemical formulas interactively using all 118 elements of the periodic table, set atom quantities and ionic charges, and inspect element breakdowns.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231769e0'/%3E%3Cpath d='M25 12h14v4h-3v13l13 21c2 3 0 6-4 6H19c-4 0-6-3-4-6l13-21V16h-3z' fill='white'/%3E%3Cpath d='M22 43h20l6 9H16z' fill='%232dd4bf'/%3E%3Ccircle cx='27' cy='39' r='2' fill='%231769e0'/%3E%3Ccircle cx='36' cy='47' r='2' fill='%231769e0'/%3E%3C/svg%3E">
+<meta name="description" content="Build chemical formulas interactively using all 118 elements of the periodic table, edit atom quantities, and work with grouped chemical formulas.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://calcconvert.tayabqazi.workers.dev/interactive-chemical-formula-builder.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Interactive Chemical Formula Builder | CalcConvert">
-<meta property="og:description" content="Build chemical formulas interactively from the periodic table with live formula preview, ionic charge calculation, and element breakdown.">
+<meta property="og:description" content="Build chemical formulas interactively from the periodic table, edit atom quantities, and work with grouped chemical formulas.">
 <meta property="og:url" content="https://calcconvert.tayabqazi.workers.dev/interactive-chemical-formula-builder.html">
 <meta property="og:site_name" content="CalcConvert">
 <title>Interactive Chemical Formula Builder | CalcConvert</title>
@@ -43,20 +42,10 @@ input:focus,select:focus{outline:2px solid #bfdbfe;border-color:#1769e0}
 .legend-swatch{width:11px;height:11px;border-radius:3px;border:1px solid rgba(15,23,42,.15);flex-shrink:0}
 .periodic-scroll{width:100%;overflow-x:auto;padding-bottom:6px;-webkit-overflow-scrolling:touch}
 .periodic-grid{display:grid;grid-template-columns:repeat(18,minmax(48px,1fr));gap:4px;min-width:920px}
-.formula-tools-row{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(320px,1fr);gap:14px;align-items:stretch;margin:14px 0 2px}
-.bracket-toolbar{display:flex;align-items:center;align-content:center;flex-wrap:wrap;gap:9px;margin:0;padding:14px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;min-width:0}
-.bracket-toolbar-label{font-size:14px;font-weight:bold;color:#202b3c}
-.bracket-btn{min-width:48px;padding:8px 13px;border:1px solid #93c5fd;border-radius:6px;background:#eff6ff;color:#1d4ed8;font-size:16px;font-weight:bold;cursor:pointer;font-family:inherit}
-.bracket-btn:hover,.bracket-btn:focus-visible{background:#dbeafe;border-color:#1769e0;outline:2px solid #bfdbfe;outline-offset:1px}
-.bracket-toolbar-hint{flex-basis:100%;font-size:12px;color:#64748b}
-.group-multiplier-tools{display:flex;align-items:end;align-content:center;flex-wrap:wrap;gap:9px;margin:0;padding:14px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;min-width:0}
-.group-multiplier-field{width:100px}
-.group-multiplier-field label{font-size:14px;margin-bottom:6px}
-.group-multiplier-field input{padding:11px 12px;font-size:15px}
-.group-multiplier-btn{padding:11px 16px;border:0;border-radius:7px;background:#1769e0;color:#fff;font-size:15px;font-weight:bold;cursor:pointer;font-family:inherit;min-height:43px}
-.group-multiplier-btn:hover,.group-multiplier-btn:focus-visible{background:#1055bd;outline:2px solid #bfdbfe;outline-offset:2px}
-.group-multiplier-hint{flex-basis:100%;font-size:12px;color:#64748b}
-@media(max-width:760px){.formula-tools-row{grid-template-columns:1fr}.group-multiplier-tools{align-items:end}}
+.bracket-row{display:flex;justify-content:flex-end;gap:4px;margin-top:8px}
+.bracket-btn{display:flex;align-items:center;justify-content:center;min-width:54px;min-height:54px;padding:4px 6px;border:1px solid rgba(15,23,42,.12);border-radius:6px;cursor:pointer;background:#f8fafc;color:#0f172a;font-size:15px;font-weight:bold;text-align:center;transition:transform .1s ease,box-shadow .15s ease,border-color .15s ease;font-family:inherit}
+.bracket-btn:hover{transform:translateY(-1px);box-shadow:0 2px 6px rgba(15,23,42,.12);border-color:#1769e0;z-index:2}
+.bracket-btn:focus-visible{outline:2px solid #1769e0;outline-offset:1px;z-index:2}
 .faq-list details{padding:13px 0;border-bottom:1px solid #e2e8f0}
 .faq-list details:last-child{border-bottom:0}
 .faq-list summary{font-weight:bold;color:#202b3c;cursor:pointer}
@@ -98,34 +87,34 @@ input:focus,select:focus{outline:2px solid #bfdbfe;border-color:#1769e0}
 .controls-panel{background:#f8fafc;border:1px solid #e2e8f0;border-radius:9px;padding:18px}
 .controls-panel h3{margin:0 0 12px;font-size:17px;color:#1769e0}
 .selected-banner{background:#eff6ff;border:1px solid #bfdbfe;color:#1d4ed8;border-radius:7px;padding:10px 12px;font-size:14px;font-weight:bold;margin-bottom:14px}
-.control-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
-.custom-charge-wrap{margin-bottom:14px;display:none}
-.custom-charge-wrap.visible{display:block}
+.control-row{margin-bottom:14px}
+.control-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.control-actions .btn-primary{width:100%;padding:11px 14px;text-align:center}
 .control-error{display:none;margin-top:10px;padding:9px 12px;border-radius:7px;background:#fef2f2;color:#b91c1c;font-size:13px;border:1px solid #fecaca}
 
-/* Live Formula Preview & Summary */
-.formula-preview-box{background:#eff6ff;border:1px solid #bfdbfe;border-radius:9px;padding:18px;margin-bottom:16px}
-.formula-preview-box label{color:#1d4ed8;margin-bottom:8px}
-.formula-input{font-size:26px;font-weight:bold;color:#1d4ed8;background:#fff;border:1px solid #93c5fd;padding:12px 14px;letter-spacing:.02em}
-.formula-error{display:none;margin-top:12px;padding:11px 13px;border-radius:7px;background:#fef2f2;color:#b91c1c;font-size:14px;border:1px solid #fecaca}
+/* Compact Floating Formula Panel */
+.floating-formula-panel{position:fixed;right:16px;bottom:16px;z-index:1000;width:min(240px,calc(100vw - 24px));background:#fff;border:1px solid #bfdbfe;border-radius:10px;padding:10px 12px;box-shadow:0 4px 18px rgba(15,23,42,.14);display:flex;flex-direction:column;gap:8px}
+.floating-formula-panel .formula-input{font-size:18px;font-weight:bold;color:#1d4ed8;background:#fff;border:1px solid #93c5fd;padding:8px 10px;letter-spacing:.02em;border-radius:7px}
+.floating-formula-panel .btn-primary{width:100%;padding:9px 12px;font-size:14px}
+.floating-formula-panel .formula-error{display:none;margin:0;padding:7px 9px;border-radius:6px;background:#fef2f2;color:#b91c1c;font-size:12px;border:1px solid #fecaca;line-height:1.35}
 
-.summary-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}
-.summary-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:12px 14px}
-.summary-box small{display:block;font-size:12px;color:#64748b;margin-bottom:3px}
-.summary-box strong{font-size:18px;color:#202b3c;overflow-wrap:anywhere}
 
-/* Breakdown Table */
-.table-wrap{width:100%;overflow-x:auto;margin-top:10px}
-table{width:100%;border-collapse:collapse;min-width:540px}
-th,td{padding:10px 12px;border-bottom:1px solid #e2e8f0;text-align:right;font-size:14px}
-th{background:#f1f5f9;color:#334155}
-th:first-child,td:first-child{text-align:left}
-.empty-state{padding:18px;text-align:center;color:#64748b;background:#f8fafc;border:1px dashed #cbd5e1;border-radius:8px;font-size:14px}
-
-/* Web Search Section */
-.web-search-box{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:9px;padding:16px 18px}
-.web-search-info p{margin:0;font-size:14px;color:#475569}
-.web-search-query{font-family:monospace;font-size:13px;color:#1d4ed8;background:#eff6ff;padding:2px 7px;border-radius:4px;border:1px solid #bfdbfe}
+/* Formula breakdown table */
+.breakdown-intro{color:#526174;font-size:14px;margin:-5px 0 16px}
+.breakdown-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 16px}
+.breakdown-stat{background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;padding:12px 14px}
+.breakdown-stat span{display:block;color:#475569;font-size:12px;font-weight:bold}
+.breakdown-stat strong{display:block;color:#1d4ed8;font-size:21px;margin-top:2px;overflow-wrap:anywhere}
+.breakdown-stat small{color:#64748b;font-size:11px}
+.breakdown-table-wrap{width:100%;overflow-x:auto}
+.breakdown-table{width:100%;border-collapse:collapse;font-size:14px;text-align:left}
+.breakdown-table th,.breakdown-table td{padding:10px 12px;border-bottom:1px solid #e2e8f0;white-space:nowrap}
+.breakdown-table thead th{background:#f1f5f9;color:#334155;font-size:12px}
+.breakdown-table tbody tr:hover{background:#f8fafc}
+.breakdown-table tfoot th{background:#f8fafc;color:#202b3c}
+.breakdown-empty{text-align:center;color:#64748b;white-space:normal!important;padding:20px!important}
+.breakdown-note{font-size:12px!important;color:#64748b!important;margin:12px 0 0!important}
+@media(max-width:600px){.breakdown-summary{grid-template-columns:1fr 1fr}.breakdown-stat{padding:10px}.breakdown-stat strong{font-size:18px}.breakdown-table{font-size:12px}.breakdown-table th,.breakdown-table td{padding:8px}}
 
 /* Info & Scientific Note */
 .info p{color:#475569;font-size:14px;margin:6px 0 12px}
@@ -136,23 +125,22 @@ th:first-child,td:first-child{text-align:left}
 .scientific-note p{margin:0 0 8px;color:#78350f;font-size:14px}
 .scientific-note ul{margin:0;color:#78350f}
 
-footer{background:#202b3c;color:#fff;text-align:center;padding:28px 15px;margin-top:45px}
+footer{background:#202b3c;color:#fff;text-align:center;padding:28px 15px 115px;margin-top:45px}
 footer p{color:#d1d8e2;font-size:14px}
 footer a{color:#dce4f0;text-decoration:none;margin:0 8px;font-size:14px}
 footer a:hover{text-decoration:underline}
 
 @media(max-width:860px){
   .element-workspace{grid-template-columns:1fr}
-  .summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:600px){
   .container{margin:22px auto}
   .intro h1{font-size:25px}
   .card,.info{padding:18px}
-  .control-row{grid-template-columns:1fr}
-  .formula-input{font-size:22px}
-  .summary-grid{grid-template-columns:1fr 1fr}
-  .web-search-box{flex-direction:column;align-items:stretch}
+  .control-actions{grid-template-columns:1fr 1fr}
+  .floating-formula-panel{right:10px;bottom:10px;width:min(210px,calc(100vw - 20px));padding:8px 10px;gap:6px}
+  .floating-formula-panel .formula-input{font-size:16px;padding:7px 9px}
+  .floating-formula-panel .btn-primary{font-size:13px;padding:8px 10px}
 }
 </style>
 </head>
@@ -165,7 +153,7 @@ footer a:hover{text-decoration:underline}
 <main class="container">
   <section class="intro">
     <h1>Interactive Chemical Formula Builder</h1>
-    <p>Select elements from the periodic table to add them immediately, set atom quantities and ionic charges, or type and edit chemical formulas directly with live element breakdown.</p>
+    <p>Select elements from the periodic table, adjust atom quantities, or type and edit chemical formulas directly. The builder supports grouped formulas, bracket editing, and formula validation.</p>
   </section>
 
   <section class="card" aria-labelledby="periodic-heading">
@@ -187,23 +175,10 @@ footer a:hover{text-decoration:underline}
       <div class="periodic-grid" id="periodicGrid"></div>
     </div>
 
-    <div class="formula-tools-row">
-      <div class="bracket-toolbar" role="group" aria-label="Insert formula brackets">
-        <span class="bracket-toolbar-label">Insert brackets:</span>
-        <button type="button" class="bracket-btn" data-open="(" data-close=")" aria-label="Insert round brackets">( )</button>
-        <button type="button" class="bracket-btn" data-open="[" data-close="]" aria-label="Insert square brackets">[ ]</button>
-        <button type="button" class="bracket-btn" data-open="{" data-close="}" aria-label="Insert curly brackets">{ }</button>
-        <span class="bracket-toolbar-hint">Click to insert a pair at the formula cursor; selected text will be wrapped.</span>
-      </div>
-      <div class="group-multiplier-tools" role="group" aria-label="Set bracket group multiplier">
-        <div class="group-multiplier-field">
-          <label for="groupMultiplierInput">Group multiplier</label>
-          <input id="groupMultiplierInput" type="number" min="1" step="1" value="2" inputmode="numeric">
-        </div>
-        <button type="button" class="group-multiplier-btn" id="applyGroupMultiplierBtn">Apply to selected group</button>
-        <span class="group-multiplier-hint">Place the cursor inside a bracket group, enter its multiplier, then apply.</span>
-        <div class="control-error" id="groupMultiplierError" role="alert"></div>
-      </div>
+    <div class="bracket-row" role="group" aria-label="Insert formula brackets">
+      <button type="button" class="bracket-btn" data-open="(" data-close=")" aria-label="Insert round brackets">( )</button>
+      <button type="button" class="bracket-btn" data-open="[" data-close="]" aria-label="Insert square brackets">[ ]</button>
+      <button type="button" class="bracket-btn" data-open="{" data-close="}" aria-label="Insert curly brackets">{ }</button>
     </div>
 
     <div class="element-workspace">
@@ -251,109 +226,46 @@ footer a:hover{text-decoration:underline}
       </div>
 
       <div class="controls-panel">
-        <h3>Update Element Quantity &amp; Charge</h3>
+        <h3>Update Element Quantity</h3>
         <div class="selected-banner" id="selectedBanner">Selected Element: H – Hydrogen</div>
         <div class="control-row">
-          <div>
-            <label for="atomQuantity">Number of Atoms</label>
-            <input id="atomQuantity" type="number" min="1" step="1" value="1" inputmode="numeric">
-          </div>
-          <div>
-            <label for="ionicCharge">Ionic Charge (per atom)</label>
-            <select id="ionicCharge">
-              <option value="0" selected>0 (Neutral)</option>
-              <option value="1">+1</option>
-              <option value="2">+2</option>
-              <option value="3">+3</option>
-              <option value="4">+4</option>
-              <option value="5">+5</option>
-              <option value="6">+6</option>
-              <option value="-1">-1</option>
-              <option value="-2">-2</option>
-              <option value="-3">-3</option>
-              <option value="-4">-4</option>
-              <option value="-5">-5</option>
-              <option value="-6">-6</option>
-              <option value="custom">Custom...</option>
-            </select>
-          </div>
+          <label for="atomQuantity">Number of Atoms</label>
+          <input id="atomQuantity" type="number" min="1" step="1" value="1" inputmode="numeric">
         </div>
-        <div class="custom-charge-wrap" id="customChargeWrap">
-          <label for="customChargeInput">Custom Ionic Charge (whole number, e.g. -7 or +7)</label>
-          <input id="customChargeInput" type="number" step="1" value="0" inputmode="numeric">
+        <div class="control-actions">
+          <button type="button" class="btn-primary" id="applyGroupMultiplierBtn">Group Multiplier</button>
+          <button type="button" class="btn-primary" id="addElementBtn">Update Element</button>
         </div>
-        <button type="button" class="btn-primary" id="addElementBtn">Update Element in Formula</button>
         <div class="control-error" id="controlError" role="alert"></div>
       </div>
     </div>
   </section>
 
-  <section class="card" aria-labelledby="preview-heading">
-    <h2 id="preview-heading">2. Live Formula Preview &amp; Element Breakdown</h2>
-    <div class="formula-preview-box">
-      <label for="formulaInput">Chemical Formula (editable with keyboard)</label>
-      <input id="formulaInput" class="formula-input" type="text" placeholder="e.g. H₂O, Ca(OH)₂, Al₂(SO₄)₃, K₄[Fe(CN)₆]" autocomplete="off" spellcheck="false">
-      <p class="hint">Click elements above to add them immediately, or type and edit directly using Backspace, Delete, parentheses ( ), square brackets [ ], curly brackets { }, and numbers or Unicode subscripts.</p>
-      <div class="formula-error" id="formulaError" role="alert"></div>
+  <section class="card breakdown-card" aria-labelledby="breakdown-heading" aria-live="polite">
+    <h2 id="breakdown-heading">2. Formula Breakdown</h2>
+    <p class="breakdown-intro">Enter or build a chemical formula to see the number of atoms of each element and its contribution to the formula mass.</p>
+    <div class="breakdown-summary">
+      <div class="breakdown-stat"><span>Total Atoms</span><strong id="totalAtomCount">—</strong></div>
+      <div class="breakdown-stat"><span>Relative Formula Mass</span><strong id="formulaMass">—</strong><small>u (atomic mass units)</small></div>
     </div>
-
-    <div class="summary-grid" aria-live="polite">
-      <div class="summary-box">
-        <small>Formula</small>
-        <strong id="summaryFormula">—</strong>
-      </div>
-      <div class="summary-box">
-        <small>Different Elements</small>
-        <strong id="summaryElements">0</strong>
-      </div>
-      <div class="summary-box">
-        <small>Total Atoms</small>
-        <strong id="summaryAtoms">0</strong>
-      </div>
-      <div class="summary-box">
-        <small>Overall Charge</small>
-        <strong id="summaryCharge">0</strong>
-      </div>
-    </div>
-
-    <h3>Element Breakdown</h3>
-    <div class="table-wrap" id="tableWrap" style="display:none">
-      <table>
-        <thead>
-          <tr>
-            <th>Element</th>
-            <th>Atoms</th>
-            <th>Atomic Mass (u)</th>
-            <th>Ionic Charge</th>
-            <th>Charge Contribution</th>
-          </tr>
-        </thead>
-        <tbody id="breakdownBody"></tbody>
+    <div class="breakdown-table-wrap">
+      <table class="breakdown-table">
+        <thead><tr><th scope="col">Element</th><th scope="col">Atomic Mass (u)</th><th scope="col">Atom Count</th><th scope="col">Mass Contribution (u)</th></tr></thead>
+        <tbody id="breakdownBody"><tr><td colspan="4" class="breakdown-empty">Your element-wise breakdown will appear here when you enter a valid formula.</td></tr></tbody>
+        <tfoot><tr><th scope="row" colspan="2">Total</th><th id="breakdownTotalAtoms">—</th><th id="breakdownTotalMass">—</th></tr></tfoot>
       </table>
     </div>
-    <div class="empty-state" id="emptyBreakdown">Click any element in the periodic table or enter a valid chemical formula above to view the element breakdown.</div>
-  </section>
-
-  <section class="card" aria-labelledby="search-heading">
-    <h2 id="search-heading">3. Search this compound on Web</h2>
-    <div class="web-search-box">
-      <div class="web-search-info">
-        <p>Search Google in a new tab for the current formula: <span class="web-search-query" id="webSearchPreview">Enter a formula first</span></p>
-      </div>
-      <a id="webSearchBtn" class="btn-primary disabled" href="https://www.google.com/" target="_blank" rel="noopener noreferrer" aria-disabled="true">Search this compound on Web</a>
-    </div>
+    <p class="breakdown-note">Calculated using the atomic masses listed in this tool. Values are educational estimates; isotopic composition and actual sample conditions can affect measured molar mass.</p>
   </section>
 
   <section class="info">
     <h2>How to Use the Formula Builder</h2>
-    <p>Click any element in the periodic table to view its atomic details, electron configuration, shell distribution, valency, and oxidation states—and to add it immediately to the formula with quantity 1 and neutral charge. To change an element's atom count or ionic charge, adjust the controls and click <strong>Update Element in Formula</strong>.</p>
+    <p>Click any element in the periodic table to view its atomic details, electron configuration, shell distribution, valency, and oxidation states—and to add it to the formula with quantity 1. To change the selected element's atom count, adjust the <strong>Number of Atoms</strong> control and click <strong>Update Element</strong>.</p>
     <h3>Understanding the Concepts</h3>
     <ul>
       <li><strong>Periodic Table:</strong> Organizes all 118 recognized chemical elements by increasing atomic number into groups and periods with shared chemical characteristics.</li>
       <li><strong>Element Symbol:</strong> A one- or two-letter abbreviation (such as H for Hydrogen or Na for Sodium) that uniquely identifies an element.</li>
       <li><strong>Atom Quantities:</strong> Subscripts after an element symbol or bracketed group show how many atoms of that element or group appear in the formula. When the count is 1, no subscript is shown.</li>
-      <li><strong>Ionic Charges:</strong> User-selected positive or negative charges per atom (such as Na⁺, Ca²⁺, Cl⁻, or O²⁻). Each element's charge contribution equals <em>atom quantity × selected charge per atom</em>.</li>
-      <li><strong>Overall Ionic Charge:</strong> The sum of all element charge contributions. When the net charge is non-zero, it is shown as a superscript at the end of the formula; when zero, no charge suffix is displayed.</li>
       <li><strong>Direct Keyboard Editing:</strong> You can type or edit any formula directly in the preview box—including grouped and nested formulas using ( ), [ ], and { } such as Ca(OH)₂, Al₂(SO₄)₃, and K₄[Fe(CN)₆]—using Backspace, Delete, standard digits, or Unicode subscripts.</li>
     </ul>
 
@@ -361,12 +273,10 @@ footer a:hover{text-decoration:underline}
     <div class="faq-list">
       <details><summary>How do I add an element to a chemical formula?</summary><p>Click an element in the periodic table. If it is not already in the formula, it is inserted at the formula cursor (or at the end if no cursor position is available). The live preview and element breakdown update automatically. Clicking an element that is already present selects it without adding a duplicate.</p></details>
       <details><summary>How do I create a formula using parentheses, square brackets, or curly brackets?</summary><p>Place the cursor in the formula field and click the matching bracket button: ( ), [ ], or { }. The opening and closing brackets are inserted together, and the cursor is placed between them. You can then click elements in the periodic table or type their symbols inside the brackets. Groups can be nested, for example K₄[Fe(CN)₆].</p></details>
-      <details><summary>What is the difference between an element subscript and a group multiplier?</summary><p>An element subscript applies only to the element immediately before it: HO₂ means one hydrogen atom and two oxygen atoms. A number after a closing bracket multiplies every atom inside that group: (HO)₂ means two H atoms and two O atoms. To apply a group multiplier with this tool, place the formula cursor inside the relevant group, enter the multiplier in the Group multiplier field, and click Apply to selected group.</p></details>
-      <details><summary>How do I make Ca(HO)₂ instead of Ca(HO₂)?</summary><p>Build or type Ca(HO), place the cursor between H and O or elsewhere inside the parentheses, enter 2 in Group multiplier, and click Apply to selected group. The tool adds the subscript after the closing parenthesis, producing Ca(HO)₂. Do not use the Number of Atoms control for this operation; that control changes the selected element's total atom count.</p></details>
+      <details><summary>What is the difference between an element quantity and a group multiplier?</summary><p>The Number of Atoms control changes the quantity of the selected element. A group multiplier applies to every atom inside a bracketed group. To apply one, place the formula cursor inside the relevant group, enter the multiplier in the Number of Atoms control, and click <strong>Group Multiplier</strong>. For example, (HO) with a group multiplier of 2 becomes (HO)₂.</p></details>
+      <details><summary>How do I make Ca(HO)₂ instead of Ca(HO₂)?</summary><p>Build or type Ca(HO), place the formula cursor inside the parentheses, enter 2 in the Number of Atoms control, and click <strong>Group Multiplier</strong>. The tool places the subscript after the closing parenthesis, producing Ca(HO)₂. Use <strong>Update Element</strong> when you want to change an individual element quantity.</p></details>
       <details><summary>Why does the formula show an error while I am still typing?</summary><p>The formula is validated as you type. A temporarily incomplete expression—such as an opening bracket without its closing bracket—may show an error until you finish it. Your text is kept; the tool does not silently replace or discard an incomplete formula. Complete the matching bracket and check that every element symbol is valid.</p></details>
-      <details><summary>How are atom totals and molar-mass-related values calculated?</summary><p>The breakdown counts each element after applying all group multipliers. For example, in Al₂(SO₄)₃ the totals are Al = 2, S = 3, and O = 12. The total atom count is the sum of these element counts. Atomic masses shown are standard element values used for educational reference; the displayed breakdown is not a substitute for laboratory measurement.</p></details>
-      <details><summary>How does the ionic charge calculation work?</summary><p>The selected charge is treated as a user-entered charge per atom for that element. Its contribution is calculated as element atom count multiplied by the selected charge. The overall charge is the sum of the contributions. These selections are educational inputs and are not automatically inferred from chemical bonding rules.</p></details>
-      <details><summary>Does a valid formula mean that the compound exists?</summary><p>No. The tool checks formula syntax and counts atoms, but it does not verify chemical stability, bonding, synthesis, experimental evidence, or whether a compound can exist under particular conditions. A syntactically valid formula and a balanced charge do not prove that a real compound exists.</p></details>
+      <details><summary>Does a valid formula mean that the compound exists?</summary><p>No. The tool checks formula syntax and element symbols, but it does not verify chemical stability, bonding, synthesis, experimental evidence, or whether a compound can exist under particular conditions.</p></details>
       <details><summary>Which elements are supported?</summary><p>The periodic table includes all 118 elements currently recognized by IUPAC. Some properties for very heavy or short-lived elements are predicted or uncertain and are labelled accordingly in the element information panel.</p></details>
       <details><summary>Can I edit the formula manually?</summary><p>Yes. You can type directly in the formula field, move the cursor, select text, and use standard keyboard editing. The tool attempts to preserve the formula text and bracket structure when updating an element. For a group multiplier, use the separate Group multiplier control so the number is placed after the closing bracket rather than after the last element.</p></details>
     </div>
@@ -377,12 +287,16 @@ footer a:hover{text-decoration:underline}
       <ul>
         <li>The tool recognizes the 118 currently recognized elements.</li>
         <li>Formula syntax validation does not establish chemical existence.</li>
-        <li>Charge balance alone does not prove that a compound exists.</li>
-        <li>User-selected ionic charges are educational inputs, not verified predictions of chemical behaviour.</li>
       </ul>
     </div>
   </section>
 </main>
+
+<aside class="floating-formula-panel" aria-label="Chemical Formula">
+  <input id="formulaInput" class="formula-input" type="text" placeholder="e.g. H₂O, Ca(OH)₂" autocomplete="off" spellcheck="false" aria-label="Chemical Formula">
+  <div class="formula-error" id="formulaError" role="alert"></div>
+  <a id="webSearchBtn" class="btn-primary disabled" href="https://www.google.com/" target="_blank" rel="noopener noreferrer" aria-disabled="true">Search this compound on Web</a>
+</aside>
 
 <footer>
   <div class="logo" style="color:white">CalcConvert</div>
@@ -886,8 +800,6 @@ footer a:hover{text-decoration:underline}
 
   // Application state
   let selectedSymbol = 'H';
-  // Map of symbol -> selected charge per atom
-  let chargeSelections = Object.create(null);
 
   // DOM references
   const periodicGrid = document.getElementById('periodicGrid');
@@ -903,24 +815,11 @@ footer a:hover{text-decoration:underline}
   const infoUncertainty = document.getElementById('infoUncertainty');
   const selectedBanner = document.getElementById('selectedBanner');
   const atomQuantityInput = document.getElementById('atomQuantity');
-  const ionicChargeSelect = document.getElementById('ionicCharge');
-  const customChargeWrap = document.getElementById('customChargeWrap');
-  const customChargeInput = document.getElementById('customChargeInput');
   const addElementBtn = document.getElementById('addElementBtn');
   const controlError = document.getElementById('controlError');
   const formulaInput = document.getElementById('formulaInput');
-  const groupMultiplierInput = document.getElementById('groupMultiplierInput');
   const applyGroupMultiplierBtn = document.getElementById('applyGroupMultiplierBtn');
-  const groupMultiplierError = document.getElementById('groupMultiplierError');
   const formulaError = document.getElementById('formulaError');
-  const summaryFormula = document.getElementById('summaryFormula');
-  const summaryElements = document.getElementById('summaryElements');
-  const summaryAtoms = document.getElementById('summaryAtoms');
-  const summaryCharge = document.getElementById('summaryCharge');
-  const tableWrap = document.getElementById('tableWrap');
-  const breakdownBody = document.getElementById('breakdownBody');
-  const emptyBreakdown = document.getElementById('emptyBreakdown');
-  const webSearchPreview = document.getElementById('webSearchPreview');
   const webSearchBtn = document.getElementById('webSearchBtn');
 
   function renderPeriodicTable() {
@@ -995,19 +894,6 @@ footer a:hover{text-decoration:underline}
     periodicGrid.appendChild(frag);
   }
 
-  function setChargeControlValue(chargeVal) {
-    const str = String(chargeVal);
-    const standardValues = ['0','1','2','3','4','5','6','-1','-2','-3','-4','-5','-6'];
-    if (standardValues.indexOf(str) !== -1) {
-      ionicChargeSelect.value = str;
-      customChargeWrap.classList.remove('visible');
-    } else {
-      ionicChargeSelect.value = 'custom';
-      customChargeInput.value = str;
-      customChargeWrap.classList.add('visible');
-    }
-  }
-
   function updateElementInfoPanel(symbol) {
     const el = ELEMENT_MAP[symbol];
     if (!el) return;
@@ -1043,29 +929,73 @@ footer a:hover{text-decoration:underline}
     selectedBanner.textContent = 'Selected Element: ' + el.symbol + ' – ' + el.name;
   }
 
-  function computeChargeSuffix(parsed, hasPerElementCharges, totalCharge) {
-    if (hasPerElementCharges) {
-      return totalCharge !== 0 ? toSuperscriptCharge(totalCharge) : '';
-    }
-    if (parsed.charge !== null) {
-      return toSuperscriptCharge(parsed.charge);
-    }
-    return '';
-  }
-
-  function getChargeSummaryForCounts(counts, parsedCharge) {
-    let totalCharge = 0;
-    let hasPerElementCharges = false;
-    Object.keys(counts).forEach(function (sym) {
-      const c = Object.prototype.hasOwnProperty.call(chargeSelections, sym) ? chargeSelections[sym] : 0;
-      if (c !== 0) hasPerElementCharges = true;
-      totalCharge += counts[sym] * c;
-    });
-    return { totalCharge: totalCharge, hasPerElementCharges: hasPerElementCharges, parsedCharge: parsedCharge };
-  }
-
   // Remember the formula caret even after focus moves to a periodic-table cell or bracket button.
+
   let rememberedFormulaCaret = 0;
+// Find the exact element occurrence at or nearest to the formula cursor.
+function findElementAtPosition(nodes, start, end) {
+  const elements = [];
+
+  function collect(nodes) {
+    nodes.forEach(function (node) {
+      if (node.type === 'element') {
+        elements.push(node);
+      } else if (node.type === 'group') {
+        collect(node.children);
+      }
+    });
+  }
+
+  collect(nodes);
+
+  // If text is highlighted, select the element covered by the selection.
+  if (end > start) {
+    const selected = elements.find(function (node) {
+      return start < node.end && end > node.start;
+    });
+    if (selected) return selected;
+  }
+
+  // Prefer the element immediately before the cursor.
+  const previous = elements.find(function (node) {
+    return start > node.start && start <= node.end;
+  });
+  if (previous) return previous;
+
+  // Otherwise select the element immediately after the cursor.
+  return elements.find(function (node) {
+    return start >= node.start && start < node.end;
+  }) || null;
+}
+
+// Update the selected element whenever the formula cursor moves.
+function syncSelectedElementFromCaret() {
+  const raw = formulaInput.value;
+
+  try {
+    const parsed = parseFormula(raw);
+    if (parsed.empty) return;
+
+    const leadingSpaces = raw.length - raw.replace(/^\s+/, '').length;
+    const rawStart = formulaInput.selectionStart == null
+      ? rememberedFormulaCaret
+      : formulaInput.selectionStart;
+    const rawEnd = formulaInput.selectionEnd == null
+      ? rawStart
+      : formulaInput.selectionEnd;
+    const start = Math.max(0, rawStart - leadingSpaces);
+    const end = Math.max(start, rawEnd - leadingSpaces);
+
+    const node = findElementAtPosition(parsed.ast, start, end);
+    if (!node) return;
+
+    updateElementInfoPanel(node.symbol);
+
+    atomQuantityInput.value = String(node.count);
+  } catch (err) {
+    // Do not change selection while the user is typing an incomplete formula.
+  }
+}
   let formulaHasCaret = false;
   function rememberFormulaCaret() {
     if (formulaInput.selectionStart != null) {
@@ -1088,22 +1018,24 @@ footer a:hover{text-decoration:underline}
 
     if (validBeforeInsert && !parsed.empty && Object.prototype.hasOwnProperty.call(parsed.counts, symbol)) {
       atomQuantityInput.value = String(parsed.counts[symbol]);
-      setChargeControlValue(Object.prototype.hasOwnProperty.call(chargeSelections, symbol) ? chargeSelections[symbol] : 0);
       return;
     }
 
-    chargeSelections[symbol] = 0;
     atomQuantityInput.value = '1';
-    setChargeControlValue(0);
 
     // Insert before a trailing ionic-charge suffix, and at the remembered caret where possible.
-    const bodyEnd = raw.search(/[⁺⁻]+$/) >= 0 ? raw.search(/[⁺⁻]+$/) : raw.length;
+    const bodyEnd = (validBeforeInsert && !parsed.empty && parsed.chargeRaw)
+      ? raw.length - parsed.chargeRaw.length
+      : (raw.search(/[⁺⁻]+$/) >= 0 ? raw.search(/[⁺⁻]+$/) : raw.length);
     let pos = formulaHasCaret ? Math.min(rememberedFormulaCaret, bodyEnd) : bodyEnd;
     if (pos < 0) pos = bodyEnd;
     const updated = raw.slice(0, pos) + symbol + raw.slice(pos);
     formulaInput.value = updated;
     rememberedFormulaCaret = pos + symbol.length;
     formulaHasCaret = true;
+    if (document.activeElement === formulaInput && formulaInput.setSelectionRange) {
+      formulaInput.setSelectionRange(rememberedFormulaCaret, rememberedFormulaCaret);
+    }
 
     try {
       const nextParsed = parseFormula(updated);
@@ -1116,31 +1048,14 @@ footer a:hover{text-decoration:underline}
     }
   }
 
-  function getSelectedCharge() {
-    if (ionicChargeSelect.value === 'custom') {
-      const raw = customChargeInput.value.trim();
-      if (!raw || !/^[+-]?\d+$/.test(raw)) {
-        throw new Error('Custom ionic charge must be a whole number (for example -2, 0, or +3).');
-      }
-      const n = Number(raw);
-      if (!Number.isSafeInteger(n)) {
-        throw new Error('Custom ionic charge is out of range.');
-      }
-      return n;
-    }
-    return Number(ionicChargeSelect.value);
-  }
-
   function updateWebSearch(asciiQuery) {
     if (!asciiQuery) {
-      webSearchPreview.textContent = 'Enter a formula first';
       webSearchBtn.href = 'https://www.google.com/';
       webSearchBtn.classList.add('disabled');
       webSearchBtn.setAttribute('aria-disabled', 'true');
       return;
     }
-    const query = asciiQuery + ' chemical compound';
-    webSearchPreview.textContent = query;
+    const query = asciiQuery + ' compound';
     webSearchBtn.href = 'https://www.google.com/search?q=' + encodeURIComponent(query);
     webSearchBtn.classList.remove('disabled');
     webSearchBtn.setAttribute('aria-disabled', 'false');
@@ -1148,71 +1063,42 @@ footer a:hover{text-decoration:underline}
 
   function renderBreakdown(parsed) {
     formulaError.style.display = 'none';
+    const breakdownBody = document.getElementById('breakdownBody');
+    const totalAtomCountEl = document.getElementById('totalAtomCount');
+    const formulaMassEl = document.getElementById('formulaMass');
+    const breakdownTotalAtomsEl = document.getElementById('breakdownTotalAtoms');
+    const breakdownTotalMassEl = document.getElementById('breakdownTotalMass');
 
     if (parsed.empty) {
-      summaryFormula.textContent = '—';
-      summaryElements.textContent = '0';
-      summaryAtoms.textContent = '0';
-      summaryCharge.textContent = '0';
-      tableWrap.style.display = 'none';
-      emptyBreakdown.style.display = 'block';
-      breakdownBody.textContent = '';
       updateWebSearch('');
+      breakdownBody.innerHTML = '<tr><td colspan="4" class="breakdown-empty">Your element-wise breakdown will appear here when you enter a valid formula.</td></tr>';
+      totalAtomCountEl.textContent = '—';
+      formulaMassEl.textContent = '—';
+      breakdownTotalAtomsEl.textContent = '—';
+      breakdownTotalMassEl.textContent = '—';
       return;
     }
 
-    const symbols = parsed.order;
     let totalAtoms = 0;
-    let totalCharge = 0;
-    let hasPerElementCharges = false;
-
-    const frag = document.createDocumentFragment();
-    symbols.forEach(function (sym) {
-      const el = ELEMENT_MAP[sym];
-      const count = parsed.counts[sym];
-      const chargePerAtom = Object.prototype.hasOwnProperty.call(chargeSelections, sym) ? chargeSelections[sym] : 0;
-      if (chargePerAtom !== 0) hasPerElementCharges = true;
-      const contribution = count * chargePerAtom;
+    let totalMass = 0;
+    const rows = [];
+    parsed.order.forEach(function (symbol) {
+      const count = parsed.counts[symbol] || 0;
+      const element = ELEMENT_MAP[symbol];
+      if (!element || !count) return;
+      const contribution = element.mass * count;
       totalAtoms += count;
-      totalCharge += contribution;
-
-      const tr = document.createElement('tr');
-
-      const tdEl = document.createElement('td');
-      tdEl.textContent = el.symbol + ' (' + el.name + ')';
-
-      const tdCount = document.createElement('td');
-      tdCount.textContent = String(count);
-
-      const tdMass = document.createElement('td');
-      tdMass.textContent = String(el.mass);
-
-      const tdCharge = document.createElement('td');
-      tdCharge.textContent = formatSigned(chargePerAtom);
-
-      const tdContrib = document.createElement('td');
-      tdContrib.textContent = formatSigned(contribution);
-
-      tr.appendChild(tdEl);
-      tr.appendChild(tdCount);
-      tr.appendChild(tdMass);
-      tr.appendChild(tdCharge);
-      tr.appendChild(tdContrib);
-      frag.appendChild(tr);
+      totalMass += contribution;
+      const massText = Number(element.mass).toFixed(4).replace(/\.?0+$/, '');
+      const contributionText = contribution.toFixed(4).replace(/\.?0+$/, '');
+      rows.push('<tr><th scope="row">' + element.symbol + ' – ' + element.name + '</th><td>' + massText + '</td><td>' + count.toLocaleString() + '</td><td>' + contributionText + '</td></tr>');
     });
 
-    const effectiveNetCharge = (parsed.charge !== null && !hasPerElementCharges) ? parsed.charge : totalCharge;
-
-    breakdownBody.textContent = '';
-    breakdownBody.appendChild(frag);
-    tableWrap.style.display = 'block';
-    emptyBreakdown.style.display = 'none';
-
-    summaryFormula.textContent = parsed.formatted;
-    summaryElements.textContent = String(symbols.length);
-    summaryAtoms.textContent = String(totalAtoms);
-    summaryCharge.textContent = formatSigned(effectiveNetCharge);
-
+    breakdownBody.innerHTML = rows.length ? rows.join('') : '<tr><td colspan="4" class="breakdown-empty">No element data is available for this formula.</td></tr>';
+    totalAtomCountEl.textContent = totalAtoms.toLocaleString();
+    formulaMassEl.textContent = totalMass.toFixed(4).replace(/\.?0+$/, '');
+    breakdownTotalAtomsEl.textContent = totalAtoms.toLocaleString();
+    breakdownTotalMassEl.textContent = totalMass.toFixed(4).replace(/\.?0+$/, '');
     updateWebSearch(parsed.asciiSearch);
   }
 
@@ -1222,13 +1108,9 @@ footer a:hover{text-decoration:underline}
     try {
       const parsed = parseFormula(raw);
       if (parsed.empty) {
-        chargeSelections = Object.create(null);
+        rememberedFormulaCaret = 0;
+        formulaHasCaret = false;
       } else {
-        Object.keys(chargeSelections).forEach(function (sym) {
-          if (!Object.prototype.hasOwnProperty.call(parsed.counts, sym)) {
-            delete chargeSelections[sym];
-          }
-        });
         if (Object.prototype.hasOwnProperty.call(parsed.counts, selectedSymbol)) {
           atomQuantityInput.value = String(parsed.counts[selectedSymbol]);
         }
@@ -1237,103 +1119,144 @@ footer a:hover{text-decoration:underline}
     } catch (err) {
       formulaError.textContent = err.message;
       formulaError.style.display = 'block';
-      summaryFormula.textContent = '—';
-      summaryElements.textContent = '0';
-      summaryAtoms.textContent = '0';
-      summaryCharge.textContent = '0';
-      tableWrap.style.display = 'none';
-      emptyBreakdown.style.display = 'none';
       updateWebSearch('');
+      document.getElementById('breakdownBody').innerHTML = '<tr><td colspan="4" class="breakdown-empty">Enter a complete, valid formula to display the element breakdown.</td></tr>';
+      document.getElementById('totalAtomCount').textContent = '—';
+      document.getElementById('formulaMass').textContent = '—';
+      document.getElementById('breakdownTotalAtoms').textContent = '—';
+      document.getElementById('breakdownTotalMass').textContent = '—';
     }
   }
 
-  ionicChargeSelect.addEventListener('change', function () {
-    if (ionicChargeSelect.value === 'custom') {
-      customChargeWrap.classList.add('visible');
-      customChargeInput.focus();
-    } else {
-      customChargeWrap.classList.remove('visible');
-    }
-  });
-
   // Safe AST-preserving update: never blindly rebuilds or overwrites unrelated manually edited formula text.
-  addElementBtn.addEventListener('click', function () {
-    controlError.style.display = 'none';
-    const qtyRaw = atomQuantityInput.value.trim();
-    if (!qtyRaw || !/^\d+$/.test(qtyRaw) || Number(qtyRaw) < 1) {
-      controlError.textContent = 'Number of atoms must be a positive whole number (1 or greater).';
-      controlError.style.display = 'block';
-      return;
+ // Update only the selected element occurrence, never the entire bracket group.
+addElementBtn.addEventListener('click', function () {
+  controlError.style.display = 'none';
+
+  const qtyRaw = atomQuantityInput.value.trim();
+
+  if (!qtyRaw || !/^\d+$/.test(qtyRaw) || Number(qtyRaw) < 1 ||
+      !Number.isSafeInteger(Number(qtyRaw))) {
+    controlError.textContent =
+      'Number of atoms must be a positive whole number (1 or greater).';
+    controlError.style.display = 'block';
+    return;
+  }
+
+  const qty = Number(qtyRaw);
+  const raw = formulaInput.value;
+  let parsed;
+
+  try {
+    parsed = parseFormula(raw);
+  } catch (err) {
+    controlError.textContent =
+      'Please complete and correct the formula before updating an element.';
+    controlError.style.display = 'block';
+    return;
+  }
+
+  const token = selectedSymbol + (qty > 1 ? toSubscript(qty) : '');
+
+  if (parsed.empty) {
+    formulaInput.value = token;
+    rememberedFormulaCaret = token.length;
+    formulaHasCaret = true;
+    if (document.activeElement === formulaInput && formulaInput.setSelectionRange) {
+      formulaInput.setSelectionRange(rememberedFormulaCaret, rememberedFormulaCaret);
     }
-    const qty = Number(qtyRaw);
-    let charge;
-    try {
-      charge = getSelectedCharge();
-    } catch (err) {
-      controlError.textContent = err.message;
-      controlError.style.display = 'block';
-      return;
-    }
-
-    const raw = formulaInput.value;
-    let parsed;
-    try {
-      parsed = parseFormula(raw);
-    } catch (err) {
-      controlError.textContent = 'Cannot update because the current formula is invalid or incomplete. Please fix the formula in the preview first.';
-      controlError.style.display = 'block';
-      return;
-    }
-
-    const token = selectedSymbol + (qty > 1 ? toSubscript(qty) : '');
-
-    if (parsed.empty) {
-      chargeSelections[selectedSymbol] = charge;
-      formulaInput.value = token + (charge !== 0 ? toSuperscriptCharge(charge) : '');
-      renderBreakdown(parseFormula(formulaInput.value));
-      return;
-    }
-
-    const occurrences = [];
-    findSymbolOccurrences(parsed.ast, selectedSymbol, false, occurrences, 1);
-
-    let updatedBody = parsed.bodyRaw;
-    if (occurrences.length === 0) {
-      updatedBody += token;
-    } else {
-      const allocated = allocateOccurrenceCounts(occurrences, qty);
-      if (allocated === null) {
-        controlError.textContent = 'The requested total of ' + qty + ' ' + selectedSymbol + ' atom(s) cannot be represented while keeping the existing brackets and group multipliers unchanged. Your formula has not been modified. Edit the formula preview manually if you want to change the group structure.';
-        controlError.style.display = 'block';
-        return;
-      }
-      // Replace only the selected element tokens, from right to left, so all other
-      // manually typed characters, element order, and bracket structure stay intact.
-      const replacements = occurrences.map(function (occ, index) {
-        return { start: occ.node.start, end: occ.node.end, text: selectedSymbol + (allocated[index] > 1 ? toSubscript(allocated[index]) : '') };
-      }).sort(function (a, b) { return b.start - a.start; });
-      replacements.forEach(function (replacement) {
-        updatedBody = updatedBody.slice(0, replacement.start) + replacement.text + updatedBody.slice(replacement.end);
-      });
-    }
-
-    chargeSelections[selectedSymbol] = charge;
-    const updatedCounts = Object.assign({}, parsed.counts);
-    updatedCounts[selectedSymbol] = qty;
-    const chargeInfo = getChargeSummaryForCounts(updatedCounts, parsed.charge);
-    const suffix = computeChargeSuffix(parsed, chargeInfo.hasPerElementCharges, chargeInfo.totalCharge);
-
-    formulaInput.value = updatedBody + suffix;
     renderBreakdown(parseFormula(formulaInput.value));
-  });
+    return;
+  }
+
+  const leadingSpaces = raw.length - raw.replace(/^\s+/, '').length;
+  const rawCaret = formulaInput.selectionStart == null
+    ? rememberedFormulaCaret
+    : formulaInput.selectionStart;
+  const rawSelectionEnd = formulaInput.selectionEnd == null
+    ? rawCaret
+    : formulaInput.selectionEnd;
+  const caret = Math.max(0, rawCaret - leadingSpaces);
+  const selectionEnd = Math.max(caret, rawSelectionEnd - leadingSpaces);
+
+  // First try the element directly under the cursor or highlighted by the user.
+  let targetNode = findElementAtPosition(
+    parsed.ast,
+    caret,
+    selectionEnd
+  );
+
+  // If cursor is not on an element, find the nearest occurrence of the selected symbol.
+  if (!targetNode || targetNode.symbol !== selectedSymbol) {
+    const occurrences = [];
+    findSymbolOccurrences(
+      parsed.ast,
+      selectedSymbol,
+      false,
+      occurrences,
+      1
+    );
+
+    if (occurrences.length) {
+      occurrences.sort(function (a, b) {
+        const distanceA = Math.min(
+          Math.abs(caret - a.node.start),
+          Math.abs(caret - a.node.end)
+        );
+        const distanceB = Math.min(
+          Math.abs(caret - b.node.start),
+          Math.abs(caret - b.node.end)
+        );
+        return distanceA - distanceB;
+      });
+
+      targetNode = occurrences[0].node;
+    } else {
+      targetNode = null;
+    }
+  }
+
+  let updatedBody = parsed.bodyRaw;
+
+  if (targetNode && targetNode.symbol === selectedSymbol) {
+    // Replace only this element's own token and quantity.
+    updatedBody =
+      updatedBody.slice(0, targetNode.start) +
+      token +
+      updatedBody.slice(targetNode.end);
+  } else {
+    // If the selected element is not present, insert it at the cursor.
+    const insertAt = Math.min(caret, parsed.bodyRaw.length);
+
+    updatedBody =
+      updatedBody.slice(0, insertAt) +
+      token +
+      updatedBody.slice(insertAt);
+  }
+
+  const suffix = parsed.chargeRaw || '';
+
+  formulaInput.value = updatedBody + suffix;
+
+  rememberedFormulaCaret = updatedBody.length;
+  formulaHasCaret = true;
+  if (document.activeElement === formulaInput && formulaInput.setSelectionRange) {
+    formulaInput.setSelectionRange(rememberedFormulaCaret, rememberedFormulaCaret);
+  }
+
+  const newParsed = parseFormula(formulaInput.value);
+  renderBreakdown(newParsed);
+
+  updateElementInfoPanel(selectedSymbol);
+});
 
   // Apply a multiplier to the innermost bracket group containing the formula cursor.
   applyGroupMultiplierBtn.addEventListener('click', function () {
-    groupMultiplierError.style.display = 'none';
-    const rawMultiplier = groupMultiplierInput.value.trim();
+    controlError.style.display = 'none';
+    const rawMultiplier = atomQuantityInput.value.trim();
     if (!/^\d+$/.test(rawMultiplier) || Number(rawMultiplier) < 1 || !Number.isSafeInteger(Number(rawMultiplier))) {
-      groupMultiplierError.textContent = 'Enter a positive whole-number group multiplier (1 or greater).';
-      groupMultiplierError.style.display = 'block';
+      controlError.textContent = 'Enter a positive whole-number quantity (1 or greater) to apply as a group multiplier.';
+      controlError.style.display = 'block';
       return;
     }
     const multiplier = Number(rawMultiplier);
@@ -1341,34 +1264,55 @@ footer a:hover{text-decoration:underline}
     let parsed;
     try { parsed = parseFormula(raw); }
     catch (err) {
-      groupMultiplierError.textContent = 'Please complete and correct the formula before applying a group multiplier.';
-      groupMultiplierError.style.display = 'block';
+      controlError.textContent = 'Please complete and correct the formula before applying a group multiplier.';
+      controlError.style.display = 'block';
       return;
     }
     if (parsed.empty) {
-      groupMultiplierError.textContent = 'Enter a formula and place the cursor inside a bracket group first.';
-      groupMultiplierError.style.display = 'block';
+      controlError.textContent = 'Enter a formula and place the cursor inside a bracket group first.';
+      controlError.style.display = 'block';
       return;
     }
-    const caret = formulaInput.selectionStart == null ? (formulaHasCaret ? rememberedFormulaCaret : raw.length) : formulaInput.selectionStart;
-    const groups = [];
+    const leadingSpaces = raw.length - raw.replace(/^\s+/, '').length;
+    const rawCaret = (document.activeElement === formulaInput && formulaInput.selectionStart != null)
+      ? formulaInput.selectionStart
+      : (formulaHasCaret ? rememberedFormulaCaret : raw.length);
+    const caret = Math.max(0, rawCaret - leadingSpaces);
+
+    const insideGroups = [];
+    const adjacentGroups = [];
+    const allGroups = [];
     function collectGroups(nodes) {
       nodes.forEach(function (node) {
         if (node.type === 'group') {
-          if (caret > node.start && caret <= node.closePos) groups.push(node);
+          allGroups.push(node);
+          if (caret > node.start && caret <= node.closePos) {
+            insideGroups.push(node);
+          } else if (caret >= node.start && caret <= node.end) {
+            adjacentGroups.push(node);
+          }
           collectGroups(node.children);
         }
       });
     }
     collectGroups(parsed.ast);
-    if (!groups.length) {
-      groupMultiplierError.textContent = 'Place the cursor inside the brackets of the group you want to multiply, then try again.';
-      groupMultiplierError.style.display = 'block';
+
+    let group = null;
+    if (insideGroups.length) {
+      insideGroups.sort(function (a, b) { return (a.end - a.start) - (b.end - b.start); });
+      group = insideGroups[0];
+    } else if (adjacentGroups.length) {
+      adjacentGroups.sort(function (a, b) { return (a.end - a.start) - (b.end - b.start); });
+      group = adjacentGroups[0];
+    } else if (allGroups.length === 1) {
+      group = allGroups[0];
+    }
+
+    if (!group) {
+      controlError.textContent = 'Place the cursor inside the brackets of the group you want to multiply, then try again.';
+      controlError.style.display = 'block';
       return;
     }
-    // The smallest enclosing group is the innermost one at the cursor.
-    groups.sort(function (a, b) { return (a.end - a.start) - (b.end - b.start); });
-    const group = groups[0];
     let body = parsed.bodyRaw;
     const closeIndex = group.closePos;
     let numberStart = closeIndex + 1;
@@ -1387,10 +1331,13 @@ footer a:hover{text-decoration:underline}
     handleFormulaInput();
   });
 
-  // Keep track of the last cursor/selection position while the formula field is active.
-  ['click', 'keyup', 'select', 'input'].forEach(function (eventName) {
-    formulaInput.addEventListener(eventName, rememberFormulaCaret);
+  // Keep track of cursor movement and synchronize the selected element.
+['click', 'keyup', 'select', 'input'].forEach(function (eventName) {
+  formulaInput.addEventListener(eventName, function () {
+    rememberFormulaCaret();
+    syncSelectedElementFromCaret();
   });
+});
 
   // Bracket buttons insert matching pairs and leave the caret between them.
   document.querySelectorAll('.bracket-btn').forEach(function (button) {
