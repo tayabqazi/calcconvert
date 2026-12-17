@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%231769e0%27/%3E%3Ctext x=%2732%27 y=%2744%27 font-family=%27Arial,sans-serif%27 font-size=%2740%27 font-weight=%27700%27 text-anchor=%27middle%27 fill=%27white%27%3EC%3C/text%3E%3C/svg%3E">
+<meta name="description" content="Estimate BMR, TDEE, daily calorie targets, protein intake, and macronutrient splits with five free, easy-to-use nutrition calculators on CalcConvert.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://calcconvert.calcconvert.workers.dev/calories-nutrition-calculators">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calories &amp; Nutrition Calculators | CalcConvert">
+<meta property="og:description" content="Estimate BMR, TDEE, daily calorie targets, protein intake, and macronutrient splits with five free, easy-to-use nutrition calculators on CalcConvert.">
+<meta property="og:url" content="https://calcconvert.calcconvert.workers.dev/calories-nutrition-calculators">
+<meta property="og:site_name" content="CalcConvert">
+<title>Calories &amp; Nutrition Calculators | CalcConvert</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f7fb;color:#202b3c;line-height:1.6}
+header{background:#202b3c;padding:17px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.logo{font-size:23px;font-weight:bold;color:#fff;text-decoration:none}
+.logo span{color:#60a5fa}
+.container{width:min(1120px,94%);margin:32px auto}
+.intro{text-align:center;margin-bottom:25px}
+.intro h1{font-size:30px;margin:0 0 8px;color:#202b3c}
+.intro p{color:#526174;margin:0 auto;max-width:780px}
+.card,.info{background:#fff;border-radius:12px;padding:25px;margin-bottom:22px;box-shadow:0 3px 14px rgba(15,23,42,.07)}
+.card h2,.info h2{color:#1769e0;font-size:21px;margin:0 0 15px}
+.card h3,.info h3{font-size:17px;margin:18px 0 8px;color:#202b3c}
+label{display:block;font-weight:bold;font-size:14px;margin-bottom:6px;color:#202b3c}
+input,select{width:100%;padding:11px 12px;border:1px solid #cbd5e1;border-radius:7px;font-size:15px;color:#202b3c;background:#fff;font-family:inherit}
+input:focus,select:focus{outline:2px solid #bfdbfe;border-color:#1769e0}
+.hint{font-size:12px;color:#64748b;margin:6px 0 0}
+.btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;padding:11px 20px;border-radius:7px;cursor:pointer;font-size:15px;font-weight:bold;background:#1769e0;color:#fff;text-decoration:none;transition:background .15s ease;font-family:inherit}
+.btn-primary:hover{background:#1055bd}
+.btn-primary:focus-visible,.btn-secondary:focus-visible,.calc-tab:focus-visible,.faq-list summary:focus-visible,.explore-card:focus-visible{outline:2px solid #1769e0;outline-offset:2px}
+.btn-secondary{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid #cbd5e1;padding:11px 20px;border-radius:7px;cursor:pointer;font-size:15px;font-weight:bold;background:#f8fafc;color:#202b3c;text-decoration:none;transition:background .15s ease,border-color .15s ease;font-family:inherit}
+.btn-secondary:hover{background:#e2e8f0;border-color:#94a3b8}
+.back-home-btn{padding:9px 16px;font-size:14px}
+
+/* 5 Selectable Calculator Boxes */
+.calc-selector-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:22px}
+.calc-tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:14px 10px;border:1px solid #cbd5e1;border-radius:9px;background:#f8fafc;color:#202b3c;cursor:pointer;text-align:center;font-family:inherit;font-size:13px;font-weight:bold;line-height:1.3;transition:transform .1s ease,box-shadow .15s ease,border-color .15s ease,background .15s ease}
+.calc-tab:hover{transform:translateY(-1px);box-shadow:0 2px 8px rgba(15,23,42,.1);border-color:#1769e0}
+.calc-tab.active{background:#eff6ff;border:2px solid #1769e0;color:#1d4ed8;box-shadow:0 0 0 3px rgba(23,105,224,.15)}
+.calc-tab svg{width:24px;height:24px;flex-shrink:0;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+
+/* Calculator Workspace */
+.calc-panel{display:none;border-top:1px solid #e2e8f0;padding-top:20px}
+.calc-panel.active{display:block}
+.calc-panel-header{margin-bottom:16px}
+.calc-panel-header h3{margin:0 0 4px;font-size:19px;color:#1769e0}
+.calc-panel-header p{margin:0;font-size:14px;color:#526174}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.form-group{display:flex;flex-direction:column}
+.form-group.full{grid-column:1 / -1}
+.input-split-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.calc-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.calc-actions .btn-primary,.calc-actions .btn-secondary{min-width:130px}
+
+/* Error & Results */
+.control-error{display:none;margin-top:14px;padding:10px 14px;border-radius:7px;background:#fef2f2;color:#b91c1c;font-size:14px;border:1px solid #fecaca}
+.results-panel{display:none;margin-top:20px;background:#f8fafc;border:1px solid #bfdbfe;border-radius:10px;padding:20px}
+.results-panel.visible{display:block}
+.results-header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #e2e8f0}
+.results-title{font-size:16px;font-weight:bold;color:#1769e0;margin:0}
+.status-badge{display:inline-flex;align-items:center;padding:4px 11px;border-radius:14px;font-size:13px;font-weight:bold;border:1px solid transparent}
+.badge-info{background:#eff6ff;color:#1d4ed8;border-color:#bfdbfe}
+.badge-healthy{background:#dcfce7;color:#166534;border-color:#bbf7d0}
+.badge-caution{background:#fef3c7;color:#92400e;border-color:#fde68a}
+.badge-high{background:#fee2e2;color:#991b1b;border-color:#fecaca}
+
+.metrics-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.metrics-grid.two-col{grid-template-columns:repeat(2,minmax(0,1fr))}
+.metric-box{background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:12px 14px}
+.metric-box small{display:block;font-size:11px;color:#64748b;text-transform:uppercase;letter-spacing:.03em;margin-bottom:4px}
+.metric-box strong{display:block;font-size:20px;color:#202b3c;line-height:1.25}
+.metric-box .sub-val{display:block;font-size:12px;color:#526174;margin-top:3px}
+
+/* Visual Range / Macro Breakdown */
+.range-visual{background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:14px;margin-bottom:14px}
+.range-label-row{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#526174;margin-bottom:8px;font-weight:bold;flex-wrap:wrap;gap:6px}
+.range-bar{display:flex;height:14px;border-radius:999px;overflow:hidden;border:1px solid rgba(15,23,42,.1)}
+.range-seg{height:100%}
+.seg-carbs{background:#3b82f6}
+.seg-protein{background:#10b981}
+.seg-fat{background:#f59e0b}
+.legend-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:8px;font-size:12px;color:#475569}
+.legend-dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:middle}
+
+.result-explanation{background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:13px 15px;font-size:14px;color:#475569}
+.result-explanation p{margin:0 0 8px}
+.result-explanation p:last-child{margin-bottom:0}
+.result-explanation ul{margin:6px 0 0;padding-left:20px}
+.result-explanation li{margin-bottom:4px}
+.result-note{margin-top:12px;background:#fffbeb;border-left:4px solid #d97706;padding:10px 14px;border-radius:0 7px 7px 0;font-size:13px;color:#78350f}
+
+/* Educational Content & FAQs */
+.edu-section{display:none;margin-top:24px;padding-top:20px;border-top:2px solid #e2e8f0}
+.edu-section.active{display:block}
+.info p{color:#475569;font-size:14px;margin:6px 0 12px}
+.info ul,.info ol{color:#475569;font-size:14px;margin:6px 0 14px;padding-left:20px}
+.info li{margin-bottom:5px}
+.formula-box{background:#f8fafc;border:1px solid #cbd5e1;border-left:4px solid #1769e0;border-radius:0 8px 8px 0;padding:12px 15px;margin:10px 0 14px;font-size:14px;color:#202b3c;overflow-x:auto}
+.example-box{background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;padding:13px 15px;margin:10px 0 14px;font-size:14px;color:#1e3a5f}
+.example-box p{color:#1e3a5f;margin:0 0 6px}
+.example-box p:last-child{margin-bottom:0}
+.faq-list details{padding:12px 0;border-bottom:1px solid #e2e8f0}
+.faq-list details:last-child{border-bottom:0}
+.faq-list summary{font-weight:bold;color:#202b3c;cursor:pointer;font-size:15px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.faq-list summary::-webkit-details-marker{display:none}
+.faq-list summary::after{content:'+';font-size:18px;font-weight:bold;color:#1769e0;flex-shrink:0}
+.faq-list details[open] summary::after{content:'\2212'}
+.faq-list details p{margin:8px 0 0;color:#526174;font-size:14px}
+.scientific-note{background:#fffbeb;border-left:4px solid #d97706;padding:14px 16px;border-radius:0 8px 8px 0;margin-top:16px}
+.scientific-note strong{display:block;color:#92400e;margin-bottom:4px;font-size:15px}
+.scientific-note p{margin:0;color:#78350f;font-size:14px}
+.source-link{color:#1769e0;text-decoration:none}
+.source-link:hover{text-decoration:underline}
+
+/* Bottom Explore Navigation */
+.explore-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}
+.explore-card{display:flex;flex-direction:column;gap:4px;padding:14px;border:1px solid #cbd5e1;border-radius:9px;background:#f8fafc;color:#202b3c;text-decoration:none;transition:border-color .15s ease,box-shadow .15s ease,transform .1s ease}
+.explore-card:hover{border-color:#1769e0;transform:translateY(-1px);box-shadow:0 2px 8px rgba(15,23,42,.09)}
+.explore-card.current{background:#eff6ff;border:2px solid #1769e0;color:#1d4ed8}
+.explore-card strong{font-size:14px}
+.explore-card span{font-size:12px;color:#526174}
+.explore-card.current span{color:#1e40af}
+.explore-home-wrap{margin-top:18px;text-align:center}
+
+footer{background:#202b3c;color:#fff;text-align:center;padding:28px 15px;margin-top:45px}
+footer p{color:#d1d8e2;font-size:14px}
+footer a{color:#dce4f0;text-decoration:none;margin:0 8px;font-size:14px}
+footer a:hover{text-decoration:underline}
+
+@media(max-width:920px){
+  .calc-selector-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .metrics-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .explore-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:640px){
+  .container{margin:22px auto}
+  .intro h1{font-size:25px}
+  .card,.info{padding:18px}
+  .calc-selector-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .calc-selector-grid .calc-tab:last-child{grid-column:1 / -1}
+  .form-grid,.input-split-3,.explore-grid,.metrics-grid,.metrics-grid.two-col{grid-template-columns:1fr}
+  .calc-actions .btn-primary,.calc-actions .btn-secondary{flex:1 1 120px}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question","name": "What is a normal BMR?","acceptedAnswer": {"@type": "Answer","text": "There is no single normal BMR because resting energy expenditure varies by body weight, height, age, biological sex, and lean body mass. Many adults fall roughly between 1,200 and 2,000 kcal/day, though larger or more muscular individuals often have higher estimates."}},
+    {"@type": "Question","name": "Is BMR the same as TDEE?","acceptedAnswer": {"@type": "Answer","text": "No. BMR estimates the energy your body uses at complete rest for basic life-sustaining functions. TDEE adds the calories burned through daily movement, structured exercise, and digesting food."}},
+    {"@type": "Question","name": "Does BMR change with age?","acceptedAnswer": {"@type": "Answer","text": "Yes. In the Mifflin-St Jeor equation, BMR decreases by 5 kcal/day for each additional year of age, reflecting the general tendency for resting energy expenditure to decline slightly over adulthood."}},
+    {"@type": "Question","name": "Why is the Mifflin-St Jeor equation used?","acceptedAnswer": {"@type": "Answer","text": "Published in 1990 by Mifflin, St Jeor, and colleagues, this equation is widely used in clinical and nutrition practice because it provides a practical, well-studied estimate of resting energy expenditure from height, weight, age, and sex."}},
+    {"@type": "Question","name": "Can BMR be measured more accurately than a formula?","acceptedAnswer": {"@type": "Answer","text": "Yes. Indirect calorimetry performed in a clinic or laboratory measures oxygen consumption and carbon dioxide production to estimate resting metabolic rate directly."}},
+    {"@type": "Question","name": "What does maintenance calories mean?","acceptedAnswer": {"@type": "Answer","text": "Maintenance calories represent the estimated daily calorie intake at which your body weight stays relatively stable over time, matching your Total Daily Energy Expenditure."}},
+    {"@type": "Question","name": "How accurate is TDEE?","acceptedAnswer": {"@type": "Answer","text": "TDEE is an estimate based on predictive BMR equations and broad activity multipliers. Real daily energy expenditure can vary by several hundred calories depending on body composition, job demands, and unconscious daily movement."}},
+    {"@type": "Question","name": "Which activity level should I choose?","acceptedAnswer": {"@type": "Answer","text": "Choose the level that reflects your typical weekly routine rather than your single hardest workout day. If you are unsure between two options, starting with the lower multiplier and monitoring weight trends for 2 to 4 weeks is a practical approach."}},
+    {"@type": "Question","name": "Does TDEE include exercise calories?","acceptedAnswer": {"@type": "Answer","text": "Yes. The activity multiplier already accounts for your general daily movement and regular exercise, so you typically do not need to add workout calories separately on top of TDEE."}},
+    {"@type": "Question","name": "Should I recalculate TDEE as my weight changes?","acceptedAnswer": {"@type": "Answer","text": "Yes. Significant changes in body weight, age, or training volume affect your estimated energy expenditure, so updating your calculation periodically helps keep estimates relevant."}},
+    {"@type": "Question","name": "Should I eat below my BMR to lose weight?","acceptedAnswer": {"@type": "Answer","text": "Very low calorie intakes can make it difficult to meet basic nutrient needs and maintain energy levels. Always discuss low calorie targets with a doctor or registered dietitian before following them."}},
+    {"@type": "Question","name": "How much of a calorie reduction is considered moderate?","acceptedAnswer": {"@type": "Answer","text": "This calculator shows both a modest reduction of 250 kcal/day and a larger reduction of 500 kcal/day below estimated maintenance calories as general reference options."}},
+    {"@type": "Question","name": "Do I need to eat the exact same number of calories every day?","acceptedAnswer": {"@type": "Answer","text": "No. Daily energy intake naturally fluctuates. Most people find weekly average intake easier and more sustainable to track than hitting an exact daily figure."}},
+    {"@type": "Question","name": "Why did the calculator show a safety warning for my target?","acceptedAnswer": {"@type": "Answer","text": "The calculator may show a caution below commonly cited screening levels (1,200 kcal/day for women or 1,500 kcal/day for men). These are not universal safe minimums; individual needs vary, so discuss low-calorie plans with a qualified healthcare professional."}},
+    {"@type": "Question","name": "Does this calculator account for pregnancy or medical conditions?","acceptedAnswer": {"@type": "Answer","text": "No. Pregnancy, breastfeeding, thyroid conditions, recovery from illness, and certain medications change calorie needs significantly and require individualized clinical guidance."}},
+    {"@type": "Question","name": "How much protein does an average adult need?","acceptedAnswer": {"@type": "Answer","text": "The general adult reference factor used here is 0.8 g of protein per kilogram of body weight per day for healthy adults with minimal physical activity."}},
+    {"@type": "Question","name": "Is more protein always better?","acceptedAnswer": {"@type": "Answer","text": "No. Eating far above your actual needs does not automatically build extra muscle and may displace other important nutrients like fiber, fruits, vegetables, and healthy fats."}},
+    {"@type": "Question","name": "How should I spread protein across meals?","acceptedAnswer": {"@type": "Answer","text": "Many people find it practical to divide daily protein relatively evenly across three main meals, or across three meals plus a protein-containing snack."}},
+    {"@type": "Question","name": "Are high protein targets safe for people with kidney disease?","acceptedAnswer": {"@type": "Answer","text": "People with kidney disease or reduced kidney function often need tailored protein limits. Always consult a doctor or registered dietitian before increasing protein intake."}},
+    {"@type": "Question","name": "Do plant-based proteins count toward my daily total?","acceptedAnswer": {"@type": "Answer","text": "Yes. Foods like beans, lentils, tofu, tempeh, nuts, seeds, and whole grains all contribute to your total daily protein intake."}},
+    {"@type": "Question","name": "Why are carbs and protein 4 kcal/g while fat is 9 kcal/g?","acceptedAnswer": {"@type": "Answer","text": "These are the standard Atwater energy density values commonly used on nutrition labels: carbohydrates and protein provide roughly 4 kcal per gram, while dietary fat provides roughly 9 kcal per gram."}},
+    {"@type": "Question","name": "What are the adult acceptable macronutrient distribution ranges?","acceptedAnswer": {"@type": "Answer","text": "General adult reference ranges from the National Academies are 45-65% of daily calories from carbohydrates, 10-35% from protein, and 20-35% from fat."}},
+    {"@type": "Question","name": "Why must custom percentages add up to 100%?","acceptedAnswer": {"@type": "Answer","text": "Because the calculator divides your entire daily calorie target among carbohydrates, protein, and fat, the three shares must equal exactly 100%."}},
+    {"@type": "Question","name": "Can I follow a macronutrient split outside the general reference ranges?","acceptedAnswer": {"@type": "Answer","text": "Some specific sports or clinical diets use different splits, such as lower-carbohydrate plans. Discuss plans outside standard adult reference ranges with a qualified nutrition professional."}},
+    {"@type": "Question","name": "Are macronutrient grams based on cooked or raw food weight?","acceptedAnswer": {"@type": "Answer","text": "Macronutrient grams measure the nutrient content inside food, not the total weight of the food itself. Always check nutrition labels or reliable food databases for nutrient grams."}}
+  ]
+}
+</script>
+</head>
+<body>
+<header>
+  <a href="https://calcconvert.calcconvert.workers.dev/" class="logo">Calc<span>Convert</span></a>
+  <a href="https://calcconvert.calcconvert.workers.dev/" class="btn-primary back-home-btn">&larr; Back to Home</a>
+</header>
+
+<main class="container">
+  <section class="intro">
+    <h1>Calories &amp; Nutrition Calculators</h1>
+    <p>Estimate your Basal Metabolic Rate (BMR), Total Daily Energy Expenditure (TDEE), goal-based daily calorie targets, daily protein needs, and macronutrient breakdown using established formulas and general adult nutrition references.</p>
+  </section>
+
+  <section class="card" aria-labelledby="calculators-heading">
+    <h2 id="calculators-heading">Select a Calories &amp; Nutrition Calculator</h2>
+
+    <div class="calc-selector-grid" role="tablist" aria-label="Calories and nutrition calculators">
+      <button type="button" class="calc-tab active" data-calc="bmr" role="tab" aria-selected="true" aria-controls="panel-bmr">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-3 2-5 3-7 0 2 1 3 2 3 0-2-1-4 0-7z"/></svg>
+        <span>BMR Calculator</span>
+      </button>
+      <button type="button" class="calc-tab" data-calc="tdee" role="tab" aria-selected="false" aria-controls="panel-tdee">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>
+        <span>TDEE Calculator</span>
+      </button>
+      <button type="button" class="calc-tab" data-calc="calories" role="tab" aria-selected="false" aria-controls="panel-calories">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <span>Daily Calorie Calculator</span>
+      </button>
+      <button type="button" class="calc-tab" data-calc="protein" role="tab" aria-selected="false" aria-controls="panel-protein">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/><path d="M4 9v6"/><path d="M20 9v6"/><path d="M7 7v10"/><path d="M17 7v10"/></svg>
+        <span>Protein Intake Calculator</span>
+      </button>
+      <button type="button" class="calc-tab" data-calc="macro" role="tab" aria-selected="false" aria-controls="panel-macro">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l7.8 4.5"/><path d="M12 12H3"/></svg>
+        <span>Macronutrient Calculator</span>
+      </button>
+    </div>
+
+    <!-- Calculator 1: BMR -->
+    <div id="panel-bmr" class="calc-panel active" role="tabpanel">
+      <div class="calc-panel-header">
+        <h3>BMR Calculator (Basal Metabolic Rate)</h3>
+        <p>Estimate the approximate calories your body uses at rest each day using the Mifflin&ndash;St Jeor equation.</p>
+      </div>
+      <form id="form-bmr" novalidate>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="bmr-gender">Gender</label>
+            <select id="bmr-gender">
+              <option value="male">Male</option>
+              <option value="female">Female</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="bmr-age">Age (years)</label>
+            <input id="bmr-age" type="number" min="18" max="120" step="1" placeholder="e.g. 30" inputmode="numeric">
+          </div>
+          <div class="form-group">
+            <label for="bmr-weight">Weight (kg)</label>
+            <input id="bmr-weight" type="number" min="20" max="400" step="any" placeholder="e.g. 70">
+          </div>
+          <div class="form-group">
+            <label for="bmr-height">Height (cm)</label>
+            <input id="bmr-height" type="number" min="100" max="260" step="any" placeholder="e.g. 175">
+          </div>
+        </div>
+        <div class="calc-actions">
+          <button type="submit" class="btn-primary">Calculate</button>
+          <button type="button" class="btn-secondary" data-reset="bmr">Reset</button>
+        </div>
+        <div id="bmr-error" class="control-error" role="alert"></div>
+      </form>
+      <div id="bmr-results" class="results-panel" aria-live="polite"></div>
+    </div>
+
+    <!-- Calculator 2: TDEE -->
+    <div id="panel-tdee" class="calc-panel" role="tabpanel">
+      <div class="calc-panel-header">
+        <h3>TDEE Calculator (Total Daily Energy Expenditure)</h3>
+        <p>Estimate your daily maintenance calories by combining Mifflin&ndash;St Jeor BMR with an activity multiplier.</p>
+      </div>
+      <form id="form-tdee" novalidate>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="tdee-gender">Gender</label>
+            <select id="tdee-gender">
+              <option value="male">Male</option>
+              <option value="female">Female</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="tdee-age">Age (years)</label>
+            <input id="tdee-age" type="number" min="18" max="120" step="1" placeholder="e.g. 30" inputmode="numeric">
+          </div>
+          <div class="form-group">
+            <label for="tdee-weight">Weight (kg)</label>
+            <input id="tdee-weight" type="number" min="20" max="400" step="any" placeholder="e.g. 70">
+          </div>
+          <div class="form-group">
+            <label for="tdee-height">Height (cm)</label>
+            <input id="tdee-height" type="number" min="100" max="260" step="any" placeholder="e.g. 175">
+          </div>
+          <div class="form-group full">
+            <label for="tdee-activity">Activity Level</label>
+            <select id="tdee-activity">
+              <option value="1.2">Sedentary &mdash; Little or no exercise (1.20)</option>
+              <option value="1.375">Lightly Active &mdash; Light exercise 1&ndash;3 days/week (1.375)</option>
+              <option value="1.55" selected>Moderately Active &mdash; Moderate exercise 3&ndash;5 days/week (1.55)</option>
+              <option value="1.725">Very Active &mdash; Hard exercise 6&ndash;7 days/week (1.725)</option>
+              <option value="1.9">Extra Active &mdash; Very hard exercise or physical job (1.90)</option>
+            </select>
+          </div>
+        </div>
+        <div class="calc-actions">
+          <button type="submit" class="btn-primary">Calculate</button>
+          <button type="button" class="btn-secondary" data-reset="tdee">Reset</button>
+        </div>
+        <div id="tdee-error" class="control-error" role="alert"></div>
+      </form>
+      <div id="tdee-results" class="results-panel" aria-live="polite"></div>
+    </div>
+
+    <!-- Calculator 3: Daily Calorie -->
+    <div id="panel-calories" class="calc-panel" role="tabpanel">
+      <div class="calc-panel-header">
+        <h3>Daily Calorie Calculator</h3>
+        <p>Estimate daily calorie intake based on maintenance calories and your weight goal.</p>
+      </div>
+      <form id="form-calories" novalidate>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="cal-gender">Gender</label>
+            <select id="cal-gender">
+              <option value="male">Male</option>
+              <option value="female">Female</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="cal-age">Age (years)</label>
+            <input id="cal-age" type="number" min="18" max="120" step="1" placeholder="e.g. 30" inputmode="numeric">
+          </div>
+          <div class="form-group">
+            <label for="cal-weight">Weight (kg)</label>
+            <input id="cal-weight" type="number" min="20" max="400" step="any" placeholder="e.g. 70">
+          </div>
+          <div class="form-group">
+            <label for="cal-height">Height (cm)</label>
+            <input id="cal-height" type="number" min="100" max="260" step="any" placeholder="e.g. 175">
+          </div>
+          <div class="form-group">
+            <label for="cal-activity">Activity Level</label>
+            <select id="cal-activity">
+              <option value="1.2">Sedentary (1.20)</option>
+              <option value="1.375">Lightly Active (1.375)</option>
+              <option value="1.55" selected>Moderately Active (1.55)</option>
+              <option value="1.725">Very Active (1.725)</option>
+              <option value="1.9">Extra Active (1.90)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="cal-goal">Goal</label>
+            <select id="cal-goal">
+              <option value="maintain">Maintain Weight (TDEE)</option>
+              <option value="lose_mod">Moderate Weight Loss (TDEE &minus; 250 kcal)</option>
+              <option value="lose_sub">Larger Weight Loss Estimate (TDEE &minus; 500 kcal)</option>
+              <option value="gain_mod">Moderate Weight Gain (TDEE + 250 kcal)</option>
+            </select>
+          </div>
+        </div>
+        <div class="calc-actions">
+          <button type="submit" class="btn-primary">Calculate</button>
+          <button type="button" class="btn-secondary" data-reset="calories">Reset</button>
+        </div>
+        <div id="calories-error" class="control-error" role="alert"></div>
+      </form>
+      <div id="calories-results" class="results-panel" aria-live="polite"></div>
+    </div>
+
+    <!-- Calculator 4: Protein Intake -->
+    <div id="panel-protein" class="calc-panel" role="tabpanel">
+      <div class="calc-panel-header">
+        <h3>Protein Intake Calculator</h3>
+        <p>Estimate daily protein needs in grams based on your body weight and general activity or training goal.</p>
+      </div>
+      <form id="form-protein" novalidate>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="pro-weight">Weight (kg)</label>
+            <input id="pro-weight" type="number" min="20" max="400" step="any" placeholder="e.g. 70">
+          </div>
+          <div class="form-group">
+            <label for="pro-goal">Activity / Goal</label>
+            <select id="pro-goal">
+              <option value="general">General Adult Reference (0.8 g/kg)</option>
+              <option value="light">Light Activity (1.2 g/kg)</option>
+              <option value="regular">Regular Exercise (1.4&ndash;1.6 g/kg)</option>
+              <option value="muscle">Muscle Building / Intensive Training (1.6&ndash;2.0 g/kg)</option>
+            </select>
+          </div>
+        </div>
+        <div class="calc-actions">
+          <button type="submit" class="btn-primary">Calculate</button>
+          <button type="button" class="btn-secondary" data-reset="protein">Reset</button>
+        </div>
+        <div id="protein-error" class="control-error" role="alert"></div>
+      </form>
+      <div id="protein-results" class="results-panel" aria-live="polite"></div>
+    </div>
+
+    <!-- Calculator 5: Macronutrient -->
+    <div id="panel-macro" class="calc-panel" role="tabpanel">
+      <div class="calc-panel-header">
+        <h3>Macronutrient Calculator</h3>
+        <p>Divide your daily calorie target into grams of carbohydrates, protein, and fat using preset or custom percentages.</p>
+      </div>
+      <form id="form-macro" novalidate>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="macro-calories">Daily Calorie Target (kcal)</label>
+            <input id="macro-calories" type="number" min="500" max="10000" step="1" placeholder="e.g. 2200">
+          </div>
+          <div class="form-group">
+            <label for="macro-preset">Macronutrient Distribution</label>
+            <select id="macro-preset">
+              <option value="balanced">Balanced &mdash; 50% Carbs / 20% Protein / 30% Fat</option>
+              <option value="highprotein">Higher Protein &mdash; 45% Carbs / 30% Protein / 25% Fat</option>
+              <option value="lowcarb">Lower Carbohydrate &mdash; 35% Carbs / 30% Protein / 35% Fat</option>
+              <option value="custom">Custom Percentages (must total 100%)</option>
+            </select>
+          </div>
+          <div class="form-group full" id="macro-custom-wrap" style="display:none">
+            <label>Custom Macronutrient Split (%)</label>
+            <div class="input-split-3">
+              <div>
+                <label for="macro-carbs-pct" style="font-size:12px;color:#526174">Carbohydrates (%)</label>
+                <input id="macro-carbs-pct" type="number" min="0" max="100" step="any" placeholder="e.g. 40">
+              </div>
+              <div>
+                <label for="macro-protein-pct" style="font-size:12px;color:#526174">Protein (%)</label>
+                <input id="macro-protein-pct" type="number" min="0" max="100" step="any" placeholder="e.g. 30">
+              </div>
+              <div>
+                <label for="macro-fat-pct" style="font-size:12px;color:#526174">Fat (%)</label>
+                <input id="macro-fat-pct" type="number" min="0" max="100" step="any" placeholder="e.g. 30">
+              </div>
+            </div>
+            <p class="hint">The three custom percentages must add up to exactly 100%.</p>
+          </div>
+        </div>
+        <div class="calc-actions">
+          <button type="submit" class="btn-primary">Calculate</button>
+          <button type="button" class="btn-secondary" data-reset="macro">Reset</button>
+        </div>
+        <div id="macro-error" class="control-error" role="alert"></div>
+      </form>
+      <div id="macro-results" class="results-panel" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- Educational Content & FAQs (Synced to Active Tab) -->
+  <section class="info" aria-label="Calculator guide and frequently asked questions">
+    <!-- Edu 1: BMR -->
+    <div id="edu-bmr" class="edu-section active">
+      <h2>BMR Calculator Guide &amp; FAQs</h2>
+      <h3>1. What is this calculator?</h3>
+      <p>The BMR Calculator estimates your Basal Metabolic Rate&mdash;the approximate number of calories your body requires each day just to maintain essential functions while completely at rest, such as breathing, blood circulation, cell repair, and keeping organs functioning.</p>
+      <h3>2. Why is it useful?</h3>
+      <p>Knowing your resting energy baseline helps put daily food intake into context. It is the starting point for estimating total daily calorie expenditure (TDEE) and understanding why energy needs differ across body sizes and ages.</p>
+      <h3>3. How does it work?</h3>
+      <p>It applies the Mifflin&ndash;St Jeor predictive equation using your sex, age, weight in kilograms, and height in centimeters.</p>
+      <h3>4. Formula used</h3>
+      <div class="formula-box">
+        <strong>Men:</strong> BMR = (10 &times; weight in kg) + (6.25 &times; height in cm) &minus; (5 &times; age in years) + 5<br>
+        <strong>Women:</strong> BMR = (10 &times; weight in kg) + (6.25 &times; height in cm) &minus; (5 &times; age in years) &minus; 161
+      </div>
+      <h3>5. Explanation of the formula in simple language</h3>
+      <p>Larger and taller bodies require more energy to maintain tissue at rest, which is why weight and height add to the total. Age subtracts 5 kcal per year to reflect a gradual average decline in resting metabolism over time. The final constant (+5 or &minus;161) adjusts for average physiological differences between men and women studied when the equation was developed.</p>
+      <h3>6. How to use the calculator</h3>
+      <ol>
+        <li>Select Male or Female.</li>
+        <li>Enter your age in whole years.</li>
+        <li>Enter your current body weight in kilograms (kg).</li>
+        <li>Enter your height in centimeters (cm).</li>
+        <li>Click <strong>Calculate</strong> to view your estimated BMR, or <strong>Reset</strong> to clear all fields.</li>
+      </ol>
+      <h3>7. How to understand the result</h3>
+      <p>Your result is expressed in kcal/day. It represents only your baseline resting energy needs&mdash;not the total calories you burn moving around, working, or exercising. To estimate total daily maintenance calories, use the TDEE Calculator.</p>
+      <h3>8. Practical example</h3>
+      <div class="example-box">
+        <p><strong>Example:</strong> A 30-year-old man weighing 70 kg and standing 175 cm tall.</p>
+        <p>BMR = (10 &times; 70) + (6.25 &times; 175) &minus; (5 &times; 30) + 5 = 700 + 1,093.75 &minus; 150 + 5 = <strong>1,649 kcal/day</strong> (rounded).</p>
+      </div>
+      <h3>9. Important limitations</h3>
+      <ul>
+        <li>Predictive equations do not measure muscle mass versus body fat directly.</li>
+        <li>Genetics, hormonal health, medications, and recent weight changes can cause real resting energy expenditure to differ from the formula.</li>
+        <li>Reference: <a class="source-link" href="https://pubmed.ncbi.nlm.nih.gov/2305711/" target="_blank" rel="noopener noreferrer">Mifflin et al. (1990), American Journal of Clinical Nutrition (PubMed)</a>.</li>
+      </ul>
+      <div class="scientific-note" role="note">
+        <strong>10. Safety &amp; Health Disclaimer</strong>
+        <p>This BMR value is a mathematical estimate, not a laboratory measurement such as indirect calorimetry. It should not be treated as a daily eating target on its own or as medical advice.</p>
+      </div>
+
+      <h3>Frequently Asked Questions &mdash; BMR Calculator</h3>
+      <div class="faq-list">
+        <details><summary>What is a normal BMR?</summary><p>There is no single normal BMR because resting energy expenditure varies by body weight, height, age, biological sex, and lean body mass. Many adults fall roughly between 1,200 and 2,000 kcal/day, though larger or more muscular individuals often have higher estimates.</p></details>
+        <details><summary>Is BMR the same as TDEE?</summary><p>No. BMR estimates the energy your body uses at complete rest for basic life-sustaining functions. TDEE adds the calories burned through daily movement, structured exercise, and digesting food.</p></details>
+        <details><summary>Does BMR change with age?</summary><p>Yes. In the Mifflin&ndash;St Jeor equation, BMR decreases by 5 kcal/day for each additional year of age, reflecting the general tendency for resting energy expenditure to decline slightly over adulthood.</p></details>
+        <details><summary>Why is the Mifflin&ndash;St Jeor equation used?</summary><p>Published in 1990 by Mifflin, St Jeor, and colleagues, this equation is widely used in clinical and nutrition practice because it provides a practical, well-studied estimate of resting energy expenditure from height, weight, age, and sex.</p></details>
+        <details><summary>Can BMR be measured more accurately than a formula?</summary><p>Yes. Indirect calorimetry performed in a clinic or laboratory measures oxygen consumption and carbon dioxide production to estimate resting metabolic rate directly.</p></details>
+      </div>
+    </div>
+
+    <!-- Edu 2: TDEE -->
+    <div id="edu-tdee" class="edu-section">
+      <h2>TDEE Calculator Guide &amp; FAQs</h2>
+      <h3>1. What is this calculator?</h3>
+      <p>The TDEE Calculator estimates your Total Daily Energy Expenditure&mdash;the total approximate number of calories your body burns in a typical day, combining resting metabolism with physical activity and everyday movement.</p>
+      <h3>2. Why is it useful?</h3>
+      <p>Your TDEE serves as an estimate of maintenance calories, helping you understand roughly how much energy you use before deciding whether to maintain, lose, or gain weight.</p>
+      <h3>3. How does it work?</h3>
+      <p>First, the calculator computes your BMR using the Mifflin&ndash;St Jeor equation. Then it multiplies your BMR by an activity multiplier representing your average weekly activity level.</p>
+      <h3>4. Formula used</h3>
+      <div class="formula-box">
+        <strong>TDEE</strong> = BMR &times; Activity Multiplier<br>
+        Sedentary: 1.20 | Lightly Active: 1.375 | Moderately Active: 1.55 | Very Active: 1.725 | Extra Active: 1.90
+      </div>
+      <h3>5. Explanation of the formula in simple language</h3>
+      <p>If your body burns 1,600 kcal/day at rest, moving around a desk job still uses some energy (multiplying by 1.20 adds 20%). Regular exercise or a physically demanding job requires a larger multiplier because your muscles burn additional fuel throughout the day.</p>
+      <h3>6. How to use the calculator</h3>
+      <ol>
+        <li>Select your gender and enter age, weight (kg), and height (cm).</li>
+        <li>Choose the activity level that best matches your usual weekly routine.</li>
+        <li>Click <strong>Calculate</strong> to see both BMR and estimated TDEE.</li>
+        <li>Use <strong>Reset</strong> to start a new calculation.</li>
+      </ol>
+      <h3>7. How to understand the result</h3>
+      <p>The estimated TDEE is your approximate maintenance calorie level. Eating close to this number over time generally helps keep body weight steady, though individual results vary.</p>
+      <h3>8. Practical example</h3>
+      <div class="example-box">
+        <p><strong>Example:</strong> Using the 30-year-old man from above (BMR = 1,648.75 kcal/day) who is moderately active (1.55).</p>
+        <p>TDEE = 1,648.75 &times; 1.55 = <strong>2,556 kcal/day</strong> (rounded).</p>
+      </div>
+      <h3>9. Important limitations</h3>
+      <ul>
+        <li>Activity multipliers are broad approximations; two people selecting "Moderately Active" can differ in actual daily burn.</li>
+        <li>Overestimating exercise frequency is one of the most common reasons calculated TDEE runs higher than real maintenance calories.</li>
+        <li>Reference: <a class="source-link" href="https://cancercontrol.cancer.gov/brp/research/group-evaluated-measures/adopt/ree-pal" target="_blank" rel="noopener noreferrer">National Cancer Institute &mdash; REE (Mifflin&ndash;St Jeor) &amp; Physical Activity Level</a>.</li>
+      </ul>
+      <div class="scientific-note" role="note">
+        <strong>10. Safety &amp; Health Disclaimer</strong>
+        <p>TDEE values are general educational estimates, not exact measurements of your metabolism. If you have specific health goals or medical conditions, consult a registered dietitian or healthcare provider.</p>
+      </div>
+
+      <h3>Frequently Asked Questions &mdash; TDEE Calculator</h3>
+      <div class="faq-list">
+        <details><summary>What does maintenance calories mean?</summary><p>Maintenance calories represent the estimated daily calorie intake at which your body weight stays relatively stable over time, matching your Total Daily Energy Expenditure.</p></details>
+        <details><summary>How accurate is TDEE?</summary><p>TDEE is an estimate based on predictive BMR equations and broad activity multipliers. Real daily energy expenditure can vary by several hundred calories depending on body composition, job demands, and unconscious daily movement.</p></details>
+        <details><summary>Which activity level should I choose?</summary><p>Choose the level that reflects your typical weekly routine rather than your single hardest workout day. If you are unsure between two options, starting with the lower multiplier and monitoring weight trends for 2 to 4 weeks is a practical approach.</p></details>
+        <details><summary>Does TDEE include exercise calories?</summary><p>Yes. The activity multiplier already accounts for your general daily movement and regular exercise, so you typically do not need to add workout calories separately on top of TDEE.</p></details>
+        <details><summary>Should I recalculate TDEE as my weight changes?</summary><p>Yes. Significant changes in body weight, age, or training volume affect your estimated energy expenditure, so updating your calculation periodically helps keep estimates relevant.</p></details>
+      </div>
+    </div>
+
+    <!-- Edu 3: Daily Calorie -->
+    <div id="edu-calories" class="edu-section">
+      <h2>Daily Calorie Calculator Guide &amp; FAQs</h2>
+      <h3>1. What is this calculator?</h3>
+      <p>The Daily Calorie Calculator estimates how many calories per day may align with maintaining weight, moderate weight loss, larger weight loss, or moderate weight gain based on your estimated TDEE.</p>
+      <h3>2. Why is it useful?</h3>
+      <p>It translates your activity level and body measurements into a starting calorie reference, while flagging unusually low calculated targets so users avoid overly restrictive intake.</p>
+      <h3>3. How does it work?</h3>
+      <p>It first calculates your BMR (Mifflin&ndash;St Jeor) and maintenance calories (TDEE), then applies a modest calorie adjustment based on your selected goal.</p>
+      <h3>4. Formula used</h3>
+      <div class="formula-box">
+        Maintain Weight: TDEE<br>
+        Moderate Weight Loss: TDEE &minus; 250 kcal/day<br>
+        Larger Weight Loss Estimate: TDEE &minus; 500 kcal/day<br>
+        Moderate Weight Gain: TDEE + 250 kcal/day
+      </div>
+      <h3>5. Explanation of the formula in simple language</h3>
+      <p>Eating slightly fewer calories than you burn creates a calorie deficit that encourages gradual weight loss. Eating slightly more creates a surplus that supports weight gain. Modest changes of 250&ndash;500 kcal/day are commonly used starting references because they are generally easier to sustain than extreme cuts.</p>
+      <h3>6. How to use the calculator</h3>
+      <ol>
+        <li>Enter your gender, age, weight (kg), and height (cm).</li>
+        <li>Select your typical weekly activity level.</li>
+        <li>Choose your goal (maintain, moderate loss, larger loss estimate, or moderate gain).</li>
+        <li>Click <strong>Calculate</strong> to compare maintenance calories with your goal-based estimate.</li>
+      </ol>
+      <h3>7. How to understand the result</h3>
+      <p>Review both your estimated maintenance calories and the adjusted goal figure. If a calculated loss target falls below general minimum reference levels (commonly cited screening levels of 1,200 kcal/day for women or 1,500 kcal/day for men), a warning banner advises seeking professional guidance.</p>
+      <h3>8. Practical example</h3>
+      <div class="example-box">
+        <p><strong>Example:</strong> A woman with an estimated TDEE of 2,000 kcal/day choosing Moderate Weight Loss.</p>
+        <p>Goal Estimate = 2,000 &minus; 250 = <strong>1,750 kcal/day</strong>.</p>
+      </div>
+      <h3>9. Important limitations</h3>
+      <ul>
+        <li>These adjustments do not account for metabolic adaptation, water fluctuations, hormonal conditions, or nutrient quality.</li>
+        <li>Calorie needs change as body weight changes, so fixed targets should be viewed as flexible starting points.</li>
+        <li>Reference: <a class="source-link" href="https://pubmed.ncbi.nlm.nih.gov/2305711/" target="_blank" rel="noopener noreferrer">Mifflin&ndash;St Jeor Equation (PubMed)</a>.</li>
+      </ul>
+      <div class="scientific-note" role="note">
+        <strong>10. Safety &amp; Health Disclaimer</strong>
+        <p>Daily calorie estimates are general educational references, not personalized medical prescriptions. Avoid extreme calorie restriction, and consult a doctor or registered dietitian before starting any weight-change plan&mdash;especially if you are pregnant, breastfeeding, under 18, or have a medical condition.</p>
+      </div>
+
+      <h3>Frequently Asked Questions &mdash; Daily Calorie Calculator</h3>
+      <div class="faq-list">
+        <details><summary>Should I eat below my BMR to lose weight?</summary><p>Very low calorie intakes can make it difficult to meet basic nutrient needs and maintain energy levels. Always discuss low calorie targets with a doctor or registered dietitian before following them.</p></details>
+        <details><summary>How much of a calorie reduction is considered moderate?</summary><p>This calculator shows both a modest reduction of 250 kcal/day and a larger reduction of 500 kcal/day below estimated maintenance calories as general reference options.</p></details>
+        <details><summary>Do I need to eat the exact same number of calories every day?</summary><p>No. Daily energy intake naturally fluctuates. Most people find weekly average intake easier and more sustainable to track than hitting an exact daily figure.</p></details>
+        <details><summary>Why did the calculator show a safety warning for my target?</summary><p>The calculator may show a caution below commonly cited screening levels (1,200 kcal/day for women or 1,500 kcal/day for men). These are not universal safe minimums; individual needs vary, so discuss low-calorie plans with a qualified healthcare professional.</p></details>
+        <details><summary>Does this calculator account for pregnancy or medical conditions?</summary><p>No. Pregnancy, breastfeeding, thyroid conditions, recovery from illness, and certain medications change calorie needs significantly and require individualized clinical guidance.</p></details>
+      </div>
+    </div>
+
+    <!-- Edu 4: Protein Intake -->
+    <div id="edu-protein" class="edu-section">
+      <h2>Protein Intake Calculator Guide &amp; FAQs</h2>
+      <h3>1. What is this calculator?</h3>
+      <p>The Protein Intake Calculator estimates your daily protein reference range in grams based on your body weight in kilograms and your general activity level or training goal.</p>
+      <h3>2. Why is it useful?</h3>
+      <p>Protein supports muscle maintenance, tissue repair, immune function, and fullness after meals. Having a realistic gram range makes meal planning more straightforward.</p>
+      <h3>3. How does it work?</h3>
+      <p>It multiplies your body weight in kilograms by a reference factor (g/kg/day) selected from common adult nutrition and exercise science guidelines.</p>
+      <h3>4. Formula used</h3>
+      <div class="formula-box">
+        <strong>Daily Protein (g)</strong> = Body Weight (kg) &times; Selected Protein Factor (g/kg)<br>
+        General Adult: 0.8 | Light Activity: 1.2 | Regular Exercise: 1.4&ndash;1.6 | Muscle Building / Intensive Training: 1.6&ndash;2.0
+      </div>
+      <h3>5. Explanation of the formula in simple language</h3>
+      <p>Each factor represents how many grams of protein correspond to 1 kilogram of body weight. For example, 0.8 g/kg is the general adult baseline, while active people training regularly often use higher ranges to support muscle recovery.</p>
+      <h3>6. How to use the calculator</h3>
+      <ol>
+        <li>Enter your body weight in kilograms (kg).</li>
+        <li>Select the activity or goal option that best reflects your routine.</li>
+        <li>Click <strong>Calculate</strong> to see your estimated daily protein range and an example meal distribution.</li>
+      </ol>
+      <h3>7. How to understand the result</h3>
+      <p>Your result shows either a single reference value or a lower-to-upper range in grams per day, along with an example of splitting that amount across three meals.</p>
+      <h3>8. Practical example</h3>
+      <div class="example-box">
+        <p><strong>Example:</strong> A 70 kg adult doing regular exercise (1.4&ndash;1.6 g/kg).</p>
+        <p>Lower estimate: 70 &times; 1.4 = <strong>98 g/day</strong>. Upper estimate: 70 &times; 1.6 = <strong>112 g/day</strong> (about 33&ndash;37 g across 3 meals).</p>
+      </div>
+      <h3>9. Important limitations</h3>
+      <ul>
+        <li>Body-weight-based formulas can overestimate needs for individuals with a higher percentage of body fat.</li>
+        <li>Higher protein targets are not necessary for everyone; balance protein with carbohydrates, fats, and fiber.</li>
+        <li>Reference: General Dietary Reference Intakes from the <a class="source-link" href="https://www.nationalacademies.org/our-work/dietary-reference-intakes-for-electrolytes-and-water/" target="_blank" rel="noopener noreferrer">National Academies</a>.</li>
+      </ul>
+      <div class="scientific-note" role="note">
+        <strong>10. Safety &amp; Health Disclaimer</strong>
+        <p>Protein estimates are for healthy adults as general educational guidance. Individuals with kidney disease, liver conditions, or other relevant medical concerns should consult a doctor or registered dietitian before increasing protein intake.</p>
+      </div>
+
+      <h3>Frequently Asked Questions &mdash; Protein Intake Calculator</h3>
+      <div class="faq-list">
+        <details><summary>How much protein does an average adult need?</summary><p>The general adult reference factor used here is 0.8 g of protein per kilogram of body weight per day for healthy adults with minimal physical activity.</p></details>
+        <details><summary>Is more protein always better?</summary><p>No. Eating far above your actual needs does not automatically build extra muscle and may displace other important nutrients like fiber, fruits, vegetables, and healthy fats.</p></details>
+        <details><summary>How should I spread protein across meals?</summary><p>Many people find it practical to divide daily protein relatively evenly across three main meals, or across three meals plus a protein-containing snack.</p></details>
+        <details><summary>Are high protein targets safe for people with kidney disease?</summary><p>People with kidney disease or reduced kidney function often need tailored protein limits. Always consult a doctor or registered dietitian before increasing protein intake.</p></details>
+        <details><summary>Do plant-based proteins count toward my daily total?</summary><p>Yes. Foods like beans, lentils, tofu, tempeh, nuts, seeds, and whole grains all contribute to your total daily protein intake.</p></details>
+      </div>
+    </div>
+
+    <!-- Edu 5: Macronutrient -->
+    <div id="edu-macro" class="edu-section">
+      <h2>Macronutrient Calculator Guide &amp; FAQs</h2>
+      <h3>1. What is this calculator?</h3>
+      <p>The Macronutrient Calculator converts a daily calorie target into estimated grams of carbohydrates, protein, and dietary fat based on either preset or custom percentage splits.</p>
+      <h3>2. Why is it useful?</h3>
+      <p>Calories tell you how much energy you consume, while macronutrients tell you where that energy comes from. Seeing gram targets helps translate abstract percentages into everyday meals.</p>
+      <h3>3. How does it work?</h3>
+      <p>It multiplies your daily calorie target by each macronutrient&rsquo;s percentage, then divides by the standard energy density (kcal per gram) for that nutrient.</p>
+      <h3>4. Formula used</h3>
+      <div class="formula-box">
+        <strong>Carbohydrates (g)</strong> = (Calories &times; Carb %) &divide; 4<br>
+        <strong>Protein (g)</strong> = (Calories &times; Protein %) &divide; 4<br>
+        <strong>Fat (g)</strong> = (Calories &times; Fat %) &divide; 9
+      </div>
+      <h3>5. Explanation of the formula in simple language</h3>
+      <p>Each gram of carbohydrate or protein supplies roughly 4 calories, while each gram of fat supplies roughly 9 calories (more than twice as energy-dense). Dividing calorie shares by 4 or 9 turns percentages into gram amounts.</p>
+      <h3>6. How to use the calculator</h3>
+      <ol>
+        <li>Enter your daily calorie target in kcal.</li>
+        <li>Choose one of the three distinct preset splits (Balanced, Higher Protein, Lower Carbohydrate) or select Custom Percentages.</li>
+        <li>If using custom percentages, ensure they add up to exactly 100%.</li>
+        <li>Click <strong>Calculate</strong> to see grams per day and the visual percentage breakdown.</li>
+      </ol>
+      <h3>7. How to understand the result</h3>
+      <p>Compare your chosen percentages against the general adult Acceptable Macronutrient Distribution Ranges (AMDR): <strong>Carbohydrates 45&ndash;65%</strong>, <strong>Protein 10&ndash;35%</strong>, and <strong>Fat 20&ndash;35%</strong> of daily calories. These are general reference ranges, not rigid individual prescriptions.</p>
+      <h3>8. Practical example</h3>
+      <div class="example-box">
+        <p><strong>Example:</strong> A 2,000 kcal/day Balanced split (50% Carbs / 20% Protein / 30% Fat).</p>
+        <p>Carbs: (2,000 &times; 0.50) &divide; 4 = <strong>250 g</strong> | Protein: (2,000 &times; 0.20) &divide; 4 = <strong>100 g</strong> | Fat: (2,000 &times; 0.30) &divide; 9 = <strong>67 g</strong> (rounded).</p>
+      </div>
+      <h3>9. Important limitations</h3>
+      <ul>
+        <li>Macronutrient totals do not measure food quality, fiber, vitamins, minerals, or sodium.</li>
+        <li>The Lower Carbohydrate preset (35% carbs) falls below the standard 45&ndash;65% adult reference range and is provided purely as an optional comparison split.</li>
+      </ul>
+      <div class="scientific-note" role="note">
+        <strong>10. Safety &amp; Health Disclaimer</strong>
+        <p>Preset splits and general AMDR ranges are for informational use only and do not substitute for individualized dietary advice from a registered dietitian or healthcare provider.</p>
+      </div>
+
+      <h3>Frequently Asked Questions &mdash; Macronutrient Calculator</h3>
+      <div class="faq-list">
+        <details><summary>Why are carbs and protein 4 kcal/g while fat is 9 kcal/g?</summary><p>These are the standard Atwater energy density values commonly used on nutrition labels: carbohydrates and protein provide roughly 4 kcal per gram, while dietary fat provides roughly 9 kcal per gram.</p></details>
+        <details><summary>What are the adult acceptable macronutrient distribution ranges?</summary><p>General adult reference ranges from the National Academies are 45&ndash;65% of daily calories from carbohydrates, 10&ndash;35% from protein, and 20&ndash;35% from fat.</p></details>
+        <details><summary>Why must custom percentages add up to 100%?</summary><p>Because the calculator divides your entire daily calorie target among carbohydrates, protein, and fat, the three shares must equal exactly 100%.</p></details>
+        <details><summary>Can I follow a macronutrient split outside the general reference ranges?</summary><p>Some specific sports or clinical diets use different splits, such as lower-carbohydrate plans. Discuss plans outside standard adult reference ranges with a qualified nutrition professional.</p></details>
+        <details><summary>Are macronutrient grams based on cooked or raw food weight?</summary><p>Macronutrient grams measure the nutrient content inside food, not the total weight of the food itself. Always check nutrition labels or reliable food databases for nutrient grams.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bottom Cross-Page Navigation -->
+  <section class="info" aria-labelledby="explore-heading">
+    <h2 id="explore-heading">Explore All Health &amp; Fitness Calculators</h2>
+    <p>Switch between all four CalcConvert Health &amp; Fitness pages covering 20 independent calculators.</p>
+    <div class="explore-grid">
+      <a class="explore-card" href="body-weight-measurement-calculators.html">
+        <strong>Body Weight &amp; Measurement</strong>
+        <span>BMI, Ideal Weight, Body Fat, WHtR &amp; WHR</span>
+      </a>
+      <a class="explore-card current" href="calories-nutrition-calculators.html" aria-current="page">
+        <strong>Calories &amp; Nutrition</strong>
+        <span>Current page &mdash; BMR, TDEE, Calories, Protein &amp; Macros</span>
+      </a>
+      <a class="explore-card" href="fitness-exercise-calculators.html">
+        <strong>Fitness &amp; Exercise</strong>
+        <span>1RM, HR Zones, Target HR, Pace &amp; Distance</span>
+      </a>
+      <a class="explore-card" href="health-lifestyle-calculators.html">
+        <strong>Health &amp; Lifestyle</strong>
+        <span>Water, Deficit, Surplus, Due Date &amp; Sleep</span>
+      </a>
+    </div>
+    <div class="explore-home-wrap">
+      <a href="https://calcconvert.calcconvert.workers.dev/" class="btn-secondary back-home-btn">&larr; Back to Home</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="logo" style="color:white">CalcConvert</div>
+  <p>Free Online Calculators &amp; Converters for Everyone</p>
+  <div style="margin:20px 0;line-height:2.5">
+    <a href="https://calcconvert.calcconvert.workers.dev/">Home</a>
+    <a href="about-us.html">About Us</a>
+    <a href="contact-us.html">Contact Us</a>
+    <a href="privacy-policy.html">Privacy Policy</a>
+    <a href="terms-and-conditions.html">Terms &amp; Conditions</a>
+  </div>
+  <p>&copy; 2026 CalcConvert. All rights reserved.</p>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  function roundTo(val, decimals) {
+    var factor = Math.pow(10, decimals);
+    return Math.round((val + Number.EPSILON) * factor) / factor;
+  }
+
+  function formatInt(val) {
+    return Math.round(val).toLocaleString('en-US');
+  }
+
+  function parsePositive(raw, label, min, max) {
+    if (raw === null || raw === undefined || String(raw).trim() === '') {
+      return { ok: false, error: 'Please enter a value for ' + label + '.' };
+    }
+    var num = Number(raw);
+    if (!Number.isFinite(num) || num <= 0) {
+      return { ok: false, error: label + ' must be a valid number greater than zero.' };
+    }
+    if (typeof min === 'number' && num < min) {
+      return { ok: false, error: label + ' must be at least ' + min + '.' };
+    }
+    if (typeof max === 'number' && num > max) {
+      return { ok: false, error: label + ' must be ' + max + ' or less.' };
+    }
+    return { ok: true, value: num };
+  }
+
+  function parseAge(raw) {
+    var r = parsePositive(raw, 'Age (years)', 18, 120);
+    if (!r.ok) return r;
+    if (!Number.isInteger(r.value)) {
+      return { ok: false, error: 'Age must be a whole number between 18 and 120 years.' };
+    }
+    return r;
+  }
+
+  function calcMifflinBmr(gender, age, weightKg, heightCm) {
+    var base = (10 * weightKg) + (6.25 * heightCm) - (5 * age);
+    return gender === 'male' ? base + 5 : base - 161;
+  }
+
+  function showError(el, msg) {
+    el.textContent = msg;
+    el.style.display = 'block';
+  }
+
+  function clearError(el) {
+    el.textContent = '';
+    el.style.display = 'none';
+  }
+
+  function hideResults(el) {
+    el.innerHTML = '';
+    el.classList.remove('visible');
+  }
+
+  // Tabs & synced educational sections
+  var tabs = document.querySelectorAll('.calc-tab');
+  var panels = document.querySelectorAll('.calc-panel');
+  var edus = document.querySelectorAll('.edu-section');
+
+  tabs.forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      var target = tab.getAttribute('data-calc');
+      tabs.forEach(function (t) {
+        var active = t.getAttribute('data-calc') === target;
+        t.classList.toggle('active', active);
+        t.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+      panels.forEach(function (p) {
+        p.classList.toggle('active', p.id === 'panel-' + target);
+      });
+      edus.forEach(function (e) {
+        e.classList.toggle('active', e.id === 'edu-' + target);
+      });
+    });
+  });
+
+  // Custom macro toggle
+  var macroPreset = document.getElementById('macro-preset');
+  var macroCustomWrap = document.getElementById('macro-custom-wrap');
+  macroPreset.addEventListener('change', function () {
+    macroCustomWrap.style.display = this.value === 'custom' ? 'flex' : 'none';
+  });
+
+  var ACTIVITY_LABELS = {
+    '1.2': 'Sedentary (1.20)',
+    '1.375': 'Lightly Active (1.375)',
+    '1.55': 'Moderately Active (1.55)',
+    '1.725': 'Very Active (1.725)',
+    '1.9': 'Extra Active (1.90)'
+  };
+
+  // 1. BMR Calculator
+  document.getElementById('form-bmr').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var errEl = document.getElementById('bmr-error');
+    var resEl = document.getElementById('bmr-results');
+    clearError(errEl);
+
+    var gender = document.getElementById('bmr-gender').value;
+    var age = parseAge(document.getElementById('bmr-age').value);
+    if (!age.ok) { hideResults(resEl); showError(errEl, age.error); return; }
+    var wt = parsePositive(document.getElementById('bmr-weight').value, 'Weight (kg)', 20, 400);
+    if (!wt.ok) { hideResults(resEl); showError(errEl, wt.error); return; }
+    var ht = parsePositive(document.getElementById('bmr-height').value, 'Height (cm)', 100, 260);
+    if (!ht.ok) { hideResults(resEl); showError(errEl, ht.error); return; }
+
+    var bmr = calcMifflinBmr(gender, age.value, wt.value, ht.value);
+    if (!Number.isFinite(bmr) || bmr <= 0) {
+      hideResults(resEl);
+      showError(errEl, 'The entered values produced an invalid BMR. Please double-check your inputs.');
+      return;
+    }
+
+    resEl.innerHTML =
+      '<div class="results-header">' +
+        '<h4 class="results-title">BMR Calculation Results</h4>' +
+        '<span class="status-badge badge-info">Mifflin&ndash;St Jeor Estimate</span>' +
+      '</div>' +
+      '<div class="metrics-grid two-col">' +
+        '<div class="metric-box"><small>Estimated BMR</small><strong>' + formatInt(bmr) + ' kcal/day</strong><span class="sub-val">Resting energy expenditure</span></div>' +
+        '<div class="metric-box"><small>Equation Used</small><strong>Mifflin&ndash;St Jeor</strong><span class="sub-val">' + (gender === 'male' ? 'Male' : 'Female') + ', ' + age.value + ' yrs, ' + roundTo(wt.value, 1) + ' kg, ' + roundTo(ht.value, 1) + ' cm</span></div>' +
+      '</div>' +
+      '<div class="result-explanation">' +
+        '<p><strong>What BMR means:</strong> This is an estimate of the calories your body needs daily to sustain vital functions (breathing, circulation, organ activity) at complete rest.</p>' +
+        '<p><strong>BMR vs. daily calorie needs:</strong> Total daily calorie requirements (TDEE) are higher than BMR because they also account for movement, exercise, and digestion.</p>' +
+      '</div>' +
+      '<div class="result-note"><strong>Note:</strong> This is a formula-based estimate, not a direct laboratory measurement.</div>';
+    resEl.classList.add('visible');
+  });
+
+  // 2. TDEE Calculator
+  document.getElementById('form-tdee').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var errEl = document.getElementById('tdee-error');
+    var resEl = document.getElementById('tdee-results');
+    clearError(errEl);
+
+    var gender = document.getElementById('tdee-gender').value;
+    var age = parseAge(document.getElementById('tdee-age').value);
+    if (!age.ok) { hideResults(resEl); showError(errEl, age.error); return; }
+    var wt = parsePositive(document.getElementById('tdee-weight').value, 'Weight (kg)', 20, 400);
+    if (!wt.ok) { hideResults(resEl); showError(errEl, wt.error); return; }
+    var ht = parsePositive(document.getElementById('tdee-height').value, 'Height (cm)', 100, 260);
+    if (!ht.ok) { hideResults(resEl); showError(errEl, ht.error); return; }
+
+    var actVal = document.getElementById('tdee-activity').value;
+    var mult = Number(actVal);
+    var bmr = calcMifflinBmr(gender, age.value, wt.value, ht.value);
+    if (!Number.isFinite(bmr) || bmr <= 0) {
+      hideResults(resEl);
+      showError(errEl, 'The entered values produced an invalid calculation. Please verify your inputs.');
+      return;
+    }
+    var tdee = bmr * mult;
+
+    resEl.innerHTML =
+      '<div class="results-header">' +
+        '<h4 class="results-title">TDEE Calculation Results</h4>' +
+        '<span class="status-badge badge-healthy">Estimated Maintenance Calories</span>' +
+      '</div>' +
+      '<div class="metrics-grid">' +
+        '<div class="metric-box"><small>Estimated BMR</small><strong>' + formatInt(bmr) + ' kcal/day</strong><span class="sub-val">At complete rest</span></div>' +
+        '<div class="metric-box"><small>Activity Multiplier</small><strong>&times; ' + mult + '</strong><span class="sub-val">' + ACTIVITY_LABELS[actVal] + '</span></div>' +
+        '<div class="metric-box"><small>Estimated TDEE</small><strong>' + formatInt(tdee) + ' kcal/day</strong><span class="sub-val">Approximate maintenance</span></div>' +
+      '</div>' +
+      '<div class="result-explanation">' +
+        '<p><strong>Maintenance calories:</strong> Consuming roughly ' + formatInt(tdee) + ' kcal/day typically helps keep body weight relatively stable if your selected activity level matches your routine.</p>' +
+        '<p><strong>Reminder:</strong> Activity multipliers are approximate averages. Real daily energy expenditure can vary noticeably from person to person.</p>' +
+      '</div>';
+    resEl.classList.add('visible');
+  });
+
+  // 3. Daily Calorie Calculator
+  document.getElementById('form-calories').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var errEl = document.getElementById('calories-error');
+    var resEl = document.getElementById('calories-results');
+    clearError(errEl);
+
+    var gender = document.getElementById('cal-gender').value;
+    var age = parseAge(document.getElementById('cal-age').value);
+    if (!age.ok) { hideResults(resEl); showError(errEl, age.error); return; }
+    var wt = parsePositive(document.getElementById('cal-weight').value, 'Weight (kg)', 20, 400);
+    if (!wt.ok) { hideResults(resEl); showError(errEl, wt.error); return; }
+    var ht = parsePositive(document.getElementById('cal-height').value, 'Height (cm)', 100, 260);
+    if (!ht.ok) { hideResults(resEl); showError(errEl, ht.error); return; }
+
+    var mult = Number(document.getElementById('cal-activity').value);
+    var goal = document.getElementById('cal-goal').value;
+    var bmr = calcMifflinBmr(gender, age.value, wt.value, ht.value);
+    if (!Number.isFinite(bmr) || bmr <= 0) {
+      hideResults(resEl);
+      showError(errEl, 'The entered values produced an invalid calculation. Please verify your inputs.');
+      return;
+    }
+    var tdee = bmr * mult;
+    var target = tdee;
+    var goalLabel = 'Maintain Weight';
+    var goalDesc = 'Matches estimated maintenance calories to help keep body weight steady.';
+    var badgeClass = 'badge-healthy';
+
+    if (goal === 'lose_mod') {
+      target = tdee - 250;
+      goalLabel = 'Moderate Weight Loss';
+      goalDesc = 'Uses a modest 250 kcal/day reduction below estimated maintenance calories.';
+      badgeClass = 'badge-info';
+    } else if (goal === 'lose_sub') {
+      target = tdee - 500;
+      goalLabel = 'Larger Weight Loss Estimate';
+      goalDesc = 'Uses a 500 kcal/day reduction below estimated maintenance calories.';
+      badgeClass = 'badge-caution';
+    } else if (goal === 'gain_mod') {
+      target = tdee + 250;
+      goalLabel = 'Moderate Weight Gain';
+      goalDesc = 'Adds 250 kcal/day above estimated maintenance calories to support gradual weight gain.';
+      badgeClass = 'badge-info';
+    }
+
+    if (!Number.isFinite(target) || target <= 0) {
+      hideResults(resEl);
+      showError(errEl, 'The selected goal produces a zero or negative calorie target from these inputs. Please review your age, height, weight, and goal selections.');
+      return;
+    }
+
+    var cautionLevel = gender === 'male' ? 1500 : 1200;
+    var lowWarning = '';
+    if (target < cautionLevel) {
+      badgeClass = 'badge-caution';
+      lowWarning = '<div class="result-note"><strong>Nutrition Caution:</strong> Your estimated target is below a commonly cited screening level (' + formatInt(cautionLevel) + ' kcal/day for ' + (gender === 'male' ? 'men' : 'women') + '). These figures are not universal safe minimums. Individual energy and nutrient needs vary; do not treat this threshold as a personal prescription. Discuss a low-calorie plan with a qualified healthcare professional or registered dietitian.</div>';
+    }
+
+    resEl.innerHTML =
+      '<div class="results-header">' +
+        '<h4 class="results-title">Daily Calorie Goal Results</h4>' +
+        '<span class="status-badge ' + badgeClass + '">' + goalLabel + '</span>' +
+      '</div>' +
+      '<div class="metrics-grid">' +
+        '<div class="metric-box"><small>Maintenance Calories</small><strong>' + formatInt(tdee) + ' kcal/day</strong><span class="sub-val">Estimated TDEE</span></div>' +
+        '<div class="metric-box"><small>Goal-Based Target</small><strong>' + formatInt(target) + ' kcal/day</strong><span class="sub-val">' + goalLabel + '</span></div>' +
+        '<div class="metric-box"><small>Daily Adjustment</small><strong>' + (target - tdee >= 0 ? '+' : '&minus;') + formatInt(Math.abs(target - tdee)) + ' kcal</strong><span class="sub-val">Relative to maintenance</span></div>' +
+      '</div>' +
+      '<div class="result-explanation">' +
+        '<p>' + goalDesc + '</p>' +
+        '<p>These figures are general adult estimates, not personalized medical prescriptions. The Mifflin&ndash;St Jeor equation is not intended for children or adolescents. Adjust gradually based on real-world progress and professional guidance.</p>' +
+      '</div>' +
+      lowWarning;
+    resEl.classList.add('visible');
+  });
+
+  // 4. Protein Intake Calculator
+  document.getElementById('form-protein').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var errEl = document.getElementById('protein-error');
+    var resEl = document.getElementById('protein-results');
+    clearError(errEl);
+
+    var wt = parsePositive(document.getElementById('pro-weight').value, 'Weight (kg)', 20, 400);
+    if (!wt.ok) { hideResults(resEl); showError(errEl, wt.error); return; }
+
+    var goal = document.getElementById('pro-goal').value;
+    var configs = {
+      general: { label: 'General Adult Reference', low: 0.8, high: 0.8, note: 'Standard reference baseline for healthy adults with minimal physical activity.' },
+      light: { label: 'Light Activity', low: 1.2, high: 1.2, note: 'Common reference factor for adults engaging in light, regular movement.' },
+      regular: { label: 'Regular Exercise', low: 1.4, high: 1.6, note: 'Moderate-to-higher range commonly used to support recovery from consistent exercise.' },
+      muscle: { label: 'Muscle Building / Intensive Training', low: 1.6, high: 2.0, note: 'Upper reference range commonly used by adults performing intensive resistance or endurance training.' }
+    };
+    var cfg = configs[goal];
+    var lowG = wt.value * cfg.low;
+    var highG = wt.value * cfg.high;
+    var isRange = cfg.low !== cfg.high;
+    var factorText = isRange ? cfg.low.toFixed(1) + '&ndash;' + cfg.high.toFixed(1) + ' g/kg' : cfg.low.toFixed(1) + ' g/kg';
+    var proteinText = isRange ? Math.round(lowG) + '&ndash;' + Math.round(highG) + ' g/day' : Math.round(lowG) + ' g/day';
+    var meal3Text = isRange ? Math.round(lowG / 3) + '&ndash;' + Math.round(highG / 3) + ' g per meal' : Math.round(lowG / 3) + ' g per meal';
+    var meal4Text = isRange ? Math.round(lowG / 4) + '&ndash;' + Math.round(highG / 4) + ' g per feeding' : Math.round(lowG / 4) + ' g per feeding';
+
+    resEl.innerHTML =
+      '<div class="results-header">' +
+        '<h4 class="results-title">Daily Protein Estimate</h4>' +
+        '<span class="status-badge badge-info">' + cfg.label + '</span>' +
+      '</div>' +
+      '<div class="metrics-grid">' +
+        '<div class="metric-box"><small>Selected Factor</small><strong>' + factorText + '</strong><span class="sub-val">Grams per kg body weight</span></div>' +
+        '<div class="metric-box"><small>Estimated Daily Protein</small><strong>' + proteinText + '</strong><span class="sub-val">At ' + roundTo(wt.value, 1) + ' kg body weight</span></div>' +
+        '<div class="metric-box"><small>Example Meal Split (3 Meals)</small><strong>' + meal3Text + '</strong><span class="sub-val">Or ~' + meal4Text + ' (3 meals + snack)</span></div>' +
+      '</div>' +
+      '<div class="result-explanation">' +
+        '<p>' + cfg.note + '</p>' +
+        '<p>Higher protein targets are not necessary for everyone. People with kidney disease or other relevant medical conditions should seek advice from a doctor or registered dietitian before increasing protein intake.</p>' +
+      '</div>';
+    resEl.classList.add('visible');
+  });
+
+  // 5. Macronutrient Calculator
+  document.getElementById('form-macro').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var errEl = document.getElementById('macro-error');
+    var resEl = document.getElementById('macro-results');
+    clearError(errEl);
+
+    var cal = parsePositive(document.getElementById('macro-calories').value, 'Daily calorie target (kcal)', 500, 10000);
+    if (!cal.ok) { hideResults(resEl); showError(errEl, cal.error); return; }
+
+    var preset = macroPreset.value;
+    var cPct = 50, pPct = 20, fPct = 30;
+    var presetLabel = 'Balanced';
+
+    if (preset === 'highprotein') {
+      cPct = 45; pPct = 30; fPct = 25; presetLabel = 'Higher Protein';
+    } else if (preset === 'lowcarb') {
+      cPct = 35; pPct = 30; fPct = 35; presetLabel = 'Lower Carbohydrate';
+    } else if (preset === 'custom') {
+      presetLabel = 'Custom Split';
+      var cRaw = document.getElementById('macro-carbs-pct').value.trim();
+      var pRaw = document.getElementById('macro-protein-pct').value.trim();
+      var fRaw = document.getElementById('macro-fat-pct').value.trim();
+      if (cRaw === '' || pRaw === '' || fRaw === '') {
+        hideResults(resEl);
+        showError(errEl, 'Please enter values for all three custom macronutrient percentages.');
+        return;
+      }
+      cPct = Number(cRaw); pPct = Number(pRaw); fPct = Number(fRaw);
+      if (!Number.isFinite(cPct) || !Number.isFinite(pPct) || !Number.isFinite(fPct) || cPct < 0 || pPct < 0 || fPct < 0) {
+        hideResults(resEl);
+        showError(errEl, 'Custom percentages must be valid non-negative numbers.');
+        return;
+      }
+      var sum = cPct + pPct + fPct;
+      if (Math.abs(sum - 100) > 0.01) {
+        hideResults(resEl);
+        showError(errEl, 'Custom percentages currently total ' + roundTo(sum, 2) + '%. They must add up to exactly 100%.');
+        return;
+      }
+    }
+
+    var carbsG = (cal.value * (cPct / 100)) / 4;
+    var proteinG = (cal.value * (pPct / 100)) / 4;
+    var fatG = (cal.value * (fPct / 100)) / 9;
+    var outsideAmdr = (cPct < 45 || cPct > 65 || pPct < 10 || pPct > 35 || fPct < 20 || fPct > 35);
+
+    resEl.innerHTML =
+      '<div class="results-header">' +
+        '<h4 class="results-title">Macronutrient Breakdown (' + presetLabel + ')</h4>' +
+        '<span class="status-badge badge-info">' + formatInt(cal.value) + ' kcal/day</span>' +
+      '</div>' +
+      '<div class="metrics-grid">' +
+        '<div class="metric-box"><small>Carbohydrates (' + roundTo(cPct, 1) + '%)</small><strong>' + Math.round(carbsG) + ' g/day</strong><span class="sub-val">' + formatInt(cal.value * cPct / 100) + ' kcal (4 kcal/g)</span></div>' +
+        '<div class="metric-box"><small>Protein (' + roundTo(pPct, 1) + '%)</small><strong>' + Math.round(proteinG) + ' g/day</strong><span class="sub-val">' + formatInt(cal.value * pPct / 100) + ' kcal (4 kcal/g)</span></div>' +
+        '<div class="metric-box"><small>Fat (' + roundTo(fPct, 1) + '%)</small><strong>' + Math.round(fatG) + ' g/day</strong><span class="sub-val">' + formatInt(cal.value * fPct / 100) + ' kcal (9 kcal/g)</span></div>' +
+      '</div>' +
+      '<div class="range-visual">' +
+        '<div class="range-label-row"><span>Calorie Distribution</span><span>Total: 100%</span></div>' +
+        '<div class="range-bar">' +
+          '<div class="range-seg seg-carbs" style="width:' + cPct + '%"></div>' +
+          '<div class="range-seg seg-protein" style="width:' + pPct + '%"></div>' +
+          '<div class="range-seg seg-fat" style="width:' + fPct + '%"></div>' +
+        '</div>' +
+        '<div class="legend-row">' +
+          '<span><i class="legend-dot seg-carbs"></i>Carbs: ' + roundTo(cPct, 1) + '%</span>' +
+          '<span><i class="legend-dot seg-protein"></i>Protein: ' + roundTo(pPct, 1) + '%</span>' +
+          '<span><i class="legend-dot seg-fat"></i>Fat: ' + roundTo(fPct, 1) + '%</span>' +
+        '</div>' +
+      '</div>' +
+      '<div class="result-explanation">' +
+        '<ul>' +
+          '<li><strong>Carbohydrates:</strong> Primary quick energy source for the brain and active muscles.</li>' +
+          '<li><strong>Protein:</strong> Supports tissue repair, immune function, enzymes, and muscle maintenance.</li>' +
+          '<li><strong>Fat:</strong> Supports hormone production, vitamin absorption, and sustained energy.</li>' +
+        '</ul>' +
+        '<p style="margin-top:8px"><strong>General adult reference ranges (AMDR):</strong> Carbohydrates 45&ndash;65%, Protein 10&ndash;35%, Fat 20&ndash;35% of daily calories. These are population references, not individualized prescriptions.</p>' +
+      '</div>' +
+      (outsideAmdr ? '<div class="result-note"><strong>Note:</strong> This split falls outside the general adult AMDR reference ranges (45&ndash;65% carbs, 10&ndash;35% protein, 20&ndash;35% fat). Consider consulting a dietitian before adopting a specialized split long term.</div>' : '');
+    resEl.classList.add('visible');
+  });
+
+  // Reset buttons
+  document.querySelectorAll('[data-reset]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var key = btn.getAttribute('data-reset');
+      document.getElementById('form-' + key).reset();
+      clearError(document.getElementById(key + '-error'));
+      hideResults(document.getElementById(key + '-results'));
+      if (key === 'macro') {
+        macroCustomWrap.style.display = 'none';
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>

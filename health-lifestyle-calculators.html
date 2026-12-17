@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%231769e0%27/%3E%3Ctext x=%2732%27 y=%2744%27 font-family=%27Arial,sans-serif%27 font-size=%2740%27 font-weight=%27700%27 text-anchor=%27middle%27 fill=%27white%27%3EC%3C/text%3E%3C/svg%3E">
+<meta name="description" content="Calculate daily water intake reference, calorie deficit, calorie surplus, pregnancy due date, and actual sleep duration with five free lifestyle calculators on CalcConvert.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://calcconvert.calcconvert.workers.dev/health-lifestyle-calculators">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Health &amp; Lifestyle Calculators | CalcConvert">
+<meta property="og:description" content="Calculate daily water intake reference, calorie deficit, calorie surplus, pregnancy due date, and actual sleep duration with five free lifestyle calculators on CalcConvert.">
+<meta property="og:url" content="https://calcconvert.calcconvert.workers.dev/health-lifestyle-calculators">
+<meta property="og:site_name" content="CalcConvert">
+<title>Health &amp; Lifestyle Calculators | CalcConvert</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f7fb;color:#202b3c;line-height:1.6}
+header{background:#202b3c;padding:17px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.logo{font-size:23px;font-weight:bold;color:#fff;text-decoration:none}
+.logo span{color:#60a5fa}
+.container{width:min(1120px,94%);margin:32px auto}
+.intro{text-align:center;margin-bottom:25px}
+.intro h1{font-size:30px;margin:0 0 8px;color:#202b3c}
+.intro p{color:#526174;margin:0 auto;max-width:780px}
+.card,.info{background:#fff;border-radius:12px;padding:25px;margin-bottom:22px;box-shadow:0 3px 14px rgba(15,23,42,.07)}
+.card h2,.info h2{color:#1769e0;font-size:21px;margin:0 0 15px}
+.card h3,.info h3{font-size:17px;margin:18px 0 8px;color:#202b3c}
+label{display:block;font-weight:bold;font-size:14px;margin-bottom:6px;color:#202b3c}
+input,select{width:100%;padding:11px 12px;border:1px solid #cbd5e1;border-radius:7px;font-size:15px;color:#202b3c;background:#fff;font-family:inherit}
+input:focus,select:focus{outline:2px solid #bfdbfe;border-color:#1769e0}
+.hint{font-size:12px;color:#64748b;margin:6px 0 0}
+.btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;padding:11px 20px;border-radius:7px;cursor:pointer;font-size:15px;font-weight:bold;background:#1769e0;color:#fff;text-decoration:none;transition:background .15s ease;font-family:inherit}
+.btn-primary:hover{background:#1055bd}
+.btn-primary:focus-visible,.btn-secondary:focus-visible,.calc-tab:focus-visible,.faq-list summary:focus-visible,.explore-card:focus-visible{outline:2px solid #1769e0;outline-offset:2px}
+.btn-secondary{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid #cbd5e1;padding:11px 20px;border-radius:7px;cursor:pointer;font-size:15px;font-weight:bold;background:#f8fafc;color:#202b3c;text-decoration:none;transition:background .15s ease,border-color .15s ease;font-family:inherit}
+.btn-secondary:hover{background:#e2e8f0;border-color:#94a3b8}
+.back-home-btn{padding:9px 16px;font-size:14px}
+
+/* 5 Selectable Calculator Boxes */
+.calc-selector-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:22px}
+.calc-tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:14px 10px;border:1px solid #cbd5e1;border-radius:9px;background:#f8fafc;color:#202b3c;cursor:pointer;text-align:center;font-family:inherit;font-size:13px;font-weight:bold;line-height:1.3;transition:transform .1s ease,box-shadow .15s ease,border-color .15s ease,background .15s ease}
+.calc-tab:hover{transform:translateY(-1px);box-shadow:0 2px 8px rgba(15,23,42,.1);border-color:#1769e0}
+.calc-tab.active{background:#eff6ff;border:2px solid #1769e0;color:#1d4ed8;box-shadow:0 0 0 3px rgba(23,105,224,.15)}
+.calc-tab svg{width:24px;height:24px;flex-shrink:0;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+
+/* Calculator Workspace */
+.calc-panel{display:none;border-top:1px solid #e2e8f0;padding-top:20px}
+.calc-panel.active{display:block}
+.calc-panel-header{margin-bottom:16px}
+.calc-panel-header h3{margin:0 0 4px;font-size:19px;color:#1769e0}
+.calc-panel-header p{margin:0;font-size:14px;color:#526174}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.form-group{display:flex;flex-direction:column}
+.form-group.full{grid-column:1 / -1}
+.checkbox-row{display:flex;align-items:center;gap:9px;padding:10px 12px;border:1px solid #cbd5e1;border-radius:7px;background:#f8fafc;cursor:pointer;font-size:14px;font-weight:normal;color:#202b3c}
+.checkbox-row input[type="checkbox"]{width:auto;margin:0;accent-color:#1769e0}
+.calc-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.calc-actions .btn-primary,.calc-actions .btn-secondary{min-width:130px}
+
+/* Error & Results */
+.control-error{display:none;margin-top:14px;padding:10px 14px;border-radius:7px;background:#fef2f2;color:#b91c1c;font-size:14px;border:1px solid #fecaca}
+.results-panel{display:none;margin-top:20px;background:#f8fafc;border:1px solid #bfdbfe;border-radius:10px;padding:20px}
+.results-panel.visible{display:block}
+.results-header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #e2e8f0}
+.results-title{font-size:16px;font-weight:bold;color:#1769e0;margin:0}
+.status-badge{display:inline-flex;align-items:center;padding:4px 11px;border-radius:14px;font-size:13px;font-weight:bold;border:1px solid transparent}
+.badge-info{background:#eff6ff;color:#1d4ed8;border-color:#bfdbfe}
+.badge-healthy{background:#dcfce7;color:#166534;border-color:#bbf7d0}
+.badge-caution{background:#fef3c7;color:#92400e;border-color:#fde68a}
+.badge-high{background:#fee2e2;color:#991b1b;border-color:#fecaca}
+
+.metrics-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.metrics-grid.two-col{grid-template-columns:repeat(2,minmax(0,1fr))}
+.metric-box{background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:12px 14px}
+.metric-box small{display:block;font-size:11px;color:#64748b;text-transform:uppercase;letter-spacing:.03em;margin-bottom:4px}
+.metric-box strong{display:block;font-size:20px;color:#202b3c;line-height:1.25}
+.metric-box .sub-val{display:block;font-size:12px;color:#526174;margin-top:3px}
+
+.result-explanation{background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:13px 15px;font-size:14px;color:#475569}
+.result-explanation p{margin:0 0 8px}
+.result-explanation p:last-child{margin-bottom:0}
+.result-note{margin-top:12px;background:#fffbeb;border-left:4px solid #d97706;padding:10px 14px;border-radius:0 7px 7px 0;font-size:13px;color:#78350f}
+
+/* Educational Content & FAQs */
+.edu-section{display:none;margin-top:24px;padding-top:20px;border-top:2px solid #e2e8f0}
+.edu-section.active{display:block}
+.info p{color:#475569;font-size:14px;margin:6px 0 12px}
+.info ul,.info ol{color:#475569;font-size:14px;margin:6px 0 14px;padding-left:20px}
+.info li{margin-bottom:5px}
+.formula-box{background:#f8fafc;border:1px solid #cbd5e1;border-left:4px solid #1769e0;border-radius:0 8px 8px 0;padding:12px 15px;margin:10px 0 14px;font-size:14px;color:#202b3c;overflow-x:auto}
+.example-box{background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;padding:13px 15px;margin:10px 0 14px;font-size:14px;color:#1e3a5f}
+.example-box p{color:#1e3a5f;margin:0 0 6px}
+.example-box p:last-child{margin-bottom:0}
+.faq-list details{padding:12px 0;border-bottom:1px solid #e2e8f0}
+.faq-list details:last-child{border-bottom:0}
+.faq-list summary{font-weight:bold;color:#202b3c;cursor:pointer;font-size:15px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.faq-list summary::-webkit-details-marker{display:none}
+.faq-list summary::after{content:'+';font-size:18px;font-weight:bold;color:#1769e0;flex-shrink:0}
+.faq-list details[open] summary::after{content:'\2212'}
+.faq-list details p{margin:8px 0 0;color:#526174;font-size:14px}
+.scientific-note{background:#fffbeb;border-left:4px solid #d97706;padding:14px 16px;border-radius:0 8px 8px 0;margin-top:16px}
+.scientific-note strong{display:block;color:#92400e;margin-bottom:4px;font-size:15px}
+.scientific-note p{margin:0;color:#78350f;font-size:14px}
+.source-link{color:#1769e0;text-decoration:none}
+.source-link:hover{text-decoration:underline}
+
+/* Bottom Explore Navigation */
+.explore-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}
+.explore-card{display:flex;flex-direction:column;gap:4px;padding:14px;border:1px solid #cbd5e1;border-radius:9px;background:#f8fafc;color:#202b3c;text-decoration:none;transition:border-color .15s ease,box-shadow .15s ease,transform .1s ease}
+.explore-card:hover{border-color:#1769e0;transform:translateY(-1px);box-shadow:0 2px 8px rgba(15,23,42,.09)}
+.explore-card.current{background:#eff6ff;border:2px solid #1769e0;color:#1d4ed8}
+.explore-card strong{font-size:14px}
+.explore-card span{font-size:12px;color:#526174}
+.explore-card.current span{color:#1e40af}
+.explore-home-wrap{margin-top:18px;text-align:center}
+
+footer{background:#202b3c;color:#fff;text-align:center;padding:28px 15px;margin-top:45px}
+footer p{color:#d1d8e2;font-size:14px}
+footer a{color:#dce4f0;text-decoration:none;margin:0 8px;font-size:14px}
+footer a:hover{text-decoration:underline}
+
+@media(max-width:920px){
+  .calc-selector-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .metrics-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .explore-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:640px){
+  .container{margin:22px auto}
+  .intro h1{font-size:25px}
+  .card,.info{padding:18px}
+  .calc-selector-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .calc-selector-grid .calc-tab:last-child{grid-column:1 / -1}
+  .form-grid,.explore-grid,.metrics-grid,.metrics-grid.two-col{grid-template-columns:1fr}
+  .calc-actions .btn-primary,.calc-actions .btn-secondary{flex:1 1 120px}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question","name": "Does the 3.7 L or 2.7 L water reference mean plain water only?","acceptedAnswer": {"@type": "Answer","text": "No. The National Academies adequate intake values represent total water from all sources: plain drinking water, other beverages such as tea or milk, and moisture inside foods."}},
+    {"@type": "Question","name": "How much total water typically comes from food?","acceptedAnswer": {"@type": "Answer","text": "Depending on diet, foods such as fruits, vegetables, soups, and yogurt commonly contribute roughly 20% of daily total water intake, while beverages provide the remaining ~80%."}},
+    {"@type": "Question","name": "Do I need more water in hot weather or during exercise?","acceptedAnswer": {"@type": "Answer","text": "Yes. Sweat losses from physical activity or hot, humid climates increase fluid requirements. Sipping water according to thirst and monitoring pale-yellow urine color are practical everyday cues."}},
+    {"@type": "Question","name": "Can you drink too much water?","acceptedAnswer": {"@type": "Answer","text": "Yes. Consuming excessive amounts of water in a short time can dilute blood sodium levels (hyponatremia). Drink steadily to meet needs rather than forcing extreme volumes."}},
+    {"@type": "Question","name": "Do pregnancy or breastfeeding affect water needs?","acceptedAnswer": {"@type": "Answer","text": "Yes. Both increase fluid needs compared with general adult baselines. Check with your healthcare provider for tailored guidance."}},
+    {"@type": "Question","name": "What happens if my planned intake equals my maintenance calories?","acceptedAnswer": {"@type": "Answer","text": "Your daily deficit is 0 kcal, meaning your planned intake matches estimated maintenance calories rather than creating a deficit or surplus."}},
+    {"@type": "Question","name": "Why is a negative deficit labeled as a surplus?","acceptedAnswer": {"@type": "Answer","text": "If your planned intake is higher than your maintenance calories, you are eating more energy than you burn, which creates a calorie surplus instead of a deficit."}},
+    {"@type": "Question","name": "Is 7,700 kcal per kg an exact weight-loss guarantee?","acceptedAnswer": {"@type": "Answer","text": "No. It is a simplified theoretical rule of thumb. Real weight change is non-linear and varies with water balance, lean mass, metabolic adaptation, and daily energy shifts."}},
+    {"@type": "Question","name": "Where do I get my maintenance calories?","acceptedAnswer": {"@type": "Answer","text": "You can estimate maintenance calories with the TDEE Calculator on the Calories & Nutrition page and refine it using real weight trends over several weeks."}},
+    {"@type": "Question","name": "Can a very large calorie deficit backfire?","acceptedAnswer": {"@type": "Answer","text": "Large, aggressive deficits can cause fatigue, nutrient shortfalls, muscle loss, and poor adherence. Consult a healthcare professional before using steep reductions."}},
+    {"@type": "Question","name": "What is a typical moderate calorie surplus?","acceptedAnswer": {"@type": "Answer","text": "Many people interested in gradual weight or muscle gain start with a modest surplus of around 200 to 300 kcal/day above maintenance, paired with resistance training."}},
+    {"@type": "Question","name": "Does eating in a surplus guarantee only muscle gain?","acceptedAnswer": {"@type": "Answer","text": "No. Excess energy can be stored as both lean tissue and body fat. Resistance training, adequate protein, and sleep influence how your body uses a surplus."}},
+    {"@type": "Question","name": "What if my planned intake is below maintenance?","acceptedAnswer": {"@type": "Answer","text": "If planned intake is less than maintenance calories, the result is negative and the calculator clearly identifies it as a calorie deficit instead of a surplus."}},
+    {"@type": "Question","name": "How often should I check my weight trend in a surplus?","acceptedAnswer": {"@type": "Answer","text": "Checking weekly average weight over 2 to 4 weeks helps smooth out normal day-to-day water and food-volume fluctuations."}},
+    {"@type": "Question","name": "Is the 7,700 kcal/kg conversion exact for weight gain?","acceptedAnswer": {"@type": "Answer","text": "No. It is an approximate theoretical estimate only. Actual weight gain depends on individual metabolism, training, and body composition."}},
+    {"@type": "Question","name": "How is the due date estimated from the last menstrual period?","acceptedAnswer": {"@type": "Answer","text": "It adds 280 days (40 weeks) to the first day of your last menstrual period (LMP) and adjusts by the difference between your average cycle length and 28 days."}},
+    {"@type": "Question","name": "Why is pregnancy counted from the last period rather than conception?","acceptedAnswer": {"@type": "Answer","text": "Most people know the first day of their last period more reliably than the exact day of ovulation or conception, so standard medical dating uses LMP as day 1."}},
+    {"@type": "Question","name": "Can the actual delivery date differ from the estimate?","acceptedAnswer": {"@type": "Answer","text": "Yes. Full-term pregnancy normally spans 37 to 42 weeks, so babies often arrive days or weeks before or after the estimated due date."}},
+    {"@type": "Question","name": "Why might an ultrasound change my due date?","acceptedAnswer": {"@type": "Answer","text": "An early dating ultrasound measures fetal size directly, which is generally more accurate than period-based calculations—especially for irregular cycles."}},
+    {"@type": "Question","name": "What are the three pregnancy trimesters?","acceptedAnswer": {"@type": "Answer","text": "Generally, the first trimester runs from weeks 1 through 12, the second trimester from weeks 13 through 26, and the third trimester from week 27 onward."}},
+    {"@type": "Question","name": "How does the calculator handle sleep that crosses midnight?","acceptedAnswer": {"@type": "Answer","text": "It automatically rolls wake-up time into the next day when the wake-up clock time is earlier than bedtime. Identical times are rejected because the calculator cannot infer whether they mean zero or 24 hours (for example, 11:30 PM to 7:00 AM equals 7 hours 30 minutes in bed)."}},
+    {"@type": "Question","name": "Why subtract sleep latency and time awake during the night?","acceptedAnswer": {"@type": "Answer","text": "Time in bed is longer than actual sleep. Subtracting the minutes it takes to fall asleep and any mid-night awakenings gives a closer estimate of true sleep duration."}},
+    {"@type": "Question","name": "How much sleep do most adults need?","acceptedAnswer": {"@type": "Answer","text": "Public health guidance from the CDC recommends that adults aged 18-60 get at least 7 hours of sleep per night."}},
+    {"@type": "Question","name": "Can getting 7 hours still leave me feeling tired?","acceptedAnswer": {"@type": "Answer","text": "Yes. Sleep quality, frequent interruptions, irregular schedules, or underlying issues can leave you feeling unrested even when total duration looks adequate."}},
+    {"@type": "Question","name": "Does this calculator diagnose sleep disorders?","acceptedAnswer": {"@type": "Answer","text": "No. If you have persistent insomnia, loud snoring, or daytime sleepiness, consult a healthcare professional for proper evaluation."}}
+  ]
+}
+</script>
+</head>
+<body>
+<header>
+  <a href="https://calcconvert.calcconvert.workers.dev/" class="logo">Calc<span>Convert</span></a>
+  <a href="https://calcconvert.calcconvert.workers.dev/" class="btn-primary back-home-btn">&larr; Back to Home</a>
+</header>
+
+<main class="container">
+  <section class="intro">
+    <h1>Health &amp; Lifestyle Calculators</h1>
+    <p>Check general daily water intake references, calculate calorie deficits and surpluses, estimate a pregnancy due date from your last period, and measure actual sleep duration after accounting for time awake.</p>
+  </section>
+
+  <section class="card" aria-labelledby="calculators-heading">
+    <h2 id="calculators-heading">Select a Health &amp; Lifestyle Calculator</h2>
+
+    <div class="calc-selector-grid" role="tablist" aria-label="Health and lifestyle calculators">
+      <button type="button" class="calc-tab active" data-calc="water" role="tab" aria-selected="true" aria-controls="panel-water">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6 7.2 6 11a6 6 0 0 1-12 0c0-3.8 6-11 6-11z"/></svg>
+        <span>Water Intake Calculator</span>
+      </button>
+      <button type="button" class="calc-tab" data-calc="deficit" role="tab" aria-selected="false" aria-controls="panel-deficit">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7l6 6 4-4 6 6"/><path d="M14 15h6V9"/></svg>
+        <span>Calorie Deficit Calculator</span>
+      </button>
+      <button type="button" class="calc-tab" data-calc="surplus" role="tab" aria-selected="false" aria-controls="panel-surplus">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l6-6 4 4 6-6"/><path d="M14 9h6v6"/></svg>
+        <span>Calorie Surplus Calculator</span>
+      </button>
+      <button type="button" class="calc-tab" data-calc="pregnancy" role="tab" aria-selected="false" aria-controls="panel-pregnancy">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4"/><path d="M16 3v4"/><path d="M3 10h18"/></svg>
+        <span>Pregnancy Due Date Calculator</span>
+      </button>
+      <button type="button" class="calc-tab" data-calc="sleep" role="tab" aria-selected="false" aria-controls="panel-sleep">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+        <span>Sleep Calculator</span>
+      </button>
+    </div>
+
+    <!-- Calculator 1: Water Intake -->
+    <div id="panel-water" class="calc-panel active" role="tabpanel">
+      <div class="calc-panel-header">
+        <h3>Water Intake Calculator</h3>
+        <p>View the general adult adequate intake reference for total daily water (including food and all beverages).</p>
+      </div>
+      <form id="form-water" novalidate>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="water-gender">Gender</label>
+            <select id="water-gender">
+              <option value="male">Male (~3.7 L total water/day reference)</option>
+              <option value="female">Female (~2.7 L total water/day reference)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="water-activity">Activity Level (Optional context)</label>
+            <select id="water-activity">
+              <option value="normal">Typical Daily Activity</option>
+              <option value="active">Active / Regular Exercise</option>
+              <option value="high">Very Active / Heavy Sweating</option>
+            </select>
+          </div>
+          <div class="form-group full">
+            <label class="checkbox-row">
+              <input id="water-hot" type="checkbox">
+              <span>Hot weather, high humidity, or extended outdoor activity today</span>
+            </label>
+          </div>
+        </div>
+        <div class="calc-actions">
+          <button type="submit" class="btn-primary">Calculate</button>
+          <button type="button" class="btn-secondary" data-reset="water">Reset</button>
+        </div>
+        <div id="water-error" class="control-error" role="alert"></div>
+      </form>
+      <div id="water-results" class="results-panel" aria-live="polite"></div>
+    </div>
+
+    <!-- Calculator 2: Calorie Deficit -->
+    <div id="panel-deficit" class="calc-panel" role="tabpanel">
+      <div class="calc-panel-header">
+        <h3>Calorie Deficit Calculator</h3>
+        <p>Compare your maintenance calories and planned daily intake to calculate daily and weekly calorie differences.</p>
+      </div>
+      <form id="form-deficit" novalidate>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="def-maint">Maintenance Calories (kcal/day)</label>
+            <input id="def-maint" type="number" min="500" max="10000" step="1" placeholder="e.g. 2300">
+          </div>
+          <div class="form-group">
+            <label for="def-intake">Planned Calorie Intake (kcal/day)</label>
+            <input id="def-intake" type="number" min="0" max="10000" step="1" placeholder="e.g. 1800">
+          </div>
+        </div>
+        <div class="calc-actions">
+          <button type="submit" class="btn-primary">Calculate</button>
+          <button type="button" class="btn-secondary" data-reset="deficit">Reset</button>
+        </div>
+        <div id="deficit-error" class="control-error" role="alert"></div>
+      </form>
+      <div id="deficit-results" class="results-panel" aria-live="polite"></div>
+    </div>
+
+    <!-- Calculator 3: Calorie Surplus -->
+    <div id="panel-surplus" class="calc-panel" role="tabpanel">
+      <div class="calc-panel-header">
+        <h3>Calorie Surplus Calculator</h3>
+        <p>Estimate daily and weekly calorie surplus when planning gradual weight or muscle gain.</p>
+      </div>
+      <form id="form-surplus" novalidate>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="sur-maint">Maintenance Calories (kcal/day)</label>
+            <input id="sur-maint" type="number" min="500" max="10000" step="1" placeholder="e.g. 2200">
+          </div>
+          <div class="form-group">
+            <label for="sur-intake">Planned Calorie Intake (kcal/day)</label>
+            <input id="sur-intake" type="number" min="0" max="10000" step="1" placeholder="e.g. 2500">
+          </div>
+        </div>
+        <div class="calc-actions">
+          <button type="submit" class="btn-primary">Calculate</button>
+          <button type="button" class="btn-secondary" data-reset="surplus">Reset</button>
+        </div>
+        <div id="surplus-error" class="control-error" role="alert"></div>
+      </form>
+      <div id="surplus-results" class="results-panel" aria-live="polite"></div>
+    </div>
+
+    <!-- Calculator 4: Pregnancy Due Date -->
+    <div id="panel-pregnancy" class="calc-panel" role="tabpanel">
+      <div class="calc-panel-header">
+        <h3>Pregnancy Due Date Calculator</h3>
+        <p>Estimate an expected due date, approximate current week and day, and trimester from the first day of your last menstrual period (LMP).</p>
+      </div>
+      <form id="form-pregnancy" novalidate>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="preg-lmp">First Day of Last Menstrual Period (LMP)</label>
+            <input id="preg-lmp" type="date">
+          </div>
+          <div class="form-group">
+            <label for="preg-cycle">Average Menstrual Cycle Length (days)</label>
+            <input id="preg-cycle" type="number" min="21" max="45" step="1" value="28" inputmode="numeric">
+            <p class="hint">Optional; defaults to 28 days (typical range 21&ndash;45 days).</p>
+          </div>
+        </div>
+        <div class="calc-actions">
+          <button type="submit" class="btn-primary">Calculate</button>
+          <button type="button" class="btn-secondary" data-reset="pregnancy">Reset</button>
+        </div>
+        <div id="pregnancy-error" class="control-error" role="alert"></div>
+      </form>
+      <div id="pregnancy-results" class="results-panel" aria-live="polite"></div>
+    </div>
+
+    <!-- Calculator 5: Sleep Calculator -->
+    <div id="panel-sleep" class="calc-panel" role="tabpanel">
+      <div class="calc-panel-header">
+        <h3>Sleep Calculator</h3>
+        <p>Calculate time in bed and estimated actual sleep duration, accounting for time taken to fall asleep and nighttime awakenings.</p>
+      </div>
+      <form id="form-sleep" novalidate>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="sleep-bed">Bedtime</label>
+            <input id="sleep-bed" type="time">
+          </div>
+          <div class="form-group">
+            <label for="sleep-wake">Wake-up Time</label>
+            <input id="sleep-wake" type="time">
+          </div>
+          <div class="form-group">
+            <label for="sleep-latency">Estimated Time to Fall Asleep (minutes)</label>
+            <input id="sleep-latency" type="number" min="0" max="240" step="1" value="15" inputmode="numeric">
+          </div>
+          <div class="form-group">
+            <label for="sleep-awake">Time Awake During the Night (minutes)</label>
+            <input id="sleep-awake" type="number" min="0" max="360" step="1" value="0" inputmode="numeric">
+            <p class="hint">Optional; leave at 0 if you slept through the night.</p>
+          </div>
+        </div>
+        <div class="calc-actions">
+          <button type="submit" class="btn-primary">Calculate</button>
+          <button type="button" class="btn-secondary" data-reset="sleep">Reset</button>
+        </div>
+        <div id="sleep-error" class="control-error" role="alert"></div>
+      </form>
+      <div id="sleep-results" class="results-panel" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- Educational Content & FAQs -->
+  <section class="info" aria-label="Calculator guide and frequently asked questions">
+    <!-- Edu 1: Water -->
+    <div id="edu-water" class="edu-section active">
+      <h2>Water Intake Calculator Guide &amp; FAQs</h2>
+      <h3>1. What is this calculator?</h3>
+      <p>The Water Intake Calculator displays the general adult adequate intake (AI) reference for total daily water, covering water from food, plain drinking water, and all other beverages.</p>
+      <h3>2. Why is it useful?</h3>
+      <p>Many people assume they must drink the entire daily total as plain water alone. Clarifying what total water includes helps set realistic hydration habits without overdrinking.</p>
+      <h3>3. How does it work?</h3>
+      <p>It applies the National Academies adult adequate intake benchmarks and notes extra hydration context when heat or exercise increases sweat losses.</p>
+      <h3>4. Formula / reference used</h3>
+      <div class="formula-box">
+        <strong>Adult Men (total water AI):</strong> ~3.7 L/day (~3.0 L from beverages, ~0.7 L from food)<br>
+        <strong>Adult Women (total water AI):</strong> ~2.7 L/day (~2.2 L from beverages, ~0.5 L from food)
+      </div>
+      <h3>5. Explanation in simple language</h3>
+      <p>Adequate Intake is the average daily total water intake observed in healthy populations. Because fruits, vegetables, soups, tea, coffee, and milk all contain water, you do not need to consume the full 3.7 L or 2.7 L strictly as plain water.</p>
+      <h3>6. How to use the calculator</h3>
+      <ol>
+        <li>Select Male or Female.</li>
+        <li>Optionally select your activity level and check the hot-weather box if applicable.</li>
+        <li>Click <strong>Calculate</strong> to review your total daily water reference and context guidance.</li>
+      </ol>
+      <h3>7. How to understand the result</h3>
+      <p>Use the reference alongside natural thirst cues. Pale, straw-colored urine is commonly used as an everyday sign of adequate hydration.</p>
+      <h3>8. Practical example</h3>
+      <div class="example-box">
+        <p><strong>Example:</strong> An adult woman on a typical day has a total water reference of <strong>2.7 L/day</strong> (roughly 2.2 L from beverages and 0.5 L from food).</p>
+      </div>
+      <h3>9. Important limitations</h3>
+      <ul>
+        <li>Fixed numbers cannot account for body size, climate, sweat rate, altitude, or medications.</li>
+        <li>Reference: <a class="source-link" href="https://www.nationalacademies.org/read/10925/chapter/2" target="_blank" rel="noopener noreferrer">National Academies &mdash; Dietary Reference Intakes for Water &amp; Electrolytes</a>.</li>
+      </ul>
+      <div class="scientific-note" role="note">
+        <strong>10. Safety &amp; Health Disclaimer</strong>
+        <p>This reference is not a medical prescription. Pregnancy, breastfeeding, kidney or heart conditions, and diuretic medications change fluid needs significantly. Avoid forcing excessive water consumption.</p>
+      </div>
+
+      <h3>Frequently Asked Questions &mdash; Water Intake Calculator</h3>
+      <div class="faq-list">
+        <details><summary>Does the 3.7 L or 2.7 L water reference mean plain water only?</summary><p>No. The National Academies adequate intake values represent total water from all sources: plain drinking water, other beverages such as tea or milk, and moisture inside foods.</p></details>
+        <details><summary>How much total water typically comes from food?</summary><p>Depending on diet, foods such as fruits, vegetables, soups, and yogurt commonly contribute roughly 20% of daily total water intake, while beverages provide the remaining ~80%.</p></details>
+        <details><summary>Do I need more water in hot weather or during exercise?</summary><p>Yes. Sweat losses from physical activity or hot, humid climates increase fluid requirements. Sipping water according to thirst and monitoring pale-yellow urine color are practical everyday cues.</p></details>
+        <details><summary>Can you drink too much water?</summary><p>Yes. Consuming excessive amounts of water in a short time can dilute blood sodium levels (hyponatremia). Drink steadily to meet needs rather than forcing extreme volumes.</p></details>
+        <details><summary>Do pregnancy or breastfeeding affect water needs?</summary><p>Yes. Both increase fluid needs compared with general adult baselines. Check with your healthcare provider for tailored guidance.</p></details>
+      </div>
+    </div>
+
+    <!-- Edu 2: Calorie Deficit -->
+    <div id="edu-deficit" class="edu-section">
+      <h2>Calorie Deficit Calculator Guide &amp; FAQs</h2>
+      <h3>1. What is this calculator?</h3>
+      <p>The Calorie Deficit Calculator measures the difference between your estimated maintenance calories and your planned daily calorie intake.</p>
+      <h3>2. Why is it useful?</h3>
+      <p>It clarifies whether your planned intake represents a deficit, maintenance, or surplus, and translates the daily gap into a weekly total.</p>
+      <h3>3. How does it work?</h3>
+      <p>It subtracts planned daily intake from maintenance calories, multiplies by 7 for a weekly total, and optionally compares that gap with the theoretical 7,700 kcal/kg rule of thumb.</p>
+      <h3>4. Formula used</h3>
+      <div class="formula-box">
+        <strong>Daily Deficit</strong> = Maintenance Calories &minus; Planned Intake<br>
+        <strong>Weekly Difference</strong> = Daily Deficit &times; 7<br>
+        <strong>Theoretical Weight Equivalent (kg/week)</strong> = Weekly Difference &divide; 7,700
+      </div>
+      <h3>5. Explanation of the formula in simple language</h3>
+      <p>Positive values mean you are eating less than you burn (a deficit). Zero means you are at maintenance. Negative values mean you are eating more than you burn (a surplus).</p>
+      <h3>6. How to use the calculator</h3>
+      <ol>
+        <li>Enter your estimated maintenance calories (kcal/day).</li>
+        <li>Enter your planned daily intake (kcal/day).</li>
+        <li>Click <strong>Calculate</strong> to see daily, weekly, and theoretical equivalent values.</li>
+      </ol>
+      <h3>7. How to understand the result</h3>
+      <p>Treat the 7,700 kcal/kg conversion only as a rough theoretical benchmark. Real body-weight changes vary week to week due to water retention, digestion, and metabolic adaptation.</p>
+      <h3>8. Practical example</h3>
+      <div class="example-box">
+        <p><strong>Example:</strong> Maintenance = 2,300 kcal/day, Planned Intake = 1,800 kcal/day.</p>
+        <p>Daily Deficit = <strong>500 kcal/day</strong> | Weekly Deficit = <strong>3,500 kcal/week</strong> | Theoretical equivalent &approx; <strong>0.45 kg/week</strong>.</p>
+      </div>
+      <h3>9. Important limitations</h3>
+      <ul>
+        <li>Actual weight loss is non-linear and does not strictly follow a fixed kcal/kg formula.</li>
+      </ul>
+      <div class="scientific-note" role="note">
+        <strong>10. Safety &amp; Health Disclaimer</strong>
+        <p>This calculator does not promise a specific amount of weight loss. Avoid extreme calorie deficits and seek medical or dietitian guidance for safe, personalized planning.</p>
+      </div>
+
+      <h3>Frequently Asked Questions &mdash; Calorie Deficit Calculator</h3>
+      <div class="faq-list">
+        <details><summary>What happens if my planned intake equals my maintenance calories?</summary><p>Your daily deficit is 0 kcal, meaning your planned intake matches estimated maintenance calories rather than creating a deficit or surplus.</p></details>
+        <details><summary>Why is a negative deficit labeled as a surplus?</summary><p>If your planned intake is higher than your maintenance calories, you are eating more energy than you burn, which creates a calorie surplus instead of a deficit.</p></details>
+        <details><summary>Is 7,700 kcal per kg an exact weight-loss guarantee?</summary><p>No. It is a simplified theoretical rule of thumb. Real weight change is non-linear and varies with water balance, lean mass, metabolic adaptation, and daily energy shifts.</p></details>
+        <details><summary>Where do I get my maintenance calories?</summary><p>You can estimate maintenance calories with the TDEE Calculator on the Calories &amp; Nutrition page and refine it using real weight trends over several weeks.</p></details>
+        <details><summary>Can a very large calorie deficit backfire?</summary><p>Large, aggressive deficits can cause fatigue, nutrient shortfalls, muscle loss, and poor adherence. Consult a healthcare professional before using steep reductions.</p></details>
+      </div>
+    </div>
+
+    <!-- Edu 3: Calorie Surplus -->
+    <div id="edu-surplus" class="edu-section">
+      <h2>Calorie Surplus Calculator Guide &amp; FAQs</h2>
+      <h3>1. What is this calculator?</h3>
+      <p>The Calorie Surplus Calculator shows how many calories above maintenance you plan to eat each day and week when aiming for gradual weight or muscle gain.</p>
+      <h3>2. Why is it useful?</h3>
+      <p>It helps you gauge whether your planned surplus is modest and manageable rather than unexpectedly large.</p>
+      <h3>3. How does it work?</h3>
+      <p>It subtracts maintenance calories from planned daily intake, multiplies by 7 for a weekly total, and shows a simplified theoretical weight equivalent using 7,700 kcal/kg.</p>
+      <h3>4. Formula used</h3>
+      <div class="formula-box">
+        <strong>Daily Surplus</strong> = Planned Intake &minus; Maintenance Calories<br>
+        <strong>Weekly Difference</strong> = Daily Surplus &times; 7<br>
+        <strong>Theoretical Weight Equivalent (kg/week)</strong> = Weekly Difference &divide; 7,700
+      </div>
+      <h3>5. Explanation of the formula in simple language</h3>
+      <p>A positive number indicates extra daily energy above maintenance (a surplus). Zero means maintenance. A negative number means a calorie deficit.</p>
+      <h3>6. How to use the calculator</h3>
+      <ol>
+        <li>Enter your estimated maintenance calories (kcal/day).</li>
+        <li>Enter your planned daily calorie intake (kcal/day).</li>
+        <li>Click <strong>Calculate</strong> to see daily and weekly surplus values.</li>
+      </ol>
+      <h3>7. How to understand the result</h3>
+      <p>Most people aiming for lean mass pair a modest surplus (often 200&ndash;300 kcal/day) with resistance training and adequate protein.</p>
+      <h3>8. Practical example</h3>
+      <div class="example-box">
+        <p><strong>Example:</strong> Maintenance = 2,200 kcal/day, Planned Intake = 2,500 kcal/day.</p>
+        <p>Daily Surplus = <strong>300 kcal/day</strong> | Weekly Surplus = <strong>2,100 kcal/week</strong> | Theoretical equivalent &approx; <strong>0.27 kg/week</strong>.</p>
+      </div>
+      <h3>9. Important limitations</h3>
+      <ul>
+        <li>The 7,700 kcal/kg figure is a rough estimate, not a guaranteed weight-gain prediction.</li>
+      </ul>
+      <div class="scientific-note" role="note">
+        <strong>10. Safety &amp; Health Disclaimer</strong>
+        <p>Real weight gain is influenced by training stimulus, protein intake, sleep, genetics, and fluid balance. Consult a qualified professional if you have health concerns or specific weight goals.</p>
+      </div>
+
+      <h3>Frequently Asked Questions &mdash; Calorie Surplus Calculator</h3>
+      <div class="faq-list">
+        <details><summary>What is a typical moderate calorie surplus?</summary><p>Many people interested in gradual weight or muscle gain start with a modest surplus of around 200 to 300 kcal/day above maintenance, paired with resistance training.</p></details>
+        <details><summary>Does eating in a surplus guarantee only muscle gain?</summary><p>No. Excess energy can be stored as both lean tissue and body fat. Resistance training, adequate protein, and sleep influence how your body uses a surplus.</p></details>
+        <details><summary>What if my planned intake is below maintenance?</summary><p>If planned intake is less than maintenance calories, the result is negative and the calculator clearly identifies it as a calorie deficit instead of a surplus.</p></details>
+        <details><summary>How often should I check my weight trend in a surplus?</summary><p>Checking weekly average weight over 2 to 4 weeks helps smooth out normal day-to-day water and food-volume fluctuations.</p></details>
+        <details><summary>Is the 7,700 kcal/kg conversion exact for weight gain?</summary><p>No. It is an approximate theoretical estimate only. Actual weight gain depends on individual metabolism, training, and body composition.</p></details>
+      </div>
+    </div>
+
+    <!-- Edu 4: Pregnancy Due Date -->
+    <div id="edu-pregnancy" class="edu-section">
+      <h2>Pregnancy Due Date Calculator Guide &amp; FAQs</h2>
+      <h3>1. What is this calculator?</h3>
+      <p>The Pregnancy Due Date Calculator estimates an expected delivery date, approximate current gestational age (weeks and days), and approximate trimester from the first day of your last menstrual period (LMP).</p>
+      <h3>2. Why is it useful?</h3>
+      <p>It gives an early baseline date to help track general pregnancy milestones before an antenatal dating ultrasound is performed.</p>
+      <h3>3. How does it work?</h3>
+      <p>It adds 280 days (40 weeks) to your LMP and adjusts for differences from a standard 28-day menstrual cycle.</p>
+      <h3>4. Formula used</h3>
+      <div class="formula-box">
+        <strong>Estimated Due Date (EDD)</strong> = LMP + 280 days + (Cycle Length &minus; 28 days)
+      </div>
+      <h3>5. Explanation of the formula in simple language</h3>
+      <p>Standard pregnancy dating counts 40 weeks from the start of the last period. If your cycle is normally longer than 28 days (for example, 31 days), ovulation likely occurred later, so 3 days are added. If shorter, the difference is subtracted.</p>
+      <h3>6. How to use the calculator</h3>
+      <ol>
+        <li>Select the first day of your last menstrual period.</li>
+        <li>Enter your average menstrual cycle length in days (default is 28).</li>
+        <li>Click <strong>Calculate</strong> to see your estimated due date, current week/day, and trimester.</li>
+      </ol>
+      <h3>7. How to understand the result</h3>
+      <p>Your estimated due date marks 40 weeks from LMP (adjusted for cycle length). Normal full-term pregnancy spans roughly 37 to 42 weeks.</p>
+      <h3>8. Practical example</h3>
+      <div class="example-box">
+        <p><strong>Example:</strong> LMP = 2026-06-01 with a 28-day cycle.</p>
+        <p>2026-06-01 + 280 days = <strong>March 8, 2027</strong> (estimated due date).</p>
+      </div>
+      <h3>9. Important limitations</h3>
+      <ul>
+        <li>Irregular cycles or uncertain LMP dates reduce accuracy significantly.</li>
+        <li>References: <a class="source-link" href="https://www.nhs.uk/pregnancy/finding-out/due-date-calculator/" target="_blank" rel="noopener noreferrer">NHS Pregnancy Due Date Calculator</a> and <a class="source-link" href="https://www.hopkinsmedicine.org/health/wellness-and-prevention/calculating-a-due-date" target="_blank" rel="noopener noreferrer">Johns Hopkins Medicine &mdash; Calculating a Due Date</a>.</li>
+      </ul>
+      <div class="scientific-note" role="note">
+        <strong>10. Safety &amp; Health Disclaimer</strong>
+        <p>This result is an estimate, not a confirmed delivery date. A healthcare professional&rsquo;s assessment and an early dating ultrasound provide a more accurate estimate.</p>
+      </div>
+
+      <h3>Frequently Asked Questions &mdash; Pregnancy Due Date Calculator</h3>
+      <div class="faq-list">
+        <details><summary>How is the due date estimated from the last menstrual period?</summary><p>It adds 280 days (40 weeks) to the first day of your last menstrual period (LMP) and adjusts by the difference between your average cycle length and 28 days.</p></details>
+        <details><summary>Why is pregnancy counted from the last period rather than conception?</summary><p>Most people know the first day of their last period more reliably than the exact day of ovulation or conception, so standard medical dating uses LMP as day 1.</p></details>
+        <details><summary>Can the actual delivery date differ from the estimate?</summary><p>Yes. Full-term pregnancy normally spans 37 to 42 weeks, so babies often arrive days or weeks before or after the estimated due date.</p></details>
+        <details><summary>Why might an ultrasound change my due date?</summary><p>An early dating ultrasound measures fetal size directly, which is generally more accurate than period-based calculations&mdash;especially for irregular cycles.</p></details>
+        <details><summary>What are the three pregnancy trimesters?</summary><p>Generally, the first trimester runs from weeks 1 through 12, the second trimester from weeks 13 through 26, and the third trimester from week 27 onward.</p></details>
+      </div>
+    </div>
+
+    <!-- Edu 5: Sleep -->
+    <div id="edu-sleep" class="edu-section">
+      <h2>Sleep Calculator Guide &amp; FAQs</h2>
+      <h3>1. What is this calculator?</h3>
+      <p>The Sleep Calculator measures total time spent in bed and estimated actual sleep duration by subtracting the time it takes to fall asleep and time spent awake overnight.</p>
+      <h3>2. Why is it useful?</h3>
+      <p>Being in bed for 8 hours does not always mean sleeping for 8 hours. Separating those figures helps spot why you might still feel short on rest.</p>
+      <h3>3. How does it work?</h3>
+      <p>It calculates elapsed minutes between bedtime and wake-up time (automatically handling midnight rollover), then subtracts sleep latency and mid-night wake minutes.</p>
+      <h3>4. Formula used</h3>
+      <div class="formula-box">
+        <strong>Actual Sleep Duration</strong> = (Time Between Bedtime &amp; Wake-up) &minus; Sleep Latency &minus; Time Awake During Night
+      </div>
+      <h3>5. Explanation of the formula in simple language</h3>
+      <p>If you go to bed at 11:00 PM and wake at 7:00 AM, time in bed is 8 hours. Taking 20 minutes to fall asleep and waking for 10 minutes overnight leaves 7 hours and 30 minutes of estimated actual sleep.</p>
+      <h3>6. How to use the calculator</h3>
+      <ol>
+        <li>Enter your bedtime and wake-up time.</li>
+        <li>Enter estimated minutes taken to fall asleep (sleep latency).</li>
+        <li>Optionally enter total minutes spent awake during the night.</li>
+        <li>Click <strong>Calculate</strong> to compare your duration with the general 7+ hour adult recommendation.</li>
+      </ol>
+      <h3>7. How to understand the result</h3>
+      <p>The CDC recommends that adults aged 18&ndash;60 get at least 7 hours of sleep per night. Sleep efficiency is also shown as the percentage of time in bed spent asleep.</p>
+      <h3>8. Practical example</h3>
+      <div class="example-box">
+        <p><strong>Example:</strong> Bedtime 23:00, Wake-up 06:30, Latency 15 min, Awake overnight 15 min.</p>
+        <p>Time in bed = 7h 30m | Actual sleep = 7h 30m &minus; 30m = <strong>7h 0m</strong> (meets the 7-hour adult guideline).</p>
+      </div>
+      <h3>9. Important limitations</h3>
+      <ul>
+        <li>Self-estimated latency and wake time are approximate and do not measure sleep stages (REM or deep sleep).</li>
+        <li>Reference: <a class="source-link" href="https://www.cdc.gov/sleep/data-research/facts-stats/adults-sleep-facts-and-stats.html" target="_blank" rel="noopener noreferrer">CDC &mdash; FastStats: Sleep in Adults</a>.</li>
+      </ul>
+      <div class="scientific-note" role="note">
+        <strong>10. Safety &amp; Health Disclaimer</strong>
+        <p>This calculator does not diagnose sleep disorders. Sleep quality, consistency, and individual needs also matter. Consult a healthcare professional if you have persistent sleep difficulties or daytime fatigue.</p>
+      </div>
+
+      <h3>Frequently Asked Questions &mdash; Sleep Calculator</h3>
+      <div class="faq-list">
+        <details><summary>How does the calculator handle sleep that crosses midnight?</summary><p>It automatically rolls wake-up time into the next day when the wake-up clock time is earlier than bedtime. Identical times are rejected because the calculator cannot infer whether they mean zero or 24 hours (for example, 11:30 PM to 7:00 AM equals 7 hours 30 minutes in bed).</p></details>
+        <details><summary>Why subtract sleep latency and time awake during the night?</summary><p>Time in bed is longer than actual sleep. Subtracting the minutes it takes to fall asleep and any mid-night awakenings gives a closer estimate of true sleep duration.</p></details>
+        <details><summary>How much sleep do most adults need?</summary><p>Public health guidance from the CDC recommends that adults aged 18&ndash;60 get at least 7 hours of sleep per night.</p></details>
+        <details><summary>Can getting 7 hours still leave me feeling tired?</summary><p>Yes. Sleep quality, frequent interruptions, irregular schedules, or underlying issues can leave you feeling unrested even when total duration looks adequate.</p></details>
+        <details><summary>Does this calculator diagnose sleep disorders?</summary><p>No. If you have persistent insomnia, loud snoring, or daytime sleepiness, consult a healthcare professional for proper evaluation.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bottom Cross-Page Navigation -->
+  <section class="info" aria-labelledby="explore-heading">
+    <h2 id="explore-heading">Explore All Health &amp; Fitness Calculators</h2>
+    <p>Switch between all four CalcConvert Health &amp; Fitness pages covering 20 independent calculators.</p>
+    <div class="explore-grid">
+      <a class="explore-card" href="body-weight-measurement-calculators.html">
+        <strong>Body Weight &amp; Measurement</strong>
+        <span>BMI, Ideal Weight, Body Fat, WHtR &amp; WHR</span>
+      </a>
+      <a class="explore-card" href="calories-nutrition-calculators.html">
+        <strong>Calories &amp; Nutrition</strong>
+        <span>BMR, TDEE, Calories, Protein &amp; Macros</span>
+      </a>
+      <a class="explore-card" href="fitness-exercise-calculators.html">
+        <strong>Fitness &amp; Exercise</strong>
+        <span>1RM, HR Zones, Target HR, Pace &amp; Distance</span>
+      </a>
+      <a class="explore-card current" href="health-lifestyle-calculators.html" aria-current="page">
+        <strong>Health &amp; Lifestyle</strong>
+        <span>Current page &mdash; Water, Deficit, Surplus, Due Date &amp; Sleep</span>
+      </a>
+    </div>
+    <div class="explore-home-wrap">
+      <a href="https://calcconvert.calcconvert.workers.dev/" class="btn-secondary back-home-btn">&larr; Back to Home</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="logo" style="color:white">CalcConvert</div>
+  <p>Free Online Calculators &amp; Converters for Everyone</p>
+  <div style="margin:20px 0;line-height:2.5">
+    <a href="https://calcconvert.calcconvert.workers.dev/">Home</a>
+    <a href="about-us.html">About Us</a>
+    <a href="contact-us.html">Contact Us</a>
+    <a href="privacy-policy.html">Privacy Policy</a>
+    <a href="terms-and-conditions.html">Terms &amp; Conditions</a>
+  </div>
+  <p>&copy; 2026 CalcConvert. All rights reserved.</p>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  function roundTo(val, decimals) {
+    var factor = Math.pow(10, decimals);
+    return Math.round((val + Number.EPSILON) * factor) / factor;
+  }
+
+  function formatInt(val) {
+    return Math.round(val).toLocaleString('en-US');
+  }
+
+  function formatHoursMins(totalMin) {
+    var mins = Math.round(totalMin);
+    var h = Math.floor(mins / 60);
+    var m = mins % 60;
+    return h + ' hr ' + m + ' min';
+  }
+
+  function parseNumber(raw, label, min, max, allowZero) {
+    if (raw === null || raw === undefined || String(raw).trim() === '') {
+      return { ok: false, error: 'Please enter a value for ' + label + '.' };
+    }
+    var num = Number(raw);
+    if (!Number.isFinite(num)) {
+      return { ok: false, error: label + ' must be a valid number.' };
+    }
+    if (allowZero ? num < 0 : num <= 0) {
+      return { ok: false, error: label + (allowZero ? ' cannot be negative.' : ' must be greater than zero.') };
+    }
+    if (typeof min === 'number' && num < min) {
+      return { ok: false, error: label + ' must be at least ' + min + '.' };
+    }
+    if (typeof max === 'number' && num > max) {
+      return { ok: false, error: label + ' must be ' + max + ' or less.' };
+    }
+    return { ok: true, value: num };
+  }
+
+  function showError(el, msg) {
+    el.textContent = msg;
+    el.style.display = 'block';
+  }
+
+  function clearError(el) {
+    el.textContent = '';
+    el.style.display = 'none';
+  }
+
+  function hideResults(el) {
+    el.innerHTML = '';
+    el.classList.remove('visible');
+  }
+
+  // Tabs & synced educational sections
+  var tabs = document.querySelectorAll('.calc-tab');
+  var panels = document.querySelectorAll('.calc-panel');
+  var edus = document.querySelectorAll('.edu-section');
+
+  tabs.forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      var target = tab.getAttribute('data-calc');
+      tabs.forEach(function (t) {
+        var active = t.getAttribute('data-calc') === target;
+        t.classList.toggle('active', active);
+        t.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+      panels.forEach(function (p) {
+        p.classList.toggle('active', p.id === 'panel-' + target);
+      });
+      edus.forEach(function (e) {
+        e.classList.toggle('active', e.id === 'edu-' + target);
+      });
+    });
+  });
+
+  // 1. Water Intake Calculator
+  document.getElementById('form-water').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var errEl = document.getElementById('water-error');
+    var resEl = document.getElementById('water-results');
+    clearError(errEl);
+
+    var gender = document.getElementById('water-gender').value;
+    var activity = document.getElementById('water-activity').value;
+    var isHot = document.getElementById('water-hot').checked;
+
+    var totalL = gender === 'male' ? 3.7 : 2.7;
+    var bevL = gender === 'male' ? 3.0 : 2.2;
+    var foodL = roundTo(totalL - bevL, 1);
+
+    var extraNotes = [];
+    if (activity === 'active') extraNotes.push('regular exercise increases sweat loss, so you may need additional fluids');
+    if (activity === 'high') extraNotes.push('intense training or heavy sweating can substantially raise daily fluid needs');
+    if (isHot) extraNotes.push('hot or humid weather increases fluid requirements beyond typical baseline references');
+
+    var extraHtml = extraNotes.length > 0
+      ? '<div class="result-note"><strong>Context Note:</strong> Because ' + extraNotes.join(' and ') + ', consider drinking more water guided by thirst and urine color.</div>'
+      : '';
+
+    resEl.innerHTML =
+      '<div class="results-header">' +
+        '<h4 class="results-title">Daily Total Water Reference</h4>' +
+        '<span class="status-badge badge-info">National Academies AI Reference</span>' +
+      '</div>' +
+      '<div class="metrics-grid">' +
+        '<div class="metric-box"><small>Total Water Reference</small><strong>' + totalL.toFixed(1) + ' L/day</strong><span class="sub-val">All beverages + food moisture</span></div>' +
+        '<div class="metric-box"><small>Typical Beverage Share</small><strong>~' + bevL.toFixed(1) + ' L/day</strong><span class="sub-val">Water, tea, milk, coffee, etc.</span></div>' +
+        '<div class="metric-box"><small>Typical Food Share</small><strong>~' + foodL.toFixed(1) + ' L/day</strong><span class="sub-val">Fruits, vegetables, soups, etc.</span></div>' +
+      '</div>' +
+      '<div class="result-explanation">' +
+        '<p>This general reference applies to healthy adults and includes water from food and all beverages&mdash;not just plain drinking water.</p>' +
+        '<p>Heat, exercise, pregnancy, breastfeeding, and health conditions can change individual fluid needs. Avoid forcing excessive water consumption.</p>' +
+      '</div>' +
+      extraHtml;
+    resEl.classList.add('visible');
+  });
+
+  // 2. Calorie Deficit Calculator
+  document.getElementById('form-deficit').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var errEl = document.getElementById('deficit-error');
+    var resEl = document.getElementById('deficit-results');
+    clearError(errEl);
+
+    var maint = parseNumber(document.getElementById('def-maint').value, 'Maintenance calories', 500, 10000, false);
+    if (!maint.ok) { hideResults(resEl); showError(errEl, maint.error); return; }
+    var intake = parseNumber(document.getElementById('def-intake').value, 'Planned calorie intake', 0, 10000, true);
+    if (!intake.ok) { hideResults(resEl); showError(errEl, intake.error); return; }
+
+    var dailyDef = maint.value - intake.value;
+    var weeklyDef = dailyDef * 7;
+    var equivKg = Math.abs(weeklyDef) / 7700;
+
+    var statusLabel = 'Maintenance';
+    var badgeCls = 'badge-healthy';
+    var desc = 'Your planned intake matches your estimated maintenance calories.';
+    if (dailyDef > 0) {
+      statusLabel = 'Calorie Deficit';
+      badgeCls = 'badge-info';
+      desc = 'You are planning ' + formatInt(dailyDef) + ' kcal/day below maintenance. Using the simplified 7,700 kcal/kg rule of thumb, this corresponds theoretically to about ' + roundTo(equivKg, 2).toFixed(2) + ' kg/week.';
+    } else if (dailyDef < 0) {
+      statusLabel = 'Calorie Surplus';
+      badgeCls = 'badge-caution';
+      desc = 'Your planned intake is ' + formatInt(Math.abs(dailyDef)) + ' kcal/day above maintenance, which creates a calorie surplus rather than a deficit.';
+    }
+
+    var lowIntakeWarn = intake.value < 1200
+      ? '<div class="result-note"><strong>Nutrition Caution:</strong> This planned intake is below a commonly cited screening level of 1,200 kcal/day. That number is not a universal safe minimum; individual needs vary. Do not use this estimate as a personal prescription, and discuss low-calorie plans with a qualified healthcare professional or registered dietitian.</div>'
+      : '';
+
+    resEl.innerHTML =
+      '<div class="results-header">' +
+        '<h4 class="results-title">Calorie Deficit Calculation</h4>' +
+        '<span class="status-badge ' + badgeCls + '">' + statusLabel + '</span>' +
+      '</div>' +
+      '<div class="metrics-grid">' +
+        '<div class="metric-box"><small>Daily Difference</small><strong>' + (dailyDef > 0 ? '&minus;' : (dailyDef < 0 ? '+' : '')) + formatInt(Math.abs(dailyDef)) + ' kcal</strong><span class="sub-val">' + statusLabel + '</span></div>' +
+        '<div class="metric-box"><small>Weekly Difference</small><strong>' + (weeklyDef > 0 ? '&minus;' : (weeklyDef < 0 ? '+' : '')) + formatInt(Math.abs(weeklyDef)) + ' kcal</strong><span class="sub-val">7 days combined</span></div>' +
+        '<div class="metric-box"><small>Theoretical Equivalent</small><strong>' + roundTo(equivKg, 2).toFixed(2) + ' kg/week</strong><span class="sub-val">Using 7,700 kcal/kg</span></div>' +
+      '</div>' +
+      '<div class="result-explanation"><p>' + desc + '</p><p>The 7,700 kcal/kg conversion is a simplified theoretical estimate. Actual weight changes are not linear and depend on multiple factors.</p></div>' +
+      lowIntakeWarn;
+    resEl.classList.add('visible');
+  });
+
+  // 3. Calorie Surplus Calculator
+  document.getElementById('form-surplus').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var errEl = document.getElementById('surplus-error');
+    var resEl = document.getElementById('surplus-results');
+    clearError(errEl);
+
+    var maint = parseNumber(document.getElementById('sur-maint').value, 'Maintenance calories', 500, 10000, false);
+    if (!maint.ok) { hideResults(resEl); showError(errEl, maint.error); return; }
+    var intake = parseNumber(document.getElementById('sur-intake').value, 'Planned calorie intake', 0, 10000, true);
+    if (!intake.ok) { hideResults(resEl); showError(errEl, intake.error); return; }
+
+    var dailySur = intake.value - maint.value;
+    var weeklySur = dailySur * 7;
+    var equivKg = Math.abs(weeklySur) / 7700;
+
+    var statusLabel = 'Maintenance';
+    var badgeCls = 'badge-healthy';
+    var desc = 'Your planned intake equals your maintenance calories (0 kcal surplus).';
+    if (dailySur > 0) {
+      statusLabel = 'Calorie Surplus';
+      badgeCls = 'badge-info';
+      desc = 'You are planning ' + formatInt(dailySur) + ' kcal/day above maintenance. Using the simplified 7,700 kcal/kg rule of thumb, this corresponds theoretically to about ' + roundTo(equivKg, 2).toFixed(2) + ' kg/week.';
+    } else if (dailySur < 0) {
+      statusLabel = 'Calorie Deficit';
+      badgeCls = 'badge-caution';
+      desc = 'Your planned intake is ' + formatInt(Math.abs(dailySur)) + ' kcal/day below maintenance, which is a calorie deficit rather than a surplus.';
+    }
+
+    resEl.innerHTML =
+      '<div class="results-header">' +
+        '<h4 class="results-title">Calorie Surplus Calculation</h4>' +
+        '<span class="status-badge ' + badgeCls + '">' + statusLabel + '</span>' +
+      '</div>' +
+      '<div class="metrics-grid">' +
+        '<div class="metric-box"><small>Daily Difference</small><strong>' + (dailySur > 0 ? '+' : (dailySur < 0 ? '&minus;' : '')) + formatInt(Math.abs(dailySur)) + ' kcal</strong><span class="sub-val">' + statusLabel + '</span></div>' +
+        '<div class="metric-box"><small>Weekly Difference</small><strong>' + (weeklySur > 0 ? '+' : (weeklySur < 0 ? '&minus;' : '')) + formatInt(Math.abs(weeklySur)) + ' kcal</strong><span class="sub-val">7 days combined</span></div>' +
+        '<div class="metric-box"><small>Theoretical Equivalent</small><strong>' + roundTo(equivKg, 2).toFixed(2) + ' kg/week</strong><span class="sub-val">Using 7,700 kcal/kg</span></div>' +
+      '</div>' +
+      '<div class="result-explanation"><p>' + desc + '</p><p>This is a simplified theoretical estimate, not a guaranteed weight-gain prediction.</p></div>';
+    resEl.classList.add('visible');
+  });
+
+  // 4. Pregnancy Due Date Calculator
+  document.getElementById('form-pregnancy').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var errEl = document.getElementById('pregnancy-error');
+    var resEl = document.getElementById('pregnancy-results');
+    clearError(errEl);
+
+    var lmpStr = document.getElementById('preg-lmp').value;
+    if (!lmpStr) {
+      hideResults(resEl);
+      showError(errEl, 'Please select the first day of your last menstrual period (LMP).');
+      return;
+    }
+
+    var parts = lmpStr.split('-');
+    if (parts.length !== 3) {
+      hideResults(resEl);
+      showError(errEl, 'Please enter a valid date.');
+      return;
+    }
+    var lmpUtc = Date.UTC(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+    var parsedLmp = new Date(lmpUtc);
+    if (!Number.isFinite(lmpUtc) || parsedLmp.getUTCFullYear() !== Number(parts[0]) || parsedLmp.getUTCMonth() !== Number(parts[1]) - 1 || parsedLmp.getUTCDate() !== Number(parts[2])) {
+      hideResults(resEl);
+      showError(errEl, 'Please enter a real calendar date.');
+      return;
+    }
+
+    var cycleRaw = document.getElementById('preg-cycle').value.trim();
+    var cycleLen = 28;
+    if (cycleRaw !== '') {
+      var cRes = parseNumber(cycleRaw, 'Average cycle length (days)', 21, 45, false);
+      if (!cRes.ok) { hideResults(resEl); showError(errEl, cRes.error); return; }
+      if (!Number.isInteger(cRes.value)) {
+        hideResults(resEl);
+        showError(errEl, 'Cycle length must be a whole number between 21 and 45 days.');
+        return;
+      }
+      cycleLen = cRes.value;
+    }
+
+    var MS_PER_DAY = 86400000;
+    var now = new Date();
+    var todayUtc = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+    if (lmpUtc > todayUtc) {
+      hideResults(resEl);
+      showError(errEl, 'The last menstrual period date cannot be in the future.');
+      return;
+    }
+
+    var diffDays = Math.floor((todayUtc - lmpUtc) / MS_PER_DAY);
+    if (diffDays > 320) {
+      hideResults(resEl);
+      showError(errEl, 'The entered date is more than 320 days ago. Please verify your LMP date.');
+      return;
+    }
+
+    var eddDays = 280 + (cycleLen - 28);
+    var eddDate = new Date(lmpUtc + eddDays * MS_PER_DAY);
+    var eddFormatted = eddDate.toLocaleDateString('en-US', {
+      weekday: 'long',
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric',
+      timeZone: 'UTC'
+    });
+
+    var weeks = Math.floor(diffDays / 7);
+    var remDays = diffDays % 7;
+    var trimester = 'First Trimester (Weeks 1&ndash;12)';
+    if (weeks >= 27) {
+      trimester = 'Third Trimester (Week 27+)';
+    } else if (weeks >= 13) {
+      trimester = 'Second Trimester (Weeks 13&ndash;26)';
+    }
+
+    resEl.innerHTML =
+      '<div class="results-header">' +
+        '<h4 class="results-title">Estimated Pregnancy Due Date</h4>' +
+        '<span class="status-badge badge-info">Estimated Only</span>' +
+      '</div>' +
+      '<div class="metrics-grid">' +
+        '<div class="metric-box"><small>Estimated Due Date</small><strong>' + eddFormatted + '</strong><span class="sub-val">LMP + ' + eddDays + ' days</span></div>' +
+        '<div class="metric-box"><small>Estimated Gestational Age</small><strong>' + weeks + ' weeks, ' + remDays + ' days</strong><span class="sub-val">Based on today&rsquo;s date</span></div>' +
+        '<div class="metric-box"><small>Approximate Trimester</small><strong>' + trimester + '</strong><span class="sub-val">Cycle length: ' + cycleLen + ' days</span></div>' +
+      '</div>' +
+      '<div class="result-explanation">' +
+        '<p>Calculated using the standard 280-day (40-week) formula adjusted by (' + cycleLen + ' &minus; 28) = ' + (cycleLen - 28 >= 0 ? '+' : '') + (cycleLen - 28) + ' days.</p>' +
+      '</div>' +
+      '<div class="result-note"><strong>Important Notice:</strong> This is an estimate, not a confirmed delivery date. A healthcare professional&rsquo;s assessment and an early ultrasound dating scan may provide a more accurate estimate.</div>';
+    resEl.classList.add('visible');
+  });
+
+  // 5. Sleep Calculator
+  document.getElementById('form-sleep').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var errEl = document.getElementById('sleep-error');
+    var resEl = document.getElementById('sleep-results');
+    clearError(errEl);
+
+    var bedStr = document.getElementById('sleep-bed').value;
+    var wakeStr = document.getElementById('sleep-wake').value;
+    if (!bedStr || !wakeStr) {
+      hideResults(resEl);
+      showError(errEl, 'Please enter both your bedtime and wake-up time.');
+      return;
+    }
+
+    var bedParts = bedStr.split(':').map(Number);
+    var wakeParts = wakeStr.split(':').map(Number);
+    if (bedParts.length !== 2 || wakeParts.length !== 2 || !Number.isInteger(bedParts[0]) || !Number.isInteger(bedParts[1]) || !Number.isInteger(wakeParts[0]) || !Number.isInteger(wakeParts[1]) || bedParts[0] < 0 || bedParts[0] > 23 || wakeParts[0] < 0 || wakeParts[0] > 23 || bedParts[1] < 0 || bedParts[1] > 59 || wakeParts[1] < 0 || wakeParts[1] > 59) {
+      hideResults(resEl);
+      showError(errEl, 'Please enter valid clock times for bedtime and wake-up time.');
+      return;
+    }
+
+    var latencyRes = parseNumber(document.getElementById('sleep-latency').value || '0', 'Time to fall asleep (minutes)', 0, 240, true);
+    if (!latencyRes.ok) { hideResults(resEl); showError(errEl, latencyRes.error); return; }
+    var awakeRes = parseNumber(document.getElementById('sleep-awake').value || '0', 'Time awake during the night (minutes)', 0, 360, true);
+    if (!awakeRes.ok) { hideResults(resEl); showError(errEl, awakeRes.error); return; }
+
+    var bedMin = bedParts[0] * 60 + bedParts[1];
+    var wakeMin = wakeParts[0] * 60 + wakeParts[1];
+    if (wakeMin === bedMin) {
+      hideResults(resEl);
+      showError(errEl, 'Bedtime and wake-up time cannot be identical. Please enter two different times for an overnight sleep period.');
+      return;
+    }
+    var inBedMin = wakeMin - bedMin;
+    if (inBedMin < 0) inBedMin += 1440; // Roll over midnight
+
+    var actualMin = inBedMin - latencyRes.value - awakeRes.value;
+    if (actualMin < 0) {
+      hideResults(resEl);
+      showError(errEl, 'Time taken to fall asleep plus time awake exceeds total time in bed. Please check your entries.');
+      return;
+    }
+
+    var efficiency = roundTo((actualMin / inBedMin) * 100, 1);
+    var meetsRec = actualMin >= 420; // 7 hours
+    var badgeCls = meetsRec ? 'badge-healthy' : 'badge-caution';
+    var statusLabel = meetsRec ? 'Meets 7+ Hour Guideline' : 'Below 7-Hour Guideline';
+    var comparisonText = meetsRec
+      ? 'Your estimated actual sleep duration meets the general adult recommendation of at least 7 hours per night (for adults aged 18&ndash;60).'
+      : 'Your estimated actual sleep duration is ' + formatHoursMins(420 - actualMin) + ' below the general adult recommendation of at least 7 hours per night (for adults aged 18&ndash;60).';
+
+    resEl.innerHTML =
+      '<div class="results-header">' +
+        '<h4 class="results-title">Estimated Sleep Duration</h4>' +
+        '<span class="status-badge ' + badgeCls + '">' + statusLabel + '</span>' +
+      '</div>' +
+      '<div class="metrics-grid">' +
+        '<div class="metric-box"><small>Total Time in Bed</small><strong>' + formatHoursMins(inBedMin) + '</strong><span class="sub-val">' + bedStr + ' &rarr; ' + wakeStr + '</span></div>' +
+        '<div class="metric-box"><small>Estimated Actual Sleep</small><strong>' + formatHoursMins(actualMin) + '</strong><span class="sub-val">Minus ' + Math.round(latencyRes.value + awakeRes.value) + ' min awake</span></div>' +
+        '<div class="metric-box"><small>Estimated Sleep Efficiency</small><strong>' + efficiency.toFixed(1) + '%</strong><span class="sub-val">Time asleep &divide; time in bed</span></div>' +
+      '</div>' +
+      '<div class="result-explanation"><p>' + comparisonText + '</p><p>Sleep quality, regularity, and individual needs also matter alongside total duration.</p></div>' +
+      '<div class="result-note"><strong>Note:</strong> This tool does not diagnose sleep disorders. If you frequently feel unrested or have sleep concerns, consult a healthcare professional.</div>';
+    resEl.classList.add('visible');
+  });
+
+  // Reset buttons
+  document.querySelectorAll('[data-reset]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var key = btn.getAttribute('data-reset');
+      document.getElementById('form-' + key).reset();
+      clearError(document.getElementById(key + '-error'));
+      hideResults(document.getElementById(key + '-results'));
+    });
+  });
+})();
+</script>
+</body>
+</html>

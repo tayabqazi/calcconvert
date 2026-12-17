@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%231769e0%27/%3E%3Ctext x=%2732%27 y=%2744%27 font-family=%27Arial,sans-serif%27 font-size=%2740%27 font-weight=%27700%27 text-anchor=%27middle%27 fill=%27white%27%3EC%3C/text%3E%3C/svg%3E">
+<meta name="description" content="Estimate One Rep Max (1RM), heart rate training zones, target heart rate, running pace, and running distance with five free exercise calculators on CalcConvert.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://calcconvert.calcconvert.workers.dev/fitness-exercise-calculators">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Fitness &amp; Exercise Calculators | CalcConvert">
+<meta property="og:description" content="Estimate One Rep Max (1RM), heart rate training zones, target heart rate, running pace, and running distance with five free exercise calculators on CalcConvert.">
+<meta property="og:url" content="https://calcconvert.calcconvert.workers.dev/fitness-exercise-calculators">
+<meta property="og:site_name" content="CalcConvert">
+<title>Fitness &amp; Exercise Calculators | CalcConvert</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f7fb;color:#202b3c;line-height:1.6}
+header{background:#202b3c;padding:17px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.logo{font-size:23px;font-weight:bold;color:#fff;text-decoration:none}
+.logo span{color:#60a5fa}
+.container{width:min(1120px,94%);margin:32px auto}
+.intro{text-align:center;margin-bottom:25px}
+.intro h1{font-size:30px;margin:0 0 8px;color:#202b3c}
+.intro p{color:#526174;margin:0 auto;max-width:780px}
+.card,.info{background:#fff;border-radius:12px;padding:25px;margin-bottom:22px;box-shadow:0 3px 14px rgba(15,23,42,.07)}
+.card h2,.info h2{color:#1769e0;font-size:21px;margin:0 0 15px}
+.card h3,.info h3{font-size:17px;margin:18px 0 8px;color:#202b3c}
+label{display:block;font-weight:bold;font-size:14px;margin-bottom:6px;color:#202b3c}
+input,select{width:100%;padding:11px 12px;border:1px solid #cbd5e1;border-radius:7px;font-size:15px;color:#202b3c;background:#fff;font-family:inherit}
+input:focus,select:focus{outline:2px solid #bfdbfe;border-color:#1769e0}
+.hint{font-size:12px;color:#64748b;margin:6px 0 0}
+.btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;padding:11px 20px;border-radius:7px;cursor:pointer;font-size:15px;font-weight:bold;background:#1769e0;color:#fff;text-decoration:none;transition:background .15s ease;font-family:inherit}
+.btn-primary:hover{background:#1055bd}
+.btn-primary:focus-visible,.btn-secondary:focus-visible,.calc-tab:focus-visible,.faq-list summary:focus-visible,.explore-card:focus-visible{outline:2px solid #1769e0;outline-offset:2px}
+.btn-secondary{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid #cbd5e1;padding:11px 20px;border-radius:7px;cursor:pointer;font-size:15px;font-weight:bold;background:#f8fafc;color:#202b3c;text-decoration:none;transition:background .15s ease,border-color .15s ease;font-family:inherit}
+.btn-secondary:hover{background:#e2e8f0;border-color:#94a3b8}
+.back-home-btn{padding:9px 16px;font-size:14px}
+
+/* 5 Selectable Calculator Boxes */
+.calc-selector-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:22px}
+.calc-tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:14px 10px;border:1px solid #cbd5e1;border-radius:9px;background:#f8fafc;color:#202b3c;cursor:pointer;text-align:center;font-family:inherit;font-size:13px;font-weight:bold;line-height:1.3;transition:transform .1s ease,box-shadow .15s ease,border-color .15s ease,background .15s ease}
+.calc-tab:hover{transform:translateY(-1px);box-shadow:0 2px 8px rgba(15,23,42,.1);border-color:#1769e0}
+.calc-tab.active{background:#eff6ff;border:2px solid #1769e0;color:#1d4ed8;box-shadow:0 0 0 3px rgba(23,105,224,.15)}
+.calc-tab svg{width:24px;height:24px;flex-shrink:0;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+
+/* Calculator Workspace */
+.calc-panel{display:none;border-top:1px solid #e2e8f0;padding-top:20px}
+.calc-panel.active{display:block}
+.calc-panel-header{margin-bottom:16px}
+.calc-panel-header h3{margin:0 0 4px;font-size:19px;color:#1769e0}
+.calc-panel-header p{margin:0;font-size:14px;color:#526174}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.form-group{display:flex;flex-direction:column}
+.form-group.full{grid-column:1 / -1}
+.input-row{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:stretch}
+.input-split{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.input-split-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.unit-select{width:auto;min-width:96px}
+.calc-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.calc-actions .btn-primary,.calc-actions .btn-secondary{min-width:130px}
+
+/* Error & Results */
+.control-error{display:none;margin-top:14px;padding:10px 14px;border-radius:7px;background:#fef2f2;color:#b91c1c;font-size:14px;border:1px solid #fecaca}
+.results-panel{display:none;margin-top:20px;background:#f8fafc;border:1px solid #bfdbfe;border-radius:10px;padding:20px}
+.results-panel.visible{display:block}
+.results-header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #e2e8f0}
+.results-title{font-size:16px;font-weight:bold;color:#1769e0;margin:0}
+.status-badge{display:inline-flex;align-items:center;padding:4px 11px;border-radius:14px;font-size:13px;font-weight:bold;border:1px solid transparent}
+.badge-info{background:#eff6ff;color:#1d4ed8;border-color:#bfdbfe}
+.badge-healthy{background:#dcfce7;color:#166534;border-color:#bbf7d0}
+.badge-caution{background:#fef3c7;color:#92400e;border-color:#fde68a}
+
+.metrics-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.metrics-grid.two-col{grid-template-columns:repeat(2,minmax(0,1fr))}
+.metric-box{background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:12px 14px}
+.metric-box small{display:block;font-size:11px;color:#64748b;text-transform:uppercase;letter-spacing:.03em;margin-bottom:4px}
+.metric-box strong{display:block;font-size:20px;color:#202b3c;line-height:1.25}
+.metric-box .sub-val{display:block;font-size:12px;color:#526174;margin-top:3px}
+
+/* Zone Table */
+.zones-table-wrap{overflow-x:auto;margin-bottom:14px}
+.zones-table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #e2e8f0;border-radius:8px;overflow:hidden;font-size:14px}
+.zones-table th,.zones-table td{padding:10px 12px;text-align:left;border-bottom:1px solid #e2e8f0}
+.zones-table th{background:#eff6ff;color:#1d4ed8;font-size:13px}
+.zones-table tr:last-child td{border-bottom:0}
+.zone-pill{display:inline-block;padding:2px 8px;border-radius:10px;font-size:12px;font-weight:bold}
+.z1{background:#e0f2fe;color:#075985}
+.z2{background:#dcfce7;color:#166534}
+.z3{background:#fef9c3;color:#854d0e}
+.z4{background:#ffedd5;color:#9a3412}
+.z5{background:#fee2e2;color:#991b1b}
+
+.result-explanation{background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:13px 15px;font-size:14px;color:#475569}
+.result-explanation p{margin:0 0 8px}
+.result-explanation p:last-child{margin-bottom:0}
+.result-note{margin-top:12px;background:#fffbeb;border-left:4px solid #d97706;padding:10px 14px;border-radius:0 7px 7px 0;font-size:13px;color:#78350f}
+
+/* Educational Content & FAQs */
+.edu-section{display:none;margin-top:24px;padding-top:20px;border-top:2px solid #e2e8f0}
+.edu-section.active{display:block}
+.info p{color:#475569;font-size:14px;margin:6px 0 12px}
+.info ul,.info ol{color:#475569;font-size:14px;margin:6px 0 14px;padding-left:20px}
+.info li{margin-bottom:5px}
+.formula-box{background:#f8fafc;border:1px solid #cbd5e1;border-left:4px solid #1769e0;border-radius:0 8px 8px 0;padding:12px 15px;margin:10px 0 14px;font-size:14px;color:#202b3c;overflow-x:auto}
+.example-box{background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;padding:13px 15px;margin:10px 0 14px;font-size:14px;color:#1e3a5f}
+.example-box p{color:#1e3a5f;margin:0 0 6px}
+.example-box p:last-child{margin-bottom:0}
+.faq-list details{padding:12px 0;border-bottom:1px solid #e2e8f0}
+.faq-list details:last-child{border-bottom:0}
+.faq-list summary{font-weight:bold;color:#202b3c;cursor:pointer;font-size:15px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.faq-list summary::-webkit-details-marker{display:none}
+.faq-list summary::after{content:'+';font-size:18px;font-weight:bold;color:#1769e0;flex-shrink:0}
+.faq-list details[open] summary::after{content:'\2212'}
+.faq-list details p{margin:8px 0 0;color:#526174;font-size:14px}
+.scientific-note{background:#fffbeb;border-left:4px solid #d97706;padding:14px 16px;border-radius:0 8px 8px 0;margin-top:16px}
+.scientific-note strong{display:block;color:#92400e;margin-bottom:4px;font-size:15px}
+.scientific-note p{margin:0;color:#78350f;font-size:14px}
+.source-link{color:#1769e0;text-decoration:none}
+.source-link:hover{text-decoration:underline}
+
+/* Bottom Explore Navigation */
+.explore-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}
+.explore-card{display:flex;flex-direction:column;gap:4px;padding:14px;border:1px solid #cbd5e1;border-radius:9px;background:#f8fafc;color:#202b3c;text-decoration:none;transition:border-color .15s ease,box-shadow .15s ease,transform .1s ease}
+.explore-card:hover{border-color:#1769e0;transform:translateY(-1px);box-shadow:0 2px 8px rgba(15,23,42,.09)}
+.explore-card.current{background:#eff6ff;border:2px solid #1769e0;color:#1d4ed8}
+.explore-card strong{font-size:14px}
+.explore-card span{font-size:12px;color:#526174}
+.explore-card.current span{color:#1e40af}
+.explore-home-wrap{margin-top:18px;text-align:center}
+
+footer{background:#202b3c;color:#fff;text-align:center;padding:28px 15px;margin-top:45px}
+footer p{color:#d1d8e2;font-size:14px}
+footer a{color:#dce4f0;text-decoration:none;margin:0 8px;font-size:14px}
+footer a:hover{text-decoration:underline}
+
+@media(max-width:920px){
+  .calc-selector-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .metrics-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .explore-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:640px){
+  .container{margin:22px auto}
+  .intro h1{font-size:25px}
+  .card,.info{padding:18px}
+  .calc-selector-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .calc-selector-grid .calc-tab:last-child{grid-column:1 / -1}
+  .form-grid,.input-split,.input-split-3,.explore-grid,.metrics-grid,.metrics-grid.two-col{grid-template-columns:1fr}
+  .calc-actions .btn-primary,.calc-actions .btn-secondary{flex:1 1 120px}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question","name": "How accurate is an estimated 1RM?","acceptedAnswer": {"@type": "Answer","text": "Prediction formulas typically provide a reasonable estimate within a few percent for lifts performed between 1 and 10 repetitions, though individual fatigue resistance, exercise type, and lifting form affect actual maximum strength."}},
+    {"@type": "Question","name": "Why does this calculator limit reps to 1 through 10?","acceptedAnswer": {"@type": "Answer","text": "Epley and Brzycki become less reliable above 10 repetitions because muscular endurance plays a larger role than maximal strength at higher rep counts."}},
+    {"@type": "Question","name": "Why are Epley and Brzycki estimates slightly different?","acceptedAnswer": {"@type": "Answer","text": "The two formulas use slightly different mathematical curves developed from different athlete datasets. Showing both alongside their average gives a balanced estimate."}},
+    {"@type": "Question","name": "What if I enter 1 repetition?","acceptedAnswer": {"@type": "Answer","text": "At 1 repetition, the Brzycki formula equals the exact weight lifted. Epley returns slightly above the weight lifted by design, so your verified single lift should be treated as your actual 1RM."}},
+    {"@type": "Question","name": "Should beginners test their actual 1RM?","acceptedAnswer": {"@type": "Answer","text": "No. Beginners should focus on learning safe technique with lighter weights and moderate reps. Using submaximal sets with a calculator is safer than attempting maximal single lifts."}},
+    {"@type": "Question","name": "What is the Karvonen method?","acceptedAnswer": {"@type": "Answer","text": "The Karvonen method calculates heart rate training zones using Heart Rate Reserve (maximum heart rate minus resting heart rate), tailoring zones more closely to your individual resting pulse than age alone."}},
+    {"@type": "Question","name": "When is the best time to measure resting heart rate?","acceptedAnswer": {"@type": "Answer","text": "Measure it in the morning after waking up, before getting out of bed or having caffeine. Taking an average across three calm mornings gives a steadier number."}},
+    {"@type": "Question","name": "What is a typical resting heart rate for adults?","acceptedAnswer": {"@type": "Answer","text": "For most adults, a resting heart rate between 60 and 100 bpm is considered normal. Well-trained endurance athletes may have resting heart rates below 60 bpm."}},
+    {"@type": "Question","name": "Which zone is best for building basic endurance?","acceptedAnswer": {"@type": "Answer","text": "Zone 2 (60-70% HRR) is commonly used for steady aerobic base building, conversational-pace cardio, and recovery-friendly endurance sessions."}},
+    {"@type": "Question","name": "Can medications affect my heart rate zones?","acceptedAnswer": {"@type": "Answer","text": "Yes. Medications such as beta-blockers lower both resting and maximum heart rate, making standard age-based formulas less suitable. Ask your doctor for personalized guidance."}},
+    {"@type": "Question","name": "What is the difference between moderate and vigorous intensity?","acceptedAnswer": {"@type": "Answer","text": "According to the American Heart Association, moderate intensity is generally 50-70% of estimated maximum heart rate, while vigorous intensity is roughly 70-85%."}},
+    {"@type": "Question","name": "How is this different from the Karvonen Heart Rate Zone Calculator?","acceptedAnswer": {"@type": "Answer","text": "This calculator multiplies intensity percentages directly by estimated maximum heart rate (220 minus age) without using resting heart rate, giving a simpler quick reference."}},
+    {"@type": "Question","name": "Is 220 minus age exact for everyone?","acceptedAnswer": {"@type": "Answer","text": "No. It is an age-predicted average. Individual maximum heart rates can vary noticeably above or below that estimate even among healthy people of the same age."}},
+    {"@type": "Question","name": "Should beginners start at the top of the vigorous zone?","acceptedAnswer": {"@type": "Answer","text": "No. If you are new to exercise, start near the lower end of the moderate zone (around 50%) and build duration and intensity gradually."}},
+    {"@type": "Question","name": "How can I check my heart rate without a smartwatch?","acceptedAnswer": {"@type": "Answer","text": "Place two fingers lightly on the thumb side of your wrist (radial pulse) or the side of your neck, count beats for 30 seconds, and multiply by 2."}},
+    {"@type": "Question","name": "What is the difference between running pace and speed?","acceptedAnswer": {"@type": "Answer","text": "Pace measures time per unit of distance (such as minutes per kilometer or mile), while speed measures distance per unit of time (such as km/h or mph)."}},
+    {"@type": "Question","name": "Why is pace formatted with minutes and seconds?","acceptedAnswer": {"@type": "Answer","text": "Runners typically track pacing on a clock (e.g., 5:30 /km means 5 minutes and 30 seconds per kilometer) rather than decimal minutes like 5.5 minutes."}},
+    {"@type": "Question","name": "Can I use this calculator for walking or cycling?","acceptedAnswer": {"@type": "Answer","text": "Yes. The math works for any steady-distance activity where you know the total distance and elapsed time."}},
+    {"@type": "Question","name": "Does terrain or weather affect running pace?","acceptedAnswer": {"@type": "Answer","text": "Yes. Hills, headwinds, heat, humidity, and trail surfaces can slow your pace even at the same level of effort."}},
+    {"@type": "Question","name": "How does 5:00 min/km compare to min/mile?","acceptedAnswer": {"@type": "Answer","text": "Since 1 mile equals 1.60934 kilometers, a 5:00 min/km pace is approximately 8:03 min/mile (12.0 km/h or 7.46 mph)."}},
+    {"@type": "Question","name": "How does the calculator handle hours, minutes, and seconds?","acceptedAnswer": {"@type": "Answer","text": "It converts the total run duration into seconds and your pace into seconds per unit, then divides total duration by pace per unit to determine exact distance."}},
+    {"@type": "Question","name": "Can I enter 0 for hours if my run was under an hour?","acceptedAnswer": {"@type": "Answer","text": "Yes. Leaving hours blank or entering 0 works as long as the total combined duration is greater than zero."}},
+    {"@type": "Question","name": "Why must pace seconds be less than 60?","acceptedAnswer": {"@type": "Answer","text": "Seconds above 59 carry over into full minutes. Keeping seconds between 0 and 59 ensures consistent pacing input."}},
+    {"@type": "Question","name": "How accurate is estimated distance from average pace?","acceptedAnswer": {"@type": "Answer","text": "If you maintained a consistent pace, the math is exact. Stops, hills, or pacing swings will make real GPS-measured distance differ from a constant-pace estimate."}},
+    {"@type": "Question","name": "How do I convert kilometers to miles?","acceptedAnswer": {"@type": "Answer","text": "Divide kilometers by 1.60934 to get miles, or multiply miles by 1.60934 to get kilometers. This calculator displays both units automatically."}}
+  ]
+}
+</script>
+</head>
+<body>
+<header>
+  <a href="https://calcconvert.calcconvert.workers.dev/" class="logo">Calc<span>Convert</span></a>
+  <a href="https://calcconvert.calcconvert.workers.dev/" class="btn-primary back-home-btn">&larr; Back to Home</a>
+</header>
+
+<main class="container">
+  <section class="intro">
+    <h1>Fitness &amp; Exercise Calculators</h1>
+    <p>Estimate One Rep Max strength, Karvonen heart rate training zones, moderate and vigorous target heart rate ranges, running pace, and running distance in kilometers or miles.</p>
+  </section>
+
+  <section class="card" aria-labelledby="calculators-heading">
+    <h2 id="calculators-heading">Select a Fitness &amp; Exercise Calculator</h2>
+
+    <div class="calc-selector-grid" role="tablist" aria-label="Fitness and exercise calculators">
+      <button type="button" class="calc-tab active" data-calc="onerm" role="tab" aria-selected="true" aria-controls="panel-onerm">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h20"/><path d="M6 7v10"/><path d="M18 7v10"/><path d="M4 9v6"/><path d="M20 9v6"/></svg>
+        <span>One Rep Max Calculator</span>
+      </button>
+      <button type="button" class="calc-tab" data-calc="hrzone" role="tab" aria-selected="false" aria-controls="panel-hrzone">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l2.5-6 4 12 2.5-6h5"/></svg>
+        <span>Heart Rate Zone Calculator</span>
+      </button>
+      <button type="button" class="calc-tab" data-calc="targethr" role="tab" aria-selected="false" aria-controls="panel-targethr">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.5-9-9a5.2 5.2 0 0 1 9-5 5.2 5.2 0 0 1 9 5c-2 4.5-9 9-9 9z"/></svg>
+        <span>Target Heart Rate Calculator</span>
+      </button>
+      <button type="button" class="calc-tab" data-calc="pace" role="tab" aria-selected="false" aria-controls="panel-pace">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/><path d="M9 3h6"/></svg>
+        <span>Running Pace Calculator</span>
+      </button>
+      <button type="button" class="calc-tab" data-calc="distance" role="tab" aria-selected="false" aria-controls="panel-distance">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18L18 4"/><path d="M14 4h4v4"/><circle cx="5" cy="19" r="2"/></svg>
+        <span>Running Distance Calculator</span>
+      </button>
+    </div>
+
+    <!-- Calculator 1: One Rep Max -->
+    <div id="panel-onerm" class="calc-panel active" role="tabpanel">
+      <div class="calc-panel-header">
+        <h3>One Rep Max (1RM) Calculator</h3>
+        <p>Estimate the maximum weight you may lift for one repetition using the Epley and Brzycki equations.</p>
+      </div>
+      <form id="form-onerm" novalidate>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="orm-weight">Weight Lifted (kg)</label>
+            <input id="orm-weight" type="number" min="1" max="1000" step="any" placeholder="e.g. 80">
+          </div>
+          <div class="form-group">
+            <label for="orm-reps">Number of Repetitions (1&ndash;10)</label>
+            <input id="orm-reps" type="number" min="1" max="10" step="1" placeholder="e.g. 5" inputmode="numeric">
+            <p class="hint">Prediction equations are most commonly applied between 1 and 10 repetitions.</p>
+          </div>
+        </div>
+        <div class="calc-actions">
+          <button type="submit" class="btn-primary">Calculate</button>
+          <button type="button" class="btn-secondary" data-reset="onerm">Reset</button>
+        </div>
+        <div id="onerm-error" class="control-error" role="alert"></div>
+      </form>
+      <div id="onerm-results" class="results-panel" aria-live="polite"></div>
+    </div>
+
+    <!-- Calculator 2: Heart Rate Zone (Karvonen) -->
+    <div id="panel-hrzone" class="calc-panel" role="tabpanel">
+      <div class="calc-panel-header">
+        <h3>Heart Rate Zone Calculator (Karvonen Method)</h3>
+        <p>Estimate five adult training heart rate zones from age-predicted maximum heart rate and resting heart rate using the Karvonen method.</p>
+      </div>
+      <form id="form-hrzone" novalidate>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="hrz-age">Age (years)</label>
+            <input id="hrz-age" type="number" min="18" max="100" step="1" placeholder="e.g. 32" inputmode="numeric">
+          </div>
+          <div class="form-group">
+            <label for="hrz-rhr">Resting Heart Rate (bpm)</label>
+            <input id="hrz-rhr" type="number" min="30" max="130" step="1" placeholder="e.g. 64" inputmode="numeric">
+            <p class="hint">Best measured in the morning before getting out of bed.</p>
+          </div>
+        </div>
+        <div class="calc-actions">
+          <button type="submit" class="btn-primary">Calculate</button>
+          <button type="button" class="btn-secondary" data-reset="hrzone">Reset</button>
+        </div>
+        <div id="hrzone-error" class="control-error" role="alert"></div>
+      </form>
+      <div id="hrzone-results" class="results-panel" aria-live="polite"></div>
+    </div>
+
+    <!-- Calculator 3: Target Heart Rate -->
+    <div id="panel-targethr" class="calc-panel" role="tabpanel">
+      <div class="calc-panel-header">
+        <h3>Target Heart Rate Calculator</h3>
+        <p>Estimate general adult moderate (50&ndash;70%) and vigorous (70&ndash;85%) exercise heart rate ranges based on age-predicted maximum heart rate.</p>
+      </div>
+      <form id="form-targethr" novalidate>
+        <div class="form-grid">
+          <div class="form-group full">
+            <label for="thr-age">Age (years)</label>
+            <input id="thr-age" type="number" min="18" max="100" step="1" placeholder="e.g. 35" inputmode="numeric">
+          </div>
+        </div>
+        <div class="calc-actions">
+          <button type="submit" class="btn-primary">Calculate</button>
+          <button type="button" class="btn-secondary" data-reset="targethr">Reset</button>
+        </div>
+        <div id="targethr-error" class="control-error" role="alert"></div>
+      </form>
+      <div id="targethr-results" class="results-panel" aria-live="polite"></div>
+    </div>
+
+    <!-- Calculator 4: Running Pace -->
+    <div id="panel-pace" class="calc-panel" role="tabpanel">
+      <div class="calc-panel-header">
+        <h3>Running Pace Calculator</h3>
+        <p>Calculate your pace per kilometer or mile and your average speed from total distance and finish time.</p>
+      </div>
+      <form id="form-pace" novalidate>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="pace-distance">Distance</label>
+            <div class="input-row">
+              <input id="pace-distance" type="number" min="0.01" max="500" step="any" placeholder="e.g. 10">
+              <select id="pace-unit" class="unit-select" aria-label="Distance unit">
+                <option value="km">km</option>
+                <option value="miles">miles</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Total Time</label>
+            <div class="input-split-3">
+              <div>
+                <label for="pace-hours" style="font-size:12px;color:#526174">Hours</label>
+                <input id="pace-hours" type="number" min="0" max="100" step="1" placeholder="0" inputmode="numeric">
+              </div>
+              <div>
+                <label for="pace-minutes" style="font-size:12px;color:#526174">Minutes</label>
+                <input id="pace-minutes" type="number" min="0" max="59" step="1" placeholder="52" inputmode="numeric">
+              </div>
+              <div>
+                <label for="pace-seconds" style="font-size:12px;color:#526174">Seconds</label>
+                <input id="pace-seconds" type="number" min="0" max="59.99" step="any" placeholder="30">
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="calc-actions">
+          <button type="submit" class="btn-primary">Calculate</button>
+          <button type="button" class="btn-secondary" data-reset="pace">Reset</button>
+        </div>
+        <div id="pace-error" class="control-error" role="alert"></div>
+      </form>
+      <div id="pace-results" class="results-panel" aria-live="polite"></div>
+    </div>
+
+    <!-- Calculator 5: Running Distance -->
+    <div id="panel-distance" class="calc-panel" role="tabpanel">
+      <div class="calc-panel-header">
+        <h3>Running Distance Calculator</h3>
+        <p>Estimate the distance covered from your running pace and total duration in kilometers or miles.</p>
+      </div>
+      <form id="form-distance" novalidate>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="dist-unit">Pace &amp; Distance Unit</label>
+            <select id="dist-unit">
+              <option value="km">Kilometers (min/km &rarr; km)</option>
+              <option value="miles">Miles (min/mile &rarr; miles)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Average Pace (per <span id="dist-pace-unit-label">km</span>)</label>
+            <div class="input-split">
+              <div>
+                <label for="dist-pace-min" style="font-size:12px;color:#526174">Minutes</label>
+                <input id="dist-pace-min" type="number" min="0" max="60" step="1" placeholder="5" inputmode="numeric">
+              </div>
+              <div>
+                <label for="dist-pace-sec" style="font-size:12px;color:#526174">Seconds</label>
+                <input id="dist-pace-sec" type="number" min="0" max="59.99" step="any" placeholder="30">
+              </div>
+            </div>
+          </div>
+          <div class="form-group full">
+            <label>Run Duration</label>
+            <div class="input-split-3">
+              <div>
+                <label for="dist-hours" style="font-size:12px;color:#526174">Hours</label>
+                <input id="dist-hours" type="number" min="0" max="100" step="1" placeholder="0" inputmode="numeric">
+              </div>
+              <div>
+                <label for="dist-minutes" style="font-size:12px;color:#526174">Minutes</label>
+                <input id="dist-minutes" type="number" min="0" max="59" step="1" placeholder="45" inputmode="numeric">
+              </div>
+              <div>
+                <label for="dist-seconds" style="font-size:12px;color:#526174">Seconds</label>
+                <input id="dist-seconds" type="number" min="0" max="59.99" step="any" placeholder="0">
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="calc-actions">
+          <button type="submit" class="btn-primary">Calculate</button>
+          <button type="button" class="btn-secondary" data-reset="distance">Reset</button>
+        </div>
+        <div id="distance-error" class="control-error" role="alert"></div>
+      </form>
+      <div id="distance-results" class="results-panel" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- Educational Content & FAQs -->
+  <section class="info" aria-label="Calculator guide and frequently asked questions">
+    <!-- Edu 1: 1RM -->
+    <div id="edu-onerm" class="edu-section active">
+      <h2>One Rep Max (1RM) Calculator Guide &amp; FAQs</h2>
+      <h3>1. What is this calculator?</h3>
+      <p>The One Rep Max (1RM) Calculator estimates the heaviest weight you could theoretically lift for a single complete repetition of a strength exercise, based on a lighter set performed for 1 to 10 repetitions.</p>
+      <h3>2. Why is it useful?</h3>
+      <p>Testing a true single-rep maximum requires heavy loading and carries higher injury risk. Estimating 1RM from submaximal sets helps track strength progress and choose percentage-based training loads more safely.</p>
+      <h3>3. How does it work?</h3>
+      <p>It runs two widely cited prediction formulas&mdash;Epley and Brzycki&mdash;and displays both results alongside their average.</p>
+      <h3>4. Formula used</h3>
+      <div class="formula-box">
+        <strong>Epley:</strong> 1RM = Weight &times; (1 + Reps &divide; 30)<br>
+        <strong>Brzycki:</strong> 1RM = Weight &times; 36 &divide; (37 &minus; Reps)
+      </div>
+      <h3>5. Explanation of the formula in simple language</h3>
+      <p>Both formulas adjust your lifted weight upward depending on how many repetitions you completed. Lifting 80 kg for 5 reps shows more strength potential than lifting 80 kg for 1 rep, so the multiplier grows with reps.</p>
+      <h3>6. How to use the calculator</h3>
+      <ol>
+        <li>Enter the weight lifted in kilograms (kg) with solid form.</li>
+        <li>Enter the number of completed repetitions (between 1 and 10).</li>
+        <li>Click <strong>Calculate</strong> to see Epley, Brzycki, and average estimates.</li>
+      </ol>
+      <h3>7. How to understand the result</h3>
+      <p>Treat the average as a rough training benchmark rather than a guaranteed single lift. If you enter 1 rep, your actual lifted weight is your verified 1RM.</p>
+      <h3>8. Practical example</h3>
+      <div class="example-box">
+        <p><strong>Example:</strong> Lifting 80 kg for 5 repetitions.</p>
+        <p>Epley: 80 &times; (1 + 5/30) = <strong>93.3 kg</strong> | Brzycki: 80 &times; 36 / (37 &minus; 5) = <strong>90.0 kg</strong> | Average: <strong>91.7 kg</strong>.</p>
+      </div>
+      <h3>9. Important limitations</h3>
+      <ul>
+        <li>Accuracy varies by exercise (e.g., bench press vs. squat) and training experience.</li>
+        <li>References: <a class="source-link" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9465738/" target="_blank" rel="noopener noreferrer">PMC9465738 (Epley &amp; Brzycki Prediction Accuracy)</a> and <a class="source-link" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3525823/" target="_blank" rel="noopener noreferrer">PMC3525823 (1RM Estimation Reliability)</a>.</li>
+      </ul>
+      <div class="scientific-note" role="note">
+        <strong>10. Safety &amp; Health Disclaimer</strong>
+        <p>These are mathematical estimates, not a substitute for a safely supervised maximum-lift test. Beginners should not attempt dangerous maximum single lifts; always use proper form, spotters, or safety bars.</p>
+      </div>
+
+      <h3>Frequently Asked Questions &mdash; One Rep Max Calculator</h3>
+      <div class="faq-list">
+        <details><summary>How accurate is an estimated 1RM?</summary><p>Prediction formulas typically provide a reasonable estimate within a few percent for lifts performed between 1 and 10 repetitions, though individual fatigue resistance, exercise type, and lifting form affect actual maximum strength.</p></details>
+        <details><summary>Why does this calculator limit reps to 1 through 10?</summary><p>Epley and Brzycki become less reliable above 10 repetitions because muscular endurance plays a larger role than maximal strength at higher rep counts.</p></details>
+        <details><summary>Why are Epley and Brzycki estimates slightly different?</summary><p>The two formulas use slightly different mathematical curves developed from different athlete datasets. Showing both alongside their average gives a balanced estimate.</p></details>
+        <details><summary>What if I enter 1 repetition?</summary><p>At 1 repetition, the Brzycki formula equals the exact weight lifted. Epley returns slightly above the weight lifted by design, so your verified single lift should be treated as your actual 1RM.</p></details>
+        <details><summary>Should beginners test their actual 1RM?</summary><p>No. Beginners should focus on learning safe technique with lighter weights and moderate reps. Using submaximal sets with a calculator is safer than attempting maximal single lifts.</p></details>
+      </div>
+    </div>
+
+    <!-- Edu 2: HR Zones -->
+    <div id="edu-hrzone" class="edu-section">
+      <h2>Heart Rate Zone Calculator Guide &amp; FAQs</h2>
+      <h3>1. What is this calculator?</h3>
+      <p>The Heart Rate Zone Calculator estimates five cardio intensity zones using the Karvonen method, which factors in both your age and resting heart rate.</p>
+      <h3>2. Why is it useful?</h3>
+      <p>Training across different heart rate zones helps structure workouts purposefully&mdash;from gentle recovery sessions to aerobic endurance building and short, higher-intensity intervals.</p>
+      <h3>3. How does it work?</h3>
+      <p>It estimates maximum heart rate as 220 minus your age, calculates Heart Rate Reserve (maximum minus resting heart rate), and finds each zone&rsquo;s beats-per-minute (bpm) range.</p>
+      <h3>4. Formula used</h3>
+      <div class="formula-box">
+        <strong>Estimated Max HR</strong> = 220 &minus; Age<br>
+        <strong>Heart Rate Reserve (HRR)</strong> = Max HR &minus; Resting HR<br>
+        <strong>Target HR</strong> = (HRR &times; Intensity %) + Resting HR
+      </div>
+      <h3>5. Explanation of the formula in simple language</h3>
+      <p>Heart Rate Reserve represents the usable range between your resting pulse and your estimated peak pulse. Multiplying that range by an intensity percentage and adding back your resting heart rate personalizes each zone to your baseline pulse.</p>
+      <h3>6. How to use the calculator</h3>
+      <ol>
+        <li>Enter your age in whole years.</li>
+        <li>Enter your resting heart rate in bpm (measured while calm and rested).</li>
+        <li>Click <strong>Calculate</strong> to view estimated Max HR, HRR, and Zones 1&ndash;5.</li>
+      </ol>
+      <h3>7. How to understand the result</h3>
+      <p>Zones range from Zone 1 (very light warm-up and recovery, 50&ndash;60%) up to Zone 5 (near-maximal effort, 90&ndash;100%). Most steady aerobic workouts happen in Zones 2 and 3.</p>
+      <h3>8. Practical example</h3>
+      <div class="example-box">
+        <p><strong>Example:</strong> Age 32, Resting HR 64 bpm.</p>
+        <p>Max HR = 220 &minus; 32 = <strong>188 bpm</strong> | HRR = 188 &minus; 64 = <strong>124 bpm</strong> | Zone 2 (60&ndash;70%) = <strong>138&ndash;151 bpm</strong>.</p>
+      </div>
+      <h3>9. Important limitations</h3>
+      <ul>
+        <li>Age-predicted maximum heart rate is a population average and can differ substantially between individuals.</li>
+        <li>Reference: <a class="source-link" href="https://www.mayoclinic.org/healthy-lifestyle/fitness/in-depth/exercise-intensity/art-20046887" target="_blank" rel="noopener noreferrer">Mayo Clinic &mdash; Exercise Intensity &amp; Heart Rate Reserve Method</a>.</li>
+      </ul>
+      <div class="scientific-note" role="note">
+        <strong>10. Safety &amp; Health Disclaimer</strong>
+        <p>Heart conditions, medications (such as beta-blockers), and individual fitness levels can significantly alter safe and appropriate training zones. Consult a healthcare professional if you have cardiovascular concerns.</p>
+      </div>
+
+      <h3>Frequently Asked Questions &mdash; Heart Rate Zone Calculator</h3>
+      <div class="faq-list">
+        <details><summary>What is the Karvonen method?</summary><p>The Karvonen method calculates heart rate training zones using Heart Rate Reserve (maximum heart rate minus resting heart rate), tailoring zones more closely to your individual resting pulse than age alone.</p></details>
+        <details><summary>When is the best time to measure resting heart rate?</summary><p>Measure it in the morning after waking up, before getting out of bed or having caffeine. Taking an average across three calm mornings gives a steadier number.</p></details>
+        <details><summary>What is a typical resting heart rate for adults?</summary><p>For most adults, a resting heart rate between 60 and 100 bpm is considered normal. Well-trained endurance athletes may have resting heart rates below 60 bpm.</p></details>
+        <details><summary>Which zone is best for building basic endurance?</summary><p>Zone 2 (60&ndash;70% HRR) is commonly used for steady aerobic base building, conversational-pace cardio, and recovery-friendly endurance sessions.</p></details>
+        <details><summary>Can medications affect my heart rate zones?</summary><p>Yes. Medications such as beta-blockers lower both resting and maximum heart rate, making standard age-based formulas less suitable. Ask your doctor for personalized guidance.</p></details>
+      </div>
+    </div>
+
+    <!-- Edu 3: Target HR -->
+    <div id="edu-targethr" class="edu-section">
+      <h2>Target Heart Rate Calculator Guide &amp; FAQs</h2>
+      <h3>1. What is this calculator?</h3>
+      <p>The Target Heart Rate Calculator provides quick age-based heart rate ranges for moderate-intensity and vigorous-intensity aerobic exercise.</p>
+      <h3>2. Why is it useful?</h3>
+      <p>It gives a simple way to gauge whether your cardio workout feels light, moderate, or vigorous without needing to track resting heart rate first.</p>
+      <h3>3. How does it work?</h3>
+      <p>It estimates maximum heart rate as 220 minus your age and applies the American Heart Association&rsquo;s general moderate (50&ndash;70%) and vigorous (70&ndash;85%) intensity percentages.</p>
+      <h3>4. Formula used</h3>
+      <div class="formula-box">
+        <strong>Estimated Max HR</strong> = 220 &minus; Age<br>
+        <strong>Moderate Intensity:</strong> 50%&ndash;70% of Estimated Max HR<br>
+        <strong>Vigorous Intensity:</strong> 70%&ndash;85% of Estimated Max HR
+      </div>
+      <h3>5. Explanation of the formula in simple language</h3>
+      <p>A brisk walk or easy bike ride often lands in the 50&ndash;70% range (moderate). Faster running or challenging cycling typically pushes your pulse into the 70&ndash;85% range (vigorous).</p>
+      <h3>6. How to use the calculator</h3>
+      <ol>
+        <li>Enter your age in whole years.</li>
+        <li>Click <strong>Calculate</strong> to display estimated Max HR, moderate range, and vigorous range.</li>
+      </ol>
+      <h3>7. How to understand the result</h3>
+      <p>Use these bpm ranges as general guidelines alongside how you feel (for example, whether you can still speak in short sentences during moderate activity).</p>
+      <h3>8. Practical example</h3>
+      <div class="example-box">
+        <p><strong>Example:</strong> A 40-year-old adult.</p>
+        <p>Estimated Max HR = 220 &minus; 40 = <strong>180 bpm</strong> | Moderate (50&ndash;70%) = <strong>90&ndash;126 bpm</strong> | Vigorous (70&ndash;85%) = <strong>126&ndash;153 bpm</strong>.</p>
+      </div>
+      <h3>9. Important limitations</h3>
+      <ul>
+        <li>These are population averages, not guaranteed individual maximums or safe limits for everyone.</li>
+        <li>Reference: <a class="source-link" href="https://www.heart.org/en/healthy-living/exercise-and-physical-activity/fitness-basics/target-heart-rates" target="_blank" rel="noopener noreferrer">American Heart Association &mdash; Target Heart Rates Chart</a>.</li>
+      </ul>
+      <div class="scientific-note" role="note">
+        <strong>10. Safety &amp; Health Disclaimer</strong>
+        <p>Age-based target heart rate ranges are not suitable for every individual. Certain medications and heart conditions change maximum heart rate; consult a healthcare provider before starting vigorous exercise.</p>
+      </div>
+
+      <h3>Frequently Asked Questions &mdash; Target Heart Rate Calculator</h3>
+      <div class="faq-list">
+        <details><summary>What is the difference between moderate and vigorous intensity?</summary><p>According to the American Heart Association, moderate intensity is generally 50&ndash;70% of estimated maximum heart rate, while vigorous intensity is roughly 70&ndash;85%.</p></details>
+        <details><summary>How is this different from the Karvonen Heart Rate Zone Calculator?</summary><p>This calculator multiplies intensity percentages directly by estimated maximum heart rate (220 minus age) without using resting heart rate, giving a simpler quick reference.</p></details>
+        <details><summary>Is 220 minus age exact for everyone?</summary><p>No. It is an age-predicted average. Individual maximum heart rates can vary noticeably above or below that estimate even among healthy people of the same age.</p></details>
+        <details><summary>Should beginners start at the top of the vigorous zone?</summary><p>No. If you are new to exercise, start near the lower end of the moderate zone (around 50%) and build duration and intensity gradually.</p></details>
+        <details><summary>How can I check my heart rate without a smartwatch?</summary><p>Place two fingers lightly on the thumb side of your wrist (radial pulse) or the side of your neck, count beats for 30 seconds, and multiply by 2.</p></details>
+      </div>
+    </div>
+
+    <!-- Edu 4: Running Pace -->
+    <div id="edu-pace" class="edu-section">
+      <h2>Running Pace Calculator Guide &amp; FAQs</h2>
+      <h3>1. What is this calculator?</h3>
+      <p>The Running Pace Calculator converts a completed distance and elapsed time into your average pace per kilometer or mile, plus average running speed.</p>
+      <h3>2. Why is it useful?</h3>
+      <p>Knowing your average pace helps you set realistic race splits, monitor fitness improvements, and plan consistent training runs.</p>
+      <h3>3. How does it work?</h3>
+      <p>It converts your total run time into seconds, divides by distance to find seconds per kilometer or mile, and also computes speed in km/h and mph.</p>
+      <h3>4. Formula used</h3>
+      <div class="formula-box">
+        <strong>Pace</strong> = Total Time &divide; Distance<br>
+        <strong>Speed</strong> = Distance &divide; Total Time (in hours)
+      </div>
+      <h3>5. Explanation of the formula in simple language</h3>
+      <p>Pace answers &ldquo;How long does 1 km (or 1 mile) take me?&rdquo; Speed answers &ldquo;How far do I travel in 1 hour?&rdquo; Both describe the exact same run from different angles.</p>
+      <h3>6. How to use the calculator</h3>
+      <ol>
+        <li>Enter your run distance and select km or miles.</li>
+        <li>Enter total hours, minutes, and seconds (leave hours blank or 0 if under 1 hour).</li>
+        <li>Click <strong>Calculate</strong> to see pace and speed in both metric and imperial units.</li>
+      </ol>
+      <h3>7. How to understand the result</h3>
+      <p>Lower pace numbers (e.g., 4:45 /km vs. 6:00 /km) indicate faster running, while higher speed numbers (e.g., 12.6 km/h vs. 10.0 km/h) indicate faster running.</p>
+      <h3>8. Practical example</h3>
+      <div class="example-box">
+        <p><strong>Example:</strong> Running 10 km in 52 minutes and 30 seconds.</p>
+        <p>Total seconds = 3,150 s &divide; 10 km = 315 s/km = <strong>5:15 min/km</strong> (~<strong>8:27 min/mile</strong>, <strong>11.43 km/h</strong>).</p>
+      </div>
+      <h3>9. Important limitations</h3>
+      <ul>
+        <li>Results represent average pace over the entire distance and do not capture pauses, hills, or sprint surges.</li>
+        <li>Both distance and total time must be strictly greater than zero.</li>
+      </ul>
+      <div class="scientific-note" role="note">
+        <strong>10. Safety &amp; Health Disclaimer</strong>
+        <p>Use pace targets as training guidance rather than rigid demands. Adjust effort for heat, humidity, terrain, and recovery needs, and stop exercising if you experience pain, dizziness, or unusual shortness of breath.</p>
+      </div>
+
+      <h3>Frequently Asked Questions &mdash; Running Pace Calculator</h3>
+      <div class="faq-list">
+        <details><summary>What is the difference between running pace and speed?</summary><p>Pace measures time per unit of distance (such as minutes per kilometer or mile), while speed measures distance per unit of time (such as km/h or mph).</p></details>
+        <details><summary>Why is pace formatted with minutes and seconds?</summary><p>Runners typically track pacing on a clock (e.g., 5:30 /km means 5 minutes and 30 seconds per kilometer) rather than decimal minutes like 5.5 minutes.</p></details>
+        <details><summary>Can I use this calculator for walking or cycling?</summary><p>Yes. The math works for any steady-distance activity where you know the total distance and elapsed time.</p></details>
+        <details><summary>Does terrain or weather affect running pace?</summary><p>Yes. Hills, headwinds, heat, humidity, and trail surfaces can slow your pace even at the same level of effort.</p></details>
+        <details><summary>How does 5:00 min/km compare to min/mile?</summary><p>Since 1 mile equals 1.60934 kilometers, a 5:00 min/km pace is approximately 8:03 min/mile (12.0 km/h or 7.46 mph).</p></details>
+      </div>
+    </div>
+
+    <!-- Edu 5: Running Distance -->
+    <div id="edu-distance" class="edu-section">
+      <h2>Running Distance Calculator Guide &amp; FAQs</h2>
+      <h3>1. What is this calculator?</h3>
+      <p>The Running Distance Calculator estimates how far you will run (or have run) given your average pace and total elapsed duration.</p>
+      <h3>2. Why is it useful?</h3>
+      <p>It is handy for time-based workouts (like a 45-minute easy run) when you want to plan route length or estimate distance covered without a GPS watch.</p>
+      <h3>3. How does it work?</h3>
+      <p>It converts both your pace and total duration into seconds, then divides total duration by pace per unit to determine distance in your chosen unit and its equivalent in the other unit.</p>
+      <h3>4. Formula used</h3>
+      <div class="formula-box">
+        <strong>Distance</strong> = Total Duration (seconds) &divide; Pace (seconds per km or mile)
+      </div>
+      <h3>5. Explanation of the formula in simple language</h3>
+      <p>If each kilometer takes 330 seconds (5:30) and you run for 2,700 seconds (45 minutes), dividing 2,700 by 330 tells you how many kilometers fit into that time.</p>
+      <h3>6. How to use the calculator</h3>
+      <ol>
+        <li>Select kilometers or miles for your pace unit.</li>
+        <li>Enter your average pace (minutes and seconds).</li>
+        <li>Enter your run duration (hours, minutes, and seconds).</li>
+        <li>Click <strong>Calculate</strong> to see distance in both km and miles.</li>
+      </ol>
+      <h3>7. How to understand the result</h3>
+      <p>The primary box displays your distance in the selected unit, while the companion card shows the converted equivalent (1 mile = 1.60934 km).</p>
+      <h3>8. Practical example</h3>
+      <div class="example-box">
+        <p><strong>Example:</strong> Running for 45 minutes at a 5:30 min/km pace.</p>
+        <p>Duration = 2,700 s | Pace = 330 s/km | Distance = 2,700 &divide; 330 = <strong>8.18 km</strong> (<strong>5.08 miles</strong>).</p>
+      </div>
+      <h3>9. Important limitations</h3>
+      <ul>
+        <li>Assumes steady pacing with no stops; real GPS distance may vary with traffic lights, hills, or fatigue.</li>
+      </ul>
+      <div class="scientific-note" role="note">
+        <strong>10. Safety &amp; Health Disclaimer</strong>
+        <p>Estimated distance is a mathematical calculation based on constant pace. Build weekly running mileage gradually and listen to your body to reduce overuse injury risk.</p>
+      </div>
+
+      <h3>Frequently Asked Questions &mdash; Running Distance Calculator</h3>
+      <div class="faq-list">
+        <details><summary>How does the calculator handle hours, minutes, and seconds?</summary><p>It converts the total run duration into seconds and your pace into seconds per unit, then divides total duration by pace per unit to determine exact distance.</p></details>
+        <details><summary>Can I enter 0 for hours if my run was under an hour?</summary><p>Yes. Leaving hours blank or entering 0 works as long as the total combined duration is greater than zero.</p></details>
+        <details><summary>Why must pace seconds be less than 60?</summary><p>Seconds above 59 carry over into full minutes. Keeping seconds between 0 and 59 ensures consistent pacing input.</p></details>
+        <details><summary>How accurate is estimated distance from average pace?</summary><p>If you maintained a consistent pace, the math is exact. Stops, hills, or pacing swings will make real GPS-measured distance differ from a constant-pace estimate.</p></details>
+        <details><summary>How do I convert kilometers to miles?</summary><p>Divide kilometers by 1.60934 to get miles, or multiply miles by 1.60934 to get kilometers. This calculator displays both units automatically.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bottom Cross-Page Navigation -->
+  <section class="info" aria-labelledby="explore-heading">
+    <h2 id="explore-heading">Explore All Health &amp; Fitness Calculators</h2>
+    <p>Switch between all four CalcConvert Health &amp; Fitness pages covering 20 independent calculators.</p>
+    <div class="explore-grid">
+      <a class="explore-card" href="body-weight-measurement-calculators.html">
+        <strong>Body Weight &amp; Measurement</strong>
+        <span>BMI, Ideal Weight, Body Fat, WHtR &amp; WHR</span>
+      </a>
+      <a class="explore-card" href="calories-nutrition-calculators.html">
+        <strong>Calories &amp; Nutrition</strong>
+        <span>BMR, TDEE, Calories, Protein &amp; Macros</span>
+      </a>
+      <a class="explore-card current" href="fitness-exercise-calculators.html" aria-current="page">
+        <strong>Fitness &amp; Exercise</strong>
+        <span>Current page &mdash; 1RM, HR Zones, Target HR, Pace &amp; Distance</span>
+      </a>
+      <a class="explore-card" href="health-lifestyle-calculators.html">
+        <strong>Health &amp; Lifestyle</strong>
+        <span>Water, Deficit, Surplus, Due Date &amp; Sleep</span>
+      </a>
+    </div>
+    <div class="explore-home-wrap">
+      <a href="https://calcconvert.calcconvert.workers.dev/" class="btn-secondary back-home-btn">&larr; Back to Home</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="logo" style="color:white">CalcConvert</div>
+  <p>Free Online Calculators &amp; Converters for Everyone</p>
+  <div style="margin:20px 0;line-height:2.5">
+    <a href="https://calcconvert.calcconvert.workers.dev/">Home</a>
+    <a href="about-us.html">About Us</a>
+    <a href="contact-us.html">Contact Us</a>
+    <a href="privacy-policy.html">Privacy Policy</a>
+    <a href="terms-and-conditions.html">Terms &amp; Conditions</a>
+  </div>
+  <p>&copy; 2026 CalcConvert. All rights reserved.</p>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  var KM_PER_MILE = 1.609344;
+
+  function roundTo(val, decimals) {
+    var factor = Math.pow(10, decimals);
+    return Math.round((val + Number.EPSILON) * factor) / factor;
+  }
+
+  function formatHMS(totalSec) {
+    var s = Math.round(totalSec);
+    var h = Math.floor(s / 3600);
+    var m = Math.floor((s % 3600) / 60);
+    var sec = s % 60;
+    var pad = function (n) { return n < 10 ? '0' + n : String(n); };
+    return (h > 0 ? h + ':' + pad(m) : m) + ':' + pad(sec);
+  }
+
+  function formatPace(secPerUnit) {
+    var total = Math.round(secPerUnit);
+    var m = Math.floor(total / 60);
+    var s = total % 60;
+    return m + ':' + (s < 10 ? '0' + s : s);
+  }
+
+  function parsePositive(raw, label, min, max) {
+    if (raw === null || raw === undefined || String(raw).trim() === '') {
+      return { ok: false, error: 'Please enter a value for ' + label + '.' };
+    }
+    var num = Number(raw);
+    if (!Number.isFinite(num) || num <= 0) {
+      return { ok: false, error: label + ' must be a valid number greater than zero.' };
+    }
+    if (typeof min === 'number' && num < min) {
+      return { ok: false, error: label + ' must be at least ' + min + '.' };
+    }
+    if (typeof max === 'number' && num > max) {
+      return { ok: false, error: label + ' must be ' + max + ' or less.' };
+    }
+    return { ok: true, value: num };
+  }
+
+  function parseOptionalNonNeg(raw, label, max) {
+    var trimmed = raw === null || raw === undefined ? '' : String(raw).trim();
+    if (trimmed === '') return { ok: true, value: 0 };
+    var num = Number(trimmed);
+    if (!Number.isFinite(num) || num < 0) {
+      return { ok: false, error: label + ' must be a non-negative number.' };
+    }
+    if (typeof max === 'number' && num > max) {
+      return { ok: false, error: label + ' must be ' + max + ' or less.' };
+    }
+    return { ok: true, value: num };
+  }
+
+  function showError(el, msg) {
+    el.textContent = msg;
+    el.style.display = 'block';
+  }
+
+  function clearError(el) {
+    el.textContent = '';
+    el.style.display = 'none';
+  }
+
+  function hideResults(el) {
+    el.innerHTML = '';
+    el.classList.remove('visible');
+  }
+
+  // Tabs & synced educational sections
+  var tabs = document.querySelectorAll('.calc-tab');
+  var panels = document.querySelectorAll('.calc-panel');
+  var edus = document.querySelectorAll('.edu-section');
+
+  tabs.forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      var target = tab.getAttribute('data-calc');
+      tabs.forEach(function (t) {
+        var active = t.getAttribute('data-calc') === target;
+        t.classList.toggle('active', active);
+        t.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+      panels.forEach(function (p) {
+        p.classList.toggle('active', p.id === 'panel-' + target);
+      });
+      edus.forEach(function (e) {
+        e.classList.toggle('active', e.id === 'edu-' + target);
+      });
+    });
+  });
+
+  // Sync distance pace unit label
+  document.getElementById('dist-unit').addEventListener('change', function () {
+    document.getElementById('dist-pace-unit-label').textContent = this.value === 'km' ? 'km' : 'mile';
+  });
+
+  // 1. One Rep Max Calculator
+  document.getElementById('form-onerm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var errEl = document.getElementById('onerm-error');
+    var resEl = document.getElementById('onerm-results');
+    clearError(errEl);
+
+    var wt = parsePositive(document.getElementById('orm-weight').value, 'Weight lifted (kg)', 1, 1000);
+    if (!wt.ok) { hideResults(resEl); showError(errEl, wt.error); return; }
+
+    var reps = parsePositive(document.getElementById('orm-reps').value, 'Repetitions', 1, 10);
+    if (!reps.ok) { hideResults(resEl); showError(errEl, reps.error); return; }
+    if (!Number.isInteger(reps.value)) {
+      hideResults(resEl);
+      showError(errEl, 'Repetitions must be a whole number between 1 and 10.');
+      return;
+    }
+
+    var epley = reps.value === 1 ? wt.value : wt.value * (1 + reps.value / 30);
+    var brzycki = reps.value === 1 ? wt.value : wt.value * 36 / (37 - reps.value);
+    var avg = reps.value === 1 ? wt.value : (epley + brzycki) / 2;
+
+    var singleRepNote = reps.value === 1
+      ? '<p><strong>Note for 1 repetition:</strong> Your entered single lift is treated as your actual 1RM. Rep-based prediction equations are intended for estimating a one-repetition maximum from multiple repetitions, so no formula-based increase is applied here.</p>'
+      : '';
+
+    resEl.innerHTML =
+      '<div class="results-header">' +
+        '<h4 class="results-title">Estimated One Rep Max (1RM)</h4>' +
+        '<span class="status-badge badge-info">' + roundTo(wt.value, 1) + ' kg &times; ' + reps.value + ' rep' + (reps.value === 1 ? '' : 's') + '</span>' +
+      '</div>' +
+      '<div class="metrics-grid">' +
+        '<div class="metric-box"><small>Epley Estimate</small><strong>' + roundTo(epley, 1).toFixed(1) + ' kg</strong><span class="sub-val">W &times; (1 + reps / 30)</span></div>' +
+        '<div class="metric-box"><small>Brzycki Estimate</small><strong>' + roundTo(brzycki, 1).toFixed(1) + ' kg</strong><span class="sub-val">W &times; 36 / (37 &minus; reps)</span></div>' +
+        '<div class="metric-box"><small>Average Estimate</small><strong>' + roundTo(avg, 1).toFixed(1) + ' kg</strong><span class="sub-val">Mean of both methods</span></div>' +
+      '</div>' +
+      '<div class="result-explanation">' +
+        '<p><strong>What 1RM means:</strong> Your estimated one-repetition maximum is the heaviest weight you may be able to lift once with proper technique.</p>' +
+        singleRepNote +
+      '</div>' +
+      '<div class="result-note"><strong>Safety Reminder:</strong> These are mathematical estimates, not a substitute for a safely supervised maximum-lift test. Beginners should focus on safe form and avoid dangerous maximal single lifts.</div>';
+    resEl.classList.add('visible');
+  });
+
+  // 2. Heart Rate Zone Calculator (Karvonen)
+  document.getElementById('form-hrzone').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var errEl = document.getElementById('hrzone-error');
+    var resEl = document.getElementById('hrzone-results');
+    clearError(errEl);
+
+    var age = parsePositive(document.getElementById('hrz-age').value, 'Age (years)', 18, 100);
+    if (!age.ok) { hideResults(resEl); showError(errEl, age.error); return; }
+    if (!Number.isInteger(age.value)) {
+      hideResults(resEl);
+      showError(errEl, 'Age must be a whole number between 18 and 100 years.');
+      return;
+    }
+
+    var rhr = parsePositive(document.getElementById('hrz-rhr').value, 'Resting heart rate (bpm)', 30, 130);
+    if (!rhr.ok) { hideResults(resEl); showError(errEl, rhr.error); return; }
+    if (!Number.isInteger(rhr.value)) {
+      hideResults(resEl);
+      showError(errEl, 'Resting heart rate must be a whole number in bpm.');
+      return;
+    }
+
+    var maxHr = 220 - age.value;
+    var hrr = maxHr - rhr.value;
+    if (hrr <= 0) {
+      hideResults(resEl);
+      showError(errEl, 'Resting heart rate must be lower than estimated maximum heart rate (' + maxHr + ' bpm).');
+      return;
+    }
+
+    var zones = [
+      { id: 'Zone 1', cls: 'z1', range: '50&ndash;60%', lo: 0.5, hi: 0.6, desc: 'Very light recovery and warm-up' },
+      { id: 'Zone 2', cls: 'z2', range: '60&ndash;70%', lo: 0.6, hi: 0.7, desc: 'Easy aerobic base and endurance' },
+      { id: 'Zone 3', cls: 'z3', range: '70&ndash;80%', lo: 0.7, hi: 0.8, desc: 'Moderate-to-firm aerobic conditioning' },
+      { id: 'Zone 4', cls: 'z4', range: '80&ndash;90%', lo: 0.8, hi: 0.9, desc: 'Hard threshold and speed endurance' },
+      { id: 'Zone 5', cls: 'z5', range: '90&ndash;100%', lo: 0.9, hi: 1.0, desc: 'Short, near-maximal effort intervals' }
+    ];
+
+    var rows = zones.map(function (z) {
+      var loBpm = Math.round((hrr * z.lo) + rhr.value);
+      var hiBpm = Math.round((hrr * z.hi) + rhr.value);
+      return '<tr>' +
+        '<td><span class="zone-pill ' + z.cls + '">' + z.id + '</span></td>' +
+        '<td>' + z.range + '</td>' +
+        '<td><strong>' + loBpm + ' &ndash; ' + hiBpm + ' bpm</strong></td>' +
+        '<td>' + z.desc + '</td>' +
+      '</tr>';
+    }).join('');
+
+    resEl.innerHTML =
+      '<div class="results-header">' +
+        '<h4 class="results-title">Karvonen Heart Rate Zones</h4>' +
+        '<span class="status-badge badge-info">Age-Predicted Estimate</span>' +
+      '</div>' +
+      '<div class="metrics-grid two-col">' +
+        '<div class="metric-box"><small>Estimated Max Heart Rate</small><strong>' + maxHr + ' bpm</strong><span class="sub-val">220 &minus; ' + age.value + '</span></div>' +
+        '<div class="metric-box"><small>Heart Rate Reserve (HRR)</small><strong>' + hrr + ' bpm</strong><span class="sub-val">' + maxHr + ' &minus; ' + rhr.value + ' resting bpm</span></div>' +
+      '</div>' +
+      '<div class="zones-table-wrap">' +
+        '<table class="zones-table">' +
+          '<thead><tr><th>Zone</th><th>Intensity</th><th>Target BPM</th><th>Typical Purpose</th></tr></thead>' +
+          '<tbody>' + rows + '</tbody>' +
+        '</table>' +
+      '</div>' +
+      '<div class="result-note"><strong>Important Limitation:</strong> Age-predicted maximum heart rate (220 &minus; age) is a rough population estimate, not a measured personal maximum. Heart conditions, medications (like beta-blockers), and individual fitness can change appropriate training zones.</div>';
+    resEl.classList.add('visible');
+  });
+
+  // 3. Target Heart Rate Calculator
+  document.getElementById('form-targethr').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var errEl = document.getElementById('targethr-error');
+    var resEl = document.getElementById('targethr-results');
+    clearError(errEl);
+
+    var age = parsePositive(document.getElementById('thr-age').value, 'Age (years)', 18, 100);
+    if (!age.ok) { hideResults(resEl); showError(errEl, age.error); return; }
+    if (!Number.isInteger(age.value)) {
+      hideResults(resEl);
+      showError(errEl, 'Age must be a whole number between 18 and 100 years.');
+      return;
+    }
+
+    var maxHr = 220 - age.value;
+    var modLo = Math.round(maxHr * 0.50);
+    var modHi = Math.round(maxHr * 0.70);
+    var vigLo = Math.round(maxHr * 0.70);
+    var vigHi = Math.round(maxHr * 0.85);
+
+    resEl.innerHTML =
+      '<div class="results-header">' +
+        '<h4 class="results-title">Target Heart Rate Ranges</h4>' +
+        '<span class="status-badge badge-healthy">AHA General Guide</span>' +
+      '</div>' +
+      '<div class="metrics-grid">' +
+        '<div class="metric-box"><small>Estimated Max HR</small><strong>' + maxHr + ' bpm</strong><span class="sub-val">220 &minus; ' + age.value + '</span></div>' +
+        '<div class="metric-box"><small>Moderate Intensity (50&ndash;70%)</small><strong>' + modLo + ' &ndash; ' + modHi + ' bpm</strong><span class="sub-val">Brisk walking, light cycling</span></div>' +
+        '<div class="metric-box"><small>Vigorous Intensity (70&ndash;85%)</small><strong>' + vigLo + ' &ndash; ' + vigHi + ' bpm</strong><span class="sub-val">Running, hard aerobic effort</span></div>' +
+      '</div>' +
+      '<div class="result-explanation">' +
+        '<p>If you are just starting out, aim near the lower end of the moderate zone (50%) and build intensity gradually over time.</p>' +
+      '</div>' +
+      '<div class="result-note"><strong>Safety Limitation:</strong> These age-based averages are not suitable for every individual and are not a substitute for a measured or clinically prescribed target. Certain medications and health conditions lower maximum heart rate; consult a healthcare professional for personalized limits.</div>';
+    resEl.classList.add('visible');
+  });
+
+  // 4. Running Pace Calculator
+  document.getElementById('form-pace').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var errEl = document.getElementById('pace-error');
+    var resEl = document.getElementById('pace-results');
+    clearError(errEl);
+
+    var dist = parsePositive(document.getElementById('pace-distance').value, 'Distance', 0.01, 500);
+    if (!dist.ok) { hideResults(resEl); showError(errEl, dist.error); return; }
+
+    var h = parseOptionalNonNeg(document.getElementById('pace-hours').value, 'Hours', 100);
+    if (!h.ok) { hideResults(resEl); showError(errEl, h.error); return; }
+    var m = parseOptionalNonNeg(document.getElementById('pace-minutes').value, 'Minutes', 59);
+    if (!m.ok) { hideResults(resEl); showError(errEl, m.error); return; }
+    var s = parseOptionalNonNeg(document.getElementById('pace-seconds').value, 'Seconds', 59.99);
+    if (!s.ok) { hideResults(resEl); showError(errEl, s.error); return; }
+
+    var totalSec = (h.value * 3600) + (m.value * 60) + s.value;
+    if (totalSec <= 0) {
+      hideResults(resEl);
+      showError(errEl, 'Total running time must be greater than zero.');
+      return;
+    }
+
+    var unit = document.getElementById('pace-unit').value;
+    var distKm = unit === 'km' ? dist.value : dist.value * KM_PER_MILE;
+    var distMi = unit === 'miles' ? dist.value : dist.value / KM_PER_MILE;
+
+    var secPerKm = totalSec / distKm;
+    var secPerMi = totalSec / distMi;
+    var hours = totalSec / 3600;
+    var speedKmh = distKm / hours;
+    var speedMph = distMi / hours;
+
+    resEl.innerHTML =
+      '<div class="results-header">' +
+        '<h4 class="results-title">Running Pace &amp; Speed Results</h4>' +
+        '<span class="status-badge badge-healthy">' + roundTo(dist.value, 2) + ' ' + unit + ' in ' + formatHMS(totalSec) + '</span>' +
+      '</div>' +
+      '<div class="metrics-grid">' +
+        '<div class="metric-box"><small>Pace (per ' + (unit === 'km' ? 'km' : 'mile') + ')</small><strong>' + formatPace(unit === 'km' ? secPerKm : secPerMi) + ' /' + (unit === 'km' ? 'km' : 'mi') + '</strong><span class="sub-val">Alt: ' + formatPace(unit === 'km' ? secPerMi : secPerKm) + ' /' + (unit === 'km' ? 'mi' : 'km') + '</span></div>' +
+        '<div class="metric-box"><small>Average Speed</small><strong>' + roundTo(unit === 'km' ? speedKmh : speedMph, 2).toFixed(2) + ' ' + (unit === 'km' ? 'km/h' : 'mph') + '</strong><span class="sub-val">Alt: ' + roundTo(unit === 'km' ? speedMph : speedKmh, 2).toFixed(2) + ' ' + (unit === 'km' ? 'mph' : 'km/h') + '</span></div>' +
+        '<div class="metric-box"><small>Total Running Time</small><strong>' + formatHMS(totalSec) + '</strong><span class="sub-val">' + roundTo(distKm, 2) + ' km (' + roundTo(distMi, 2) + ' mi)</span></div>' +
+      '</div>' +
+      '<div class="result-explanation">' +
+        '<p>Calculated using Pace = Total Time &divide; Distance. Values assume a consistent average pace across the full run.</p>' +
+      '</div>';
+    resEl.classList.add('visible');
+  });
+
+  // 5. Running Distance Calculator
+  document.getElementById('form-distance').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var errEl = document.getElementById('distance-error');
+    var resEl = document.getElementById('distance-results');
+    clearError(errEl);
+
+    var pm = parseOptionalNonNeg(document.getElementById('dist-pace-min').value, 'Pace minutes', 60);
+    if (!pm.ok) { hideResults(resEl); showError(errEl, pm.error); return; }
+    var ps = parseOptionalNonNeg(document.getElementById('dist-pace-sec').value, 'Pace seconds', 59.99);
+    if (!ps.ok) { hideResults(resEl); showError(errEl, ps.error); return; }
+
+    var paceSec = (pm.value * 60) + ps.value;
+    if (paceSec <= 0) {
+      hideResults(resEl);
+      showError(errEl, 'Average pace must be greater than zero.');
+      return;
+    }
+
+    var dh = parseOptionalNonNeg(document.getElementById('dist-hours').value, 'Duration hours', 100);
+    if (!dh.ok) { hideResults(resEl); showError(errEl, dh.error); return; }
+    var dm = parseOptionalNonNeg(document.getElementById('dist-minutes').value, 'Duration minutes', 59);
+    if (!dm.ok) { hideResults(resEl); showError(errEl, dm.error); return; }
+    var ds = parseOptionalNonNeg(document.getElementById('dist-seconds').value, 'Duration seconds', 59.99);
+    if (!ds.ok) { hideResults(resEl); showError(errEl, ds.error); return; }
+
+    var durSec = (dh.value * 3600) + (dm.value * 60) + ds.value;
+    if (durSec <= 0) {
+      hideResults(resEl);
+      showError(errEl, 'Total run duration must be greater than zero.');
+      return;
+    }
+
+    var unit = document.getElementById('dist-unit').value;
+    var primaryDist = durSec / paceSec;
+    var altDist = unit === 'km' ? primaryDist / KM_PER_MILE : primaryDist * KM_PER_MILE;
+    var primaryLabel = unit === 'km' ? 'km' : 'miles';
+    var altLabel = unit === 'km' ? 'miles' : 'km';
+
+    resEl.innerHTML =
+      '<div class="results-header">' +
+        '<h4 class="results-title">Estimated Running Distance</h4>' +
+        '<span class="status-badge badge-info">At ' + formatPace(paceSec) + ' /' + (unit === 'km' ? 'km' : 'mi') + '</span>' +
+      '</div>' +
+      '<div class="metrics-grid">' +
+        '<div class="metric-box"><small>Total Duration</small><strong>' + formatHMS(durSec) + '</strong><span class="sub-val">Hours:Minutes:Seconds</span></div>' +
+        '<div class="metric-box"><small>Estimated Distance</small><strong>' + roundTo(primaryDist, 2).toFixed(2) + ' ' + primaryLabel + '</strong><span class="sub-val">Primary unit</span></div>' +
+        '<div class="metric-box"><small>Equivalent Distance</small><strong>' + roundTo(altDist, 2).toFixed(2) + ' ' + altLabel + '</strong><span class="sub-val">Converted (1 mi = 1.60934 km)</span></div>' +
+      '</div>' +
+      '<div class="result-explanation">' +
+        '<p>Calculated by converting both duration (' + Math.round(durSec).toLocaleString('en-US') + ' s) and pace (' + roundTo(paceSec, 1) + ' s/' + (unit === 'km' ? 'km' : 'mi') + ') into seconds and dividing duration by pace.</p>' +
+      '</div>';
+    resEl.classList.add('visible');
+  });
+
+  // Reset buttons
+  document.querySelectorAll('[data-reset]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var key = btn.getAttribute('data-reset');
+      document.getElementById('form-' + key).reset();
+      clearError(document.getElementById(key + '-error'));
+      hideResults(document.getElementById(key + '-results'));
+      if (key === 'distance') {
+        document.getElementById('dist-pace-unit-label').textContent = 'km';
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
