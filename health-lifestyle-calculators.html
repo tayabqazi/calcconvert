@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%231769e0%27/%3E%3Ctext x=%2732%27 y=%2744%27 font-family=%27Arial,sans-serif%27 font-size=%2740%27 font-weight=%27700%27 text-anchor=%27middle%27 fill=%27white%27%3EC%3C/text%3E%3C/svg%3E">
-<meta name="description" content="Calculate daily water intake reference, calorie deficit, calorie surplus, pregnancy due date, and actual sleep duration with five free lifestyle calculators on CalcConvert.">
+<meta name="description" content="Estimate age- and sex-based daily water intake references, calculate calorie deficits and surpluses, estimate a pregnancy due date, and measure actual sleep duration with five free lifestyle calculators on CalcConvert.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://calcconvert.calcconvert.workers.dev/health-lifestyle-calculators">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Health &amp; Lifestyle Calculators | CalcConvert">
-<meta property="og:description" content="Calculate daily water intake reference, calorie deficit, calorie surplus, pregnancy due date, and actual sleep duration with five free lifestyle calculators on CalcConvert.">
+<meta property="og:description" content="View age-based total-water and beverage-fluid references, calculate calorie deficit and surplus, estimate a pregnancy due date, and measure sleep duration with five free lifestyle calculators on CalcConvert.">
 <meta property="og:url" content="https://calcconvert.calcconvert.workers.dev/health-lifestyle-calculators">
 <meta property="og:site_name" content="CalcConvert">
 <title>Health &amp; Lifestyle Calculators | CalcConvert</title>
@@ -141,11 +141,11 @@ footer a:hover{text-decoration:underline}
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
-    {"@type": "Question","name": "Does the 3.7 L or 2.7 L water reference mean plain water only?","acceptedAnswer": {"@type": "Answer","text": "No. The National Academies adequate intake values represent total water from all sources: plain drinking water, other beverages such as tea or milk, and moisture inside foods."}},
-    {"@type": "Question","name": "How much total water typically comes from food?","acceptedAnswer": {"@type": "Answer","text": "Depending on diet, foods such as fruits, vegetables, soups, and yogurt commonly contribute roughly 20% of daily total water intake, while beverages provide the remaining ~80%."}},
-    {"@type": "Question","name": "Do I need more water in hot weather or during exercise?","acceptedAnswer": {"@type": "Answer","text": "Yes. Sweat losses from physical activity or hot, humid climates increase fluid requirements. Sipping water according to thirst and monitoring pale-yellow urine color are practical everyday cues."}},
-    {"@type": "Question","name": "Can you drink too much water?","acceptedAnswer": {"@type": "Answer","text": "Yes. Consuming excessive amounts of water in a short time can dilute blood sodium levels (hyponatremia). Drink steadily to meet needs rather than forcing extreme volumes."}},
-    {"@type": "Question","name": "Do pregnancy or breastfeeding affect water needs?","acceptedAnswer": {"@type": "Answer","text": "Yes. Both increase fluid needs compared with general adult baselines. Check with your healthcare provider for tailored guidance."}},
+    {"@type": "Question","name": "Does the result mean I must drink that much plain water?","acceptedAnswer": {"@type": "Answer","text": "No. Total water includes water from food and all beverages. The beverage estimate includes plain water, milk, and other drinks; it is not a plain-water-only target."}},
+    {"@type": "Question","name": "Does age change the calculated amount?","acceptedAnswer": {"@type": "Answer","text": "Yes. The calculator selects an age-group Adequate Intake reference for ages 1–3, 4–8, 9–13, 14–18, or 19 years and above."}},
+    {"@type": "Question","name": "Does sex change the reference?","acceptedAnswer": {"@type": "Answer","text": "The cited reference values are the same for ages 1–8, and differ for male and female categories from ages 9–13 onward."}},
+    {"@type": "Question","name": "Does activity level or hot weather add litres automatically?","acceptedAnswer": {"@type": "Answer","text": "No. Exercise, heavy sweating, heat, and humidity can increase fluid needs, but there is no single reliable extra amount for everyone. The calculator provides guidance without adding an arbitrary volume."}},
+    {"@type": "Question","name": "Can infants use this calculator?","acceptedAnswer": {"@type": "Answer","text": "No. It is intended for ages 1 year and above. Infants need age-appropriate breast milk/formula and feeding guidance."}},
     {"@type": "Question","name": "What happens if my planned intake equals my maintenance calories?","acceptedAnswer": {"@type": "Answer","text": "Your daily deficit is 0 kcal, meaning your planned intake matches estimated maintenance calories rather than creating a deficit or surplus."}},
     {"@type": "Question","name": "Why is a negative deficit labeled as a surplus?","acceptedAnswer": {"@type": "Answer","text": "If your planned intake is higher than your maintenance calories, you are eating more energy than you burn, which creates a calorie surplus instead of a deficit."}},
     {"@type": "Question","name": "Is 7,700 kcal per kg an exact weight-loss guarantee?","acceptedAnswer": {"@type": "Answer","text": "No. It is a simplified theoretical rule of thumb. Real weight change is non-linear and varies with water balance, lean mass, metabolic adaptation, and daily energy shifts."}},
@@ -179,7 +179,7 @@ footer a:hover{text-decoration:underline}
 <main class="container">
   <section class="intro">
     <h1>Health &amp; Lifestyle Calculators</h1>
-    <p>Check general daily water intake references, calculate calorie deficits and surpluses, estimate a pregnancy due date from your last period, and measure actual sleep duration after accounting for time awake.</p>
+    <p>Estimate daily water needs from your body weight, calculate calorie deficits and surpluses, estimate a pregnancy due date from your last period, and measure actual sleep duration.</p>
   </section>
 
   <section class="card" aria-labelledby="calculators-heading">
@@ -212,19 +212,24 @@ footer a:hover{text-decoration:underline}
     <div id="panel-water" class="calc-panel active" role="tabpanel">
       <div class="calc-panel-header">
         <h3>Water Intake Calculator</h3>
-        <p>View the general adult adequate intake reference for total daily water (including food and all beverages).</p>
+        <p>View general age- and sex-based Adequate Intake references. Activity and hot-weather selections provide additional guidance, not fixed extra litres.</p>
       </div>
       <form id="form-water" novalidate>
         <div class="form-grid">
           <div class="form-group">
-            <label for="water-gender">Gender</label>
-            <select id="water-gender">
-              <option value="male">Male (~3.7 L total water/day reference)</option>
-              <option value="female">Female (~2.7 L total water/day reference)</option>
+            <label for="water-age">Age (years)</label>
+            <input id="water-age" type="number" min="1" max="120" step="1" placeholder="e.g. 25" inputmode="numeric" required>
+            <p class="hint">This calculator covers ages 1 year and above. Infants under 1 year need separate feeding guidance.</p>
+          </div>
+          <div class="form-group">
+            <label for="water-sex">Sex (for reference values)</label>
+            <select id="water-sex">
+              <option value="male">Male</option>
+              <option value="female">Female</option>
             </select>
           </div>
           <div class="form-group">
-            <label for="water-activity">Activity Level (Optional context)</label>
+            <label for="water-activity">Activity Level</label>
             <select id="water-activity">
               <option value="normal">Typical Daily Activity</option>
               <option value="active">Active / Regular Exercise</option>
@@ -368,47 +373,49 @@ footer a:hover{text-decoration:underline}
     <div id="edu-water" class="edu-section active">
       <h2>Water Intake Calculator Guide &amp; FAQs</h2>
       <h3>1. What is this calculator?</h3>
-      <p>The Water Intake Calculator displays the general adult adequate intake (AI) reference for total daily water, covering water from food, plain drinking water, and all other beverages.</p>
-      <h3>2. Why is it useful?</h3>
-      <p>Many people assume they must drink the entire daily total as plain water alone. Clarifying what total water includes helps set realistic hydration habits without overdrinking.</p>
+      <p>This calculator shows general Adequate Intake (AI) reference values for total daily water by age and sex. Total water includes plain drinking water, other beverages, and moisture in food. It is a population reference, not an exact personal requirement.</p>
+      <h3>2. Why are there two water figures?</h3>
+      <p>The total-water figure includes water from food and all drinks. The approximate-beverages figure is the amount commonly obtained from drinks, including plain water, milk, and other beverages. It is not a plain-water-only target.</p>
       <h3>3. How does it work?</h3>
-      <p>It applies the National Academies adult adequate intake benchmarks and notes extra hydration context when heat or exercise increases sweat losses.</p>
-      <h3>4. Formula / reference used</h3>
+      <p>Enter age and select the sex category used by the reference tables. The calculator selects the relevant age-group value. Activity and hot-weather selections add practical guidance only; they do not automatically add a fixed volume.</p>
+      <h3>4. Reference values used</h3>
       <div class="formula-box">
-        <strong>Adult Men (total water AI):</strong> ~3.7 L/day (~3.0 L from beverages, ~0.7 L from food)<br>
-        <strong>Adult Women (total water AI):</strong> ~2.7 L/day (~2.2 L from beverages, ~0.5 L from food)
+        <strong>Age 1–3:</strong> 1.3 L total water / about 0.9 L from beverages<br>
+        <strong>Age 4–8:</strong> 1.7 L total water / about 1.2 L from beverages<br>
+        <strong>Age 9–13:</strong> Male 2.4 L / 1.8 L beverages; Female 2.1 L / 1.6 L beverages<br>
+        <strong>Age 14–18:</strong> Male 3.3 L / 2.6 L beverages; Female 2.3 L / 1.8 L beverages<br>
+        <strong>Age 19+:</strong> Male 3.7 L / 3.0 L beverages; Female 2.7 L / 2.2 L beverages
       </div>
       <h3>5. Explanation in simple language</h3>
-      <p>Adequate Intake is the average daily total water intake observed in healthy populations. Because fruits, vegetables, soups, tea, coffee, and milk all contain water, you do not need to consume the full 3.7 L or 2.7 L strictly as plain water.</p>
+      <p>For example, the adult male reference of 3.7 L means total water from food and drinks combined. Around 3.0 L is typically supplied by beverages; the rest comes from food. Actual needs vary, and thirst is an important day-to-day guide.</p>
       <h3>6. How to use the calculator</h3>
       <ol>
-        <li>Select Male or Female.</li>
-        <li>Optionally select your activity level and check the hot-weather box if applicable.</li>
-        <li>Click <strong>Calculate</strong> to review your total daily water reference and context guidance.</li>
+        <li>Enter your age in completed years (1 to 120).</li>
+        <li>Select Male or Female for the reference category.</li>
+        <li>Select activity level and tick the hot-weather box if relevant.</li>
+        <li>Click <strong>Calculate</strong> to view the age-group reference and relevant guidance.</li>
       </ol>
       <h3>7. How to understand the result</h3>
-      <p>Use the reference alongside natural thirst cues. Pale, straw-colored urine is commonly used as an everyday sign of adequate hydration.</p>
-      <h3>8. Practical example</h3>
-      <div class="example-box">
-        <p><strong>Example:</strong> An adult woman on a typical day has a total water reference of <strong>2.7 L/day</strong> (roughly 2.2 L from beverages and 0.5 L from food).</p>
-      </div>
-      <h3>9. Important limitations</h3>
+      <p>The total-water figure includes food moisture. The beverage figure includes plain water, milk, and other drinks; it is not a requirement to drink that entire amount as plain water. Do not force fluids to meet a number.</p>
+      <h3>8. Important limitations</h3>
       <ul>
-        <li>Fixed numbers cannot account for body size, climate, sweat rate, altitude, or medications.</li>
-        <li>Reference: <a class="source-link" href="https://www.nationalacademies.org/read/10925/chapter/2" target="_blank" rel="noopener noreferrer">National Academies &mdash; Dietary Reference Intakes for Water &amp; Electrolytes</a>.</li>
+        <li>These are Adequate Intake reference values for generally healthy populations, not precise individual prescriptions.</li>
+        <li>People who exercise intensely or spend time in hot or humid conditions may need more fluids. The calculator explains this but does not guess a fixed extra amount.</li>
+        <li>Infants under 1 year are excluded because breast milk/formula and complementary-feeding guidance is different.</li>
+        <li>Pregnancy and breastfeeding require separate individualized guidance and are not calculated by this tool.</li>
       </ul>
       <div class="scientific-note" role="note">
-        <strong>10. Safety &amp; Health Disclaimer</strong>
-        <p>This reference is not a medical prescription. Pregnancy, breastfeeding, kidney or heart conditions, and diuretic medications change fluid needs significantly. Avoid forcing excessive water consumption.</p>
+        <strong>9. Safety &amp; Health Disclaimer</strong>
+        <p>This tool is for general education, not medical advice. If you have kidney or heart disease, a prescribed fluid restriction, or take medicines that affect fluid balance, ask a healthcare professional for an individualized target. People who are pregnant or breastfeeding should seek appropriate guidance. Do not force excessive water intake.</p>
       </div>
-
       <h3>Frequently Asked Questions &mdash; Water Intake Calculator</h3>
       <div class="faq-list">
-        <details><summary>Does the 3.7 L or 2.7 L water reference mean plain water only?</summary><p>No. The National Academies adequate intake values represent total water from all sources: plain drinking water, other beverages such as tea or milk, and moisture inside foods.</p></details>
-        <details><summary>How much total water typically comes from food?</summary><p>Depending on diet, foods such as fruits, vegetables, soups, and yogurt commonly contribute roughly 20% of daily total water intake, while beverages provide the remaining ~80%.</p></details>
-        <details><summary>Do I need more water in hot weather or during exercise?</summary><p>Yes. Sweat losses from physical activity or hot, humid climates increase fluid requirements. Sipping water according to thirst and monitoring pale-yellow urine color are practical everyday cues.</p></details>
-        <details><summary>Can you drink too much water?</summary><p>Yes. Consuming excessive amounts of water in a short time can dilute blood sodium levels (hyponatremia). Drink steadily to meet needs rather than forcing extreme volumes.</p></details>
-        <details><summary>Do pregnancy or breastfeeding affect water needs?</summary><p>Yes. Both increase fluid needs compared with general adult baselines. Check with your healthcare provider for tailored guidance.</p></details>
+        <details><summary>Does the result mean I must drink that much plain water?</summary><p>No. Total water includes water from food and all beverages. The beverage estimate includes plain water, milk, and other drinks; it is not a plain-water-only target.</p></details>
+        <details><summary>Does age change the calculated amount?</summary><p>Yes. The calculator selects a reference value for the entered age group: 1–3, 4–8, 9–13, 14–18, or 19 years and above.</p></details>
+        <details><summary>Does sex change the reference?</summary><p>The cited reference values are the same for ages 1–8, and differ for male and female categories from ages 9–13 onward.</p></details>
+        <details><summary>Does activity level or hot weather add litres automatically?</summary><p>No. Exercise, heavy sweating, heat, and humidity can increase fluid needs, but there is no single reliable extra amount for everyone. The calculator provides guidance without adding an arbitrary volume.</p></details>
+        <details><summary>Can infants use this calculator?</summary><p>No. It is intended for ages 1 year and above. Infants need age-appropriate breast milk/formula and feeding guidance.</p></details>
+        <details><summary>Who should get personalized fluid advice?</summary><p>People with kidney or heart conditions, prescribed fluid restrictions, pregnancy or breastfeeding, or medicines that affect fluid balance should ask a healthcare professional.</p></details>
       </div>
     </div>
 
@@ -726,45 +733,67 @@ footer a:hover{text-decoration:underline}
     });
   });
 
-  // 1. Water Intake Calculator
+  // 1. Water Intake Calculator — age/sex Adequate Intake references
   document.getElementById('form-water').addEventListener('submit', function (e) {
     e.preventDefault();
     var errEl = document.getElementById('water-error');
     var resEl = document.getElementById('water-results');
     clearError(errEl);
 
-    var gender = document.getElementById('water-gender').value;
+    var ageRes = parseNumber(document.getElementById('water-age').value, 'Age', 1, 120, false);
+    if (!ageRes.ok) { hideResults(resEl); showError(errEl, ageRes.error); return; }
+    if (!Number.isInteger(ageRes.value)) { hideResults(resEl); showError(errEl, 'Please enter age in completed whole years (for example, 25).'); return; }
+
+    var age = ageRes.value;
+    var sex = document.getElementById('water-sex').value;
     var activity = document.getElementById('water-activity').value;
     var isHot = document.getElementById('water-hot').checked;
+    var totalL, beverageL, ageBand;
 
-    var totalL = gender === 'male' ? 3.7 : 2.7;
-    var bevL = gender === 'male' ? 3.0 : 2.2;
-    var foodL = roundTo(totalL - bevL, 1);
+    if (age <= 3) {
+      totalL = 1.3; beverageL = 0.9; ageBand = '1–3 years';
+    } else if (age <= 8) {
+      totalL = 1.7; beverageL = 1.2; ageBand = '4–8 years';
+    } else if (age <= 13) {
+      totalL = sex === 'male' ? 2.4 : 2.1;
+      beverageL = sex === 'male' ? 1.8 : 1.6;
+      ageBand = '9–13 years';
+    } else if (age <= 18) {
+      totalL = sex === 'male' ? 3.3 : 2.3;
+      beverageL = sex === 'male' ? 2.6 : 1.8;
+      ageBand = '14–18 years';
+    } else {
+      totalL = sex === 'male' ? 3.7 : 2.7;
+      beverageL = sex === 'male' ? 3.0 : 2.2;
+      ageBand = '19 years and above';
+    }
 
-    var extraNotes = [];
-    if (activity === 'active') extraNotes.push('regular exercise increases sweat loss, so you may need additional fluids');
-    if (activity === 'high') extraNotes.push('intense training or heavy sweating can substantially raise daily fluid needs');
-    if (isHot) extraNotes.push('hot or humid weather increases fluid requirements beyond typical baseline references');
+    var guidance = [];
+    if (activity === 'active') guidance.push('Regular exercise may increase fluid needs, especially during longer sessions. Drink to thirst and replace fluids lost through sweating.');
+    if (activity === 'high') guidance.push('Intense exercise or heavy sweating can substantially increase fluid losses. Individual needs depend on duration, sweat rate, and conditions.');
+    if (isHot) guidance.push('Hot or humid weather can increase sweat losses. Take regular access to fluids and shade into account, and drink to thirst.');
+    var guidanceHtml = guidance.length
+      ? '<div class="result-note"><strong>Activity &amp; Weather Guidance:</strong><ul><li>' + guidance.join('</li><li>') + '</li></ul><p>No fixed extra litres have been added because needs vary between people and situations.</p></div>'
+      : '<div class="result-note"><strong>Activity &amp; Weather Guidance:</strong> Typical activity and normal weather are selected. Increase fluids when thirst, sweating, or conditions indicate a need; no extra amount is automatically added.</div>';
 
-    var extraHtml = extraNotes.length > 0
-      ? '<div class="result-note"><strong>Context Note:</strong> Because ' + extraNotes.join(' and ') + ', consider drinking more water guided by thirst and urine color.</div>'
-      : '';
-
+    var totalMl = Math.round(totalL * 1000);
+    var beverageMl = Math.round(beverageL * 1000);
     resEl.innerHTML =
       '<div class="results-header">' +
-        '<h4 class="results-title">Daily Total Water Reference</h4>' +
-        '<span class="status-badge badge-info">National Academies AI Reference</span>' +
+        '<h4 class="results-title">Daily Water Intake Reference</h4>' +
+        '<span class="status-badge badge-info">Age-based AI reference</span>' +
       '</div>' +
-      '<div class="metrics-grid">' +
-        '<div class="metric-box"><small>Total Water Reference</small><strong>' + totalL.toFixed(1) + ' L/day</strong><span class="sub-val">All beverages + food moisture</span></div>' +
-        '<div class="metric-box"><small>Typical Beverage Share</small><strong>~' + bevL.toFixed(1) + ' L/day</strong><span class="sub-val">Water, tea, milk, coffee, etc.</span></div>' +
-        '<div class="metric-box"><small>Typical Food Share</small><strong>~' + foodL.toFixed(1) + ' L/day</strong><span class="sub-val">Fruits, vegetables, soups, etc.</span></div>' +
+      '<p class="result-note">Age group: <strong>' + ageBand + '</strong> · Reference category: <strong>' + (sex === 'male' ? 'Male' : 'Female') + '</strong></p>' +
+      '<div class="metrics-grid two-col">' +
+        '<div class="metric-box"><small>Total Water (Food + Drinks)</small><strong>' + totalL.toFixed(1) + ' L/day</strong><span class="sub-val">' + formatInt(totalMl) + ' ml/day</span></div>' +
+        '<div class="metric-box"><small>Approx. From Beverages</small><strong>' + beverageL.toFixed(1) + ' L/day</strong><span class="sub-val">' + formatInt(beverageMl) + ' ml/day, including water, milk and other drinks</span></div>' +
       '</div>' +
       '<div class="result-explanation">' +
-        '<p>This general reference applies to healthy adults and includes water from food and all beverages&mdash;not just plain drinking water.</p>' +
-        '<p>Heat, exercise, pregnancy, breastfeeding, and health conditions can change individual fluid needs. Avoid forcing excessive water consumption.</p>' +
+        '<p>The total-water reference includes moisture in food. The beverage estimate includes plain water, milk, and other drinks; it is not a plain-water-only target.</p>' +
+        '<p>These are Adequate Intake population references, not exact personal requirements or compulsory amounts. Thirst and individual circumstances matter.</p>' +
       '</div>' +
-      extraHtml;
+      guidanceHtml +
+      '<div class="result-note"><strong>Important:</strong> Infants under 1 year, pregnancy, and breastfeeding need separate guidance. If you have a medical condition or prescribed fluid restriction, ask a healthcare professional for your personal target.</div>';
     resEl.classList.add('visible');
   });
 
